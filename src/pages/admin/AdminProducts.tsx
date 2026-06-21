@@ -1,0 +1,169 @@
+import { useEffect, useState, useCallback } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card, CardContent } from "@/components/ui/card";
+import { ProductForm, ProductRow } from "@/components/admin/ProductForm";
+import { toast } from "sonner";
+import { Plus, Pencil, Trash2, Loader2, Search, ImageOff } from "lucide-react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+
+interface Props {
+  kind: "machinery" | "car";
+}
+
+export default function AdminProducts({ kind }: Props) {
+  const [rows, setRows] = useState<ProductRow[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [editing, setEditing] = useState<ProductRow | null>(null);
+  const [creating, setCreating] = useState(false);
+  const [query, setQuery] = useState("");
+  const [delId, setDelId] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    const { data, error } = await supabase
+      .from("admin_products")
+      .select("*")
+      .eq("kind", kind)
+      .order("created_at", { ascending: false });
+    if (error) toast.error(error.message);
+    setRows((data as any) ?? []);
+    setLoading(false);
+  }, [kind]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const del = async () => {
+    if (!delId) return;
+    const { error } = await supabase.from("admin_products").delete().eq("id", delId);
+    if (error) toast.error(error.message);
+    else {
+      toast.success("Deleted");
+      setRows((r) => r.filter((x) => x.id !== delId));
+    }
+    setDelId(null);
+  };
+
+  const filtered = rows.filter((r) =>
+    [r.title, r.brand, r.model, r.category]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase()
+      .includes(query.toLowerCase()),
+  );
+
+  const label = kind === "machinery" ? "Machinery" : "Cars";
+
+  return (
+    <div className="space-y-5">
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold">{label}</h1>
+          <p className="text-sm text-muted-foreground">
+            {rows.length} item{rows.length === 1 ? "" : "s"}
+          </p>
+        </div>
+        <Button onClick={() => setCreating(true)}>
+          <Plus className="h-4 w-4" /> Add {kind === "machinery" ? "Machine" : "Car"}
+        </Button>
+      </header>
+
+      <div className="relative">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <Input
+          placeholder="Search by name, brand, model..."
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          className="pl-9"
+        />
+      </div>
+
+      {loading ? (
+        <div className="py-12 flex justify-center">
+          <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+        </div>
+      ) : filtered.length === 0 ? (
+        <Card>
+          <CardContent className="py-12 text-center text-sm text-muted-foreground">
+            No items yet. Click <strong>Add</strong> to create one.
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="grid gap-3">
+          {filtered.map((r) => (
+            <Card key={r.id}>
+              <CardContent className="p-3 flex gap-3 items-center">
+                <div className="h-16 w-16 rounded-md overflow-hidden bg-muted flex-shrink-0 flex items-center justify-center">
+                  {r.images?.[0] ? (
+                    <img src={r.images[0]} alt={r.title} className="w-full h-full object-cover" />
+                  ) : (
+                    <ImageOff className="h-6 w-6 text-muted-foreground" />
+                  )}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="font-medium truncate">{r.title}</div>
+                  <div className="text-xs text-muted-foreground truncate">
+                    {[r.brand, r.model, r.category].filter(Boolean).join(" · ")}
+                  </div>
+                  <div className="text-xs mt-0.5">
+                    {r.price != null && <span className="text-primary font-medium">OMR {r.price}</span>}
+                    {!r.published && <span className="ml-2 text-amber-500">Draft</span>}
+                  </div>
+                </div>
+                <div className="flex gap-1">
+                  <Button size="icon" variant="ghost" onClick={() => setEditing(r)} aria-label="Edit">
+                    <Pencil className="h-4 w-4" />
+                  </Button>
+                  <Button size="icon" variant="ghost" onClick={() => setDelId(r.id!)} aria-label="Delete">
+                    <Trash2 className="h-4 w-4 text-destructive" />
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {(creating || editing) && (
+        <ProductForm
+          kind={kind}
+          initial={editing}
+          onClose={() => {
+            setCreating(false);
+            setEditing(null);
+          }}
+          onSaved={() => {
+            setCreating(false);
+            setEditing(null);
+            load();
+          }}
+        />
+      )}
+
+      <AlertDialog open={!!delId} onOpenChange={(o) => !o && setDelId(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete this item?</AlertDialogTitle>
+            <AlertDialogDescription>This cannot be undone.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={del}>Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </div>
+  );
+}
