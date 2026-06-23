@@ -116,7 +116,6 @@ export function ImageUploader({ value, onChange, max = 8, label = "Photos" }: Pr
         type="file"
         accept="image/*"
         multiple
-        capture="environment"
         className="hidden"
         onChange={(e) => upload(e.target.files)}
       />
