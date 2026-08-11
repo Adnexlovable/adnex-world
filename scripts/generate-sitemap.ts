@@ -1,11 +1,8 @@
 // Runs before `vite dev` and `vite build` (predev/prebuild hooks); writes public/sitemap.xml.
+// Data files import image assets, so slugs are parsed from source text instead of imported.
 
-import { writeFileSync } from "fs";
+import { readFileSync, writeFileSync } from "fs";
 import { resolve } from "path";
-
-import { machines } from "../src/data/machines";
-import { MACHINERY_CATEGORIES } from "../src/data/machinery";
-import { BRANDS } from "../src/data/brands";
 
 const BASE_URL = "https://adnex.world";
 
@@ -15,22 +12,46 @@ interface SitemapEntry {
   priority?: string;
 }
 
+const read = (p: string) => readFileSync(resolve(p), "utf8");
+
+// --- /machinery/:slug ---
+const machineSlugs = [...read("src/data/machines.ts").matchAll(/^\s*slug:\s*"([^"]+)"/gm)].map(
+  (m) => m[1],
+);
+
+// --- /machinery/:category/:brand ---
+const machinerySrc = read("src/data/machinery.ts");
+const categoryBrandPaths: string[] = [];
+let currentCategory: string | null = null;
+for (const line of machinerySrc.split("\n")) {
+  const cat = line.match(/^ {4}id:\s*"([^"]+)"/);
+  if (cat) {
+    currentCategory = cat[1];
+    continue;
+  }
+  const brand = line.match(/^ {8}id:\s*"([^"]+)"/);
+  if (brand && currentCategory) categoryBrandPaths.push(`${currentCategory}/${brand[1]}`);
+}
+
+// --- /cars/:brand ---
+const brandsSrc = read("src/data/brands.ts");
+const brandsBlock = brandsSrc.slice(brandsSrc.indexOf("export const BRANDS"));
+const carBrands = [...brandsBlock.matchAll(/^ {2}([a-z0-9-]+):\s*\{/gm)].map((m) => m[1]);
+
 const entries: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
-  ...machines.map((m) => ({
-    path: `/machinery/${m.slug}`,
+  ...machineSlugs.map((s) => ({
+    path: `/machinery/${s}`,
     changefreq: "monthly" as const,
     priority: "0.8",
   })),
-  ...MACHINERY_CATEGORIES.flatMap((c) =>
-    c.brands.map((b) => ({
-      path: `/machinery/${c.id}/${b.id}`,
-      changefreq: "monthly" as const,
-      priority: "0.7",
-    })),
-  ),
-  ...Object.keys(BRANDS).map((slug) => ({
-    path: `/cars/${slug}`,
+  ...categoryBrandPaths.map((p) => ({
+    path: `/machinery/${p}`,
+    changefreq: "monthly" as const,
+    priority: "0.7",
+  })),
+  ...carBrands.map((b) => ({
+    path: `/cars/${b}`,
     changefreq: "monthly" as const,
     priority: "0.7",
   })),
