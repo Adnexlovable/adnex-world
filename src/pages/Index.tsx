@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Trash2, Send, Truck, Award, Globe } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
+import { Seo } from "@/components/Seo";
 import { HeroSection } from "@/components/adnex/HeroSection";
 import { ProductCard } from "@/components/adnex/ProductCard";
 import { MachinerySection } from "@/components/adnex/MachinerySection";
@@ -62,6 +63,20 @@ const Index = ({ items, pulse, add, remove }: IndexProps) => {
 
   return (
     <div className="min-h-screen text-foreground">
+      <Seo
+        title="ADNEX | Heavy Machinery & 4x4 Imports in Oman"
+        description="ADNEX imports JCB and CAT heavy machinery, luxury 4x4 vehicles and outdoor touring gear to Oman, with full shipping, clearance and delivery support."
+        path="/"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "ADNEX",
+          url: "https://adnex.world",
+          areaServed: "OM",
+          description:
+            "Import and supply of heavy construction machinery, luxury 4x4 vehicles and outdoor equipment in the Sultanate of Oman.",
+        }}
+      />
       <Header cartCount={items.length} pulse={pulse} />
 
       <HeroSection />

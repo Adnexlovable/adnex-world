@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ChevronRight, MessageCircle, ShoppingCart } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
+import { Seo } from "@/components/Seo";
 import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
 import { getMachineryBrand } from "@/data/machinery";
 import { waLink } from "@/lib/contact";
@@ -30,6 +31,11 @@ const MachineryBrandDetail = ({ cartCount, pulse, add }: Props) => {
 
   return (
     <div className="min-h-screen text-foreground">
+      <Seo
+        title={`${brand.name} ${category.name} | ADNEX Oman`.slice(0, 60)}
+        description={`${brand.name} ${category.name.toLowerCase()} models supplied by ADNEX in Oman — specifications, power ratings and import support.`}
+        path={`/machinery/${category.id}/${brand.id}`}
+      />
       <Header cartCount={cartCount} pulse={pulse} />
 
       <section className="pt-32 pb-20 px-6">

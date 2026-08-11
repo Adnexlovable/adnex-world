@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, MessageCircle, ShoppingCart } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
+import { Seo } from "@/components/Seo";
 import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
 import { BRANDS } from "@/data/brands";
 import { waLink } from "@/lib/contact";
@@ -25,6 +26,11 @@ const BrandDetail = ({ cartCount, pulse, add }: Props) => {
 
   return (
     <div className="min-h-screen text-foreground">
+      <Seo
+        title={`${brand.name} ${brand.category} in Oman | ADNEX`.slice(0, 60)}
+        description={`Explore ${brand.models.length} ${brand.name} ${brand.category.toLowerCase()} available for import and delivery in Oman through ADNEX.`}
+        path={`/cars/${brand.id}`}
+      />
       <Header cartCount={cartCount} pulse={pulse} />
 
       <section className="relative pt-32 pb-20 px-6 overflow-hidden">
