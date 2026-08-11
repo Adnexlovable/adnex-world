@@ -67,41 +67,75 @@ const Index = ({ items, pulse, add, remove }: IndexProps) => {
       <HeroSection />
 
       {/* ABOUT */}
-      <section id="about" className="relative py-24 px-6 overflow-hidden">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-4">
-              Who We Are
-            </p>
-            <h2 className="font-display text-4xl md:text-6xl uppercase tracking-wider">
-              Built for the <span className="text-gradient-fire">Toughest</span> Terrain
-            </h2>
+      <section id="about" className="relative py-28 px-6 overflow-hidden">
+        {/* sunset glow band */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-64 opacity-70"
+          style={{ background: "var(--gradient-sunset)" }}
+        />
+        <div className="relative max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-20">
+            <div className="lg:col-span-5">
+              <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-4">
+                Who We Are
+              </p>
+              <h2 className="font-display text-4xl md:text-5xl uppercase tracking-wider leading-tight">
+                Built for the <span className="text-gradient-fire">Toughest</span> Terrain
+              </h2>
+              <div className="mt-6 h-px w-24 bg-gradient-fire" />
+            </div>
+            <div className="lg:col-span-7 space-y-5">
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                ADNEX has led the heavy equipment and premium automotive import sector in the
+                Sultanate of Oman for over a decade. We source, verify and deliver machinery and
+                vehicles that perform under the region's harshest operating conditions.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                From JCB and CAT construction fleets to luxury 4×4 platforms and expedition-grade
+                touring equipment, every unit is inspected, documented and supported by a full
+                logistics chain — import, customs clearance and on-site delivery.
+              </p>
+            </div>
           </div>
 
-          <p className="text-lg md:text-xl text-muted-foreground text-center max-w-3xl mx-auto leading-relaxed mb-16">
-            Leading the industry in Oman for over 12 years. We specialize in the import and
-            supply of high-performance JCB machinery, premium luxury 4×4 vehicles, and
-            world-class outdoor touring accessories.
-          </p>
+          {/* Credentials strip */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border border border-border mb-16">
+            {[
+              { value: "12+", label: "Years in Operation" },
+              { value: "500+", label: "Units Delivered" },
+              { value: "20+", label: "Global Suppliers" },
+              { value: "100%", label: "Inspected Stock" },
+            ].map(({ value, label }) => (
+              <div key={label} className="bg-card px-6 py-8 text-center">
+                <p className="font-display text-3xl md:text-4xl text-gradient-fire">{value}</p>
+                <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                  {label}
+                </p>
+              </div>
+            ))}
+          </div>
 
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { Icon: Award, title: "12+ Years", desc: "Trusted heritage of premium imports across the GCC." },
-              { Icon: Globe, title: "Global Sourcing", desc: "Direct partnerships with manufacturers worldwide." },
-              { Icon: Truck, title: "Full Logistics", desc: "End-to-end import, clearance & delivery in Oman." },
+              { Icon: Award, title: "Proven Heritage", desc: "Twelve years of trusted premium imports across the GCC market." },
+              { Icon: Globe, title: "Global Sourcing", desc: "Direct manufacturer and auction partnerships across Europe, Asia and the Gulf." },
+              { Icon: Truck, title: "Full Logistics", desc: "End-to-end shipping, clearance and delivery managed in-house in Oman." },
             ].map(({ Icon, title, desc }) => (
               <div
                 key={title}
-                className="border border-border bg-card p-8 hover:border-primary transition-colors group"
+                className="relative border border-border bg-card p-8 hover:border-primary transition-colors group overflow-hidden"
               >
-                <Icon className="h-10 w-10 text-primary mb-4 group-hover:scale-110 transition-transform" />
-                <h3 className="font-display text-2xl uppercase tracking-wider mb-2">{title}</h3>
-                <p className="text-muted-foreground">{desc}</p>
+                <div className="absolute inset-x-0 top-0 h-px bg-gradient-fire opacity-0 group-hover:opacity-100 transition-opacity" />
+                <Icon className="h-9 w-9 text-primary mb-5 group-hover:scale-110 transition-transform" />
+                <h3 className="font-display text-xl uppercase tracking-wider mb-3">{title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
+
 
       {/* MACHINERY */}
       <MachinerySection />

@@ -192,10 +192,11 @@ All colors MUST be HSL.
     position: relative;
     background-color: hsl(var(--background));
     background-image:
-      radial-gradient(ellipse 60% 40% at 15% 0%, hsl(25 100% 65% / 0.12), transparent 60%),
-      radial-gradient(ellipse 50% 35% at 85% 100%, hsl(340 80% 55% / 0.10), transparent 65%),
-      linear-gradient(180deg, hsl(24 22% 6%), hsl(24 18% 4%));
+      radial-gradient(ellipse 60% 40% at 15% 0%, hsl(28 100% 58% / 0.16), transparent 62%),
+      radial-gradient(ellipse 50% 35% at 85% 100%, hsl(352 70% 42% / 0.14), transparent 68%),
+      linear-gradient(180deg, hsl(14 28% 8%), hsl(10 24% 5%));
   }
+
   .section-theme::before {
     content: "";
     position: absolute;
@@ -238,12 +239,13 @@ All colors MUST be HSL.
      between consecutive plain sections. */
   .section-theme-alt {
     position: relative;
-    background-color: hsl(24 22% 3.5%);
+    background-color: hsl(10 26% 4%);
     background-image:
-      radial-gradient(ellipse 55% 45% at 85% 0%, hsl(25 100% 65% / 0.11), transparent 65%),
-      radial-gradient(ellipse 60% 40% at 10% 100%, hsl(340 80% 55% / 0.09), transparent 65%),
-      linear-gradient(180deg, hsl(24 20% 5%), hsl(24 18% 3%));
+      radial-gradient(ellipse 55% 45% at 85% 0%, hsl(24 100% 58% / 0.14), transparent 65%),
+      radial-gradient(ellipse 60% 40% at 10% 100%, hsl(352 70% 42% / 0.12), transparent 68%),
+      linear-gradient(180deg, hsl(12 26% 6%), hsl(8 24% 3.5%));
   }
+
   .section-theme-alt > * { position: relative; z-index: 1; }
 
   /* Smooth fade transitions between sections so the theme reads as one
