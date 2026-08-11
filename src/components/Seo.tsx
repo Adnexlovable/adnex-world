@@ -37,6 +37,15 @@ interface SeoProps {
 export const Seo = ({ title, description, path, noindex, jsonLd }: SeoProps) => {
   const url = `${SITE_URL}${path}`;
 
+  useEffect(() => {
+    for (const selector of STATIC_DUPLICATE_SELECTORS) {
+      document
+        .querySelectorAll(`head ${selector}:not([data-rh])`)
+        .forEach((el) => el.remove());
+    }
+  }, []);
+
+
   return (
     <Helmet>
       <title>{title}</title>
