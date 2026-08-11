@@ -6,6 +6,7 @@ import { downloadSpecPdf } from "@/lib/spec-pdf";
 import { waLink } from "@/lib/contact";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Header } from "@/components/adnex/Header";
+import { Seo } from "@/components/Seo";
 import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
 import { toast } from "sonner";
 
@@ -45,6 +46,19 @@ export const MachineDetail = ({ cartCount, pulse, add }: Props) => {
 
   return (
     <div className="min-h-screen text-foreground">
+      <Seo
+        title={`${machine.title} | ADNEX Oman`.slice(0, 60)}
+        description={machine.description.slice(0, 155)}
+        path={`/machinery/${machine.slug}`}
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: machine.title,
+          category: machine.category,
+          description: machine.description,
+          brand: { "@type": "Brand", name: "ADNEX" },
+        }}
+      />
       <Header cartCount={cartCount} pulse={pulse} />
 
       <div className="pt-28 pb-16 px-6">
