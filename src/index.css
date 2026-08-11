@@ -8,43 +8,45 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* ADNEX — industrial dark theme with yellow/orange accents */
-    --background: 24 20% 5%;
-    --foreground: 0 0% 98%;
+    /* ADNEX — sunset industrial theme: brownish-red charcoal base, ember + gold accents */
+    --background: 12 28% 6%;
+    --foreground: 30 20% 97%;
 
-    --card: 24 15% 10%;
-    --card-foreground: 0 0% 98%;
+    --card: 12 22% 11%;
+    --card-foreground: 30 20% 97%;
 
-    --popover: 24 18% 7%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 12 26% 8%;
+    --popover-foreground: 30 20% 97%;
 
-    --primary: 38 95% 55%;
-    --primary-foreground: 24 30% 8%;
-    --primary-glow: 45 100% 60%;
+    --primary: 32 96% 56%;
+    --primary-foreground: 14 40% 8%;
+    --primary-glow: 42 100% 62%;
 
-    --secondary: 24 12% 12%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 12 20% 14%;
+    --secondary-foreground: 30 20% 97%;
 
-    --muted: 24 10% 14%;
-    --muted-foreground: 0 0% 65%;
+    --muted: 12 16% 16%;
+    --muted-foreground: 24 12% 68%;
 
-    --accent: 22 100% 55%;
-    --accent-foreground: 24 30% 8%;
+    --accent: 14 88% 52%;
+    --accent-foreground: 14 40% 8%;
 
     --destructive: 0 80% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 24 10% 18%;
-    --input: 24 10% 18%;
-    --ring: 38 95% 55%;
+    --border: 14 20% 20%;
+    --input: 14 20% 20%;
+    --ring: 32 96% 56%;
 
     --radius: 0.25rem;
 
-    --gradient-fire: linear-gradient(135deg, hsl(45 100% 55%), hsl(22 100% 52%));
-    --gradient-overlay: linear-gradient(180deg, hsl(0 0% 0% / 0.55), hsl(0 0% 0% / 0.85));
-    --shadow-fire: 0 0 30px hsl(38 95% 55% / 0.45);
-    --shadow-card: 0 10px 40px -10px hsl(0 0% 0% / 0.8);
+    --gradient-fire: linear-gradient(135deg, hsl(45 100% 58%), hsl(18 95% 52%) 55%, hsl(352 70% 42%));
+    --gradient-sunset: linear-gradient(180deg, hsl(28 90% 55% / 0.22), hsl(352 65% 30% / 0.18) 55%, transparent);
+    --gradient-overlay: linear-gradient(180deg, hsl(10 40% 4% / 0.55), hsl(10 40% 3% / 0.88));
+    --shadow-fire: 0 0 30px hsl(24 95% 55% / 0.45);
+    --shadow-card: 0 10px 40px -10px hsl(10 60% 2% / 0.85);
     --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
 
     --sidebar-background: 0 0% 98%;
 
@@ -214,10 +216,12 @@ All colors MUST be HSL.
   .page-theme-bg {
     background-color: hsl(var(--background));
     background-image:
-      radial-gradient(ellipse 55% 45% at 12% 8%, hsl(25 100% 65% / 0.12), transparent 65%),
-      radial-gradient(ellipse 50% 40% at 88% 92%, hsl(340 80% 55% / 0.10), transparent 65%),
-      linear-gradient(180deg, hsl(24 22% 6%), hsl(24 18% 4%));
+      radial-gradient(ellipse 65% 50% at 15% 0%, hsl(28 100% 58% / 0.20), transparent 65%),
+      radial-gradient(ellipse 55% 45% at 85% 25%, hsl(6 85% 45% / 0.16), transparent 68%),
+      radial-gradient(ellipse 70% 50% at 50% 100%, hsl(352 70% 35% / 0.18), transparent 70%),
+      linear-gradient(180deg, hsl(14 30% 8%), hsl(10 26% 5%) 55%, hsl(8 24% 4%));
   }
+
   .page-theme-bg::after {
     content: "";
     position: absolute;
