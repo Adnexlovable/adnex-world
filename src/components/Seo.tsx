@@ -1,4 +1,19 @@
+import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
+
+/**
+ * Tags that also exist statically in index.html (as a fallback for crawlers
+ * that don't run JS). Once this component mounts, the static copies are
+ * removed so each route exposes exactly one description / og / twitter tag.
+ */
+const STATIC_DUPLICATE_SELECTORS = [
+  'meta[name="description"]',
+  'meta[property="og:title"]',
+  'meta[property="og:description"]',
+  'meta[name="twitter:title"]',
+  'meta[name="twitter:description"]',
+];
+
 
 const SITE_URL = "https://adnex.world";
 
