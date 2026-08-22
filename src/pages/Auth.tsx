@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -17,6 +17,9 @@ const schema = z.object({
 
 export default function Auth() {
   const nav = useNavigate();
+  const [params] = useSearchParams();
+  const rawNext = params.get("next") ?? "";
+  const nextPath = /^\/(?!\/)/.test(rawNext) ? rawNext : "/admin";
   const { user, loading } = useAuth();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
@@ -24,8 +27,11 @@ export default function Auth() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (!loading && user) nav("/admin", { replace: true });
-  }, [user, loading, nav]);
+    if (!loading && user) {
+      if (nextPath.startsWith("/.lovable/")) window.location.href = nextPath;
+      else nav(nextPath, { replace: true });
+    }
+  }, [user, loading, nav, nextPath]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
