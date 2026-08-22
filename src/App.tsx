@@ -13,6 +13,7 @@ import BrandDetail from "./pages/BrandDetail.tsx";
 import MachineryBrandDetail from "./pages/MachineryBrandDetail.tsx";
 import PageLayout from "./components/layout/PageLayout";
 import Auth from "./pages/Auth.tsx";
+import OAuthConsent from "./pages/OAuthConsent.tsx";
 import AdminLayout from "./components/admin/AdminLayout";
 import AdminDashboard from "./pages/admin/AdminDashboard.tsx";
 import AdminProducts from "./pages/admin/AdminProducts.tsx";
@@ -44,6 +45,7 @@ const App = () => {
             <AuthProvider>
               <Routes>
                 <Route path="/auth" element={<Auth />} />
+                <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
                 <Route path="/admin" element={<AdminLayout />}>
                   <Route index element={<AdminDashboard />} />
                   <Route path="machinery" element={<AdminProducts kind="machinery" />} />
