@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "sdk_version": "0.26.3",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://lasfbzcqxizvpvikgjpt.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "adnex-auto-equipment",
+      "version": "0.1.0",
+      "title": "ADNEX auto equipment"
+    },
+    "tools": [
+      {
+        "name": "list_products",
+        "title": "List inventory",
+        "description": "List machinery and vehicle inventory items, optionally filtered by kind, brand, category or a text search on the title.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "machinery",
+                "car"
+              ],
+              "description": "Filter by product kind."
+            },
+            "brand": {
+              "type": "string",
+              "description": "Filter by brand name (case-insensitive)."
+            },
+            "category": {
+              "type": "string",
+              "description": "Filter by category (case-insensitive)."
+            },
+            "search": {
+              "type": "string",
+              "description": "Text match against the product title."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "description": "Max rows to return (default 25)."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_product",
+        "title": "Get product",
+        "description": "Fetch one inventory item by its slug, including specs, features, variants and images.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The product slug, e.g. 'cat-320-excavator'."
+            }
+          },
+          "required": [
+            "slug"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_brands",
+        "title": "List brands",
+        "description": "List machinery and vehicle brands managed in the catalog.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "machinery",
+                "car"
+              ],
+              "description": "Filter by brand kind."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "create_product",
+        "title": "Create product",
+        "description": "Add a new machinery or vehicle listing to the inventory. Requires an admin account; RLS rejects non-admins.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "machinery",
+                "car"
+              ],
+              "description": "Product kind."
+            },
+            "slug": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Display title of the listing."
+            },
+            "brand": {
+              "type": "string"
+            },
+            "category": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            },
+            "price": {
+              "type": "number",
+              "minimum": 0
+            },
+            "color": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "long_description": {
+              "type": "string"
+            },
+            "published": {
+              "type": "boolean",
+              "description": "Publish immediately (default true)."
+            }
+          },
+          "required": [
+            "kind",
+            "slug",
+            "title"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "update_product",
+        "title": "Update product",
+        "description": "Update fields of an existing inventory listing, identified by slug. Requires an admin account; RLS rejects non-admins.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Slug of the product to update."
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "brand": {
+              "type": "string"
+            },
+            "category": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            },
+            "price": {
+              "type": "number",
+              "minimum": 0
+            },
+            "color": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "long_description": {
+              "type": "string"
+            },
+            "published": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "slug"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
