@@ -21,7 +21,7 @@ export default function Auth() {
   const rawNext = params.get("next") ?? "";
   const nextPath = /^\/(?!\/)/.test(rawNext) ? rawNext : "/admin";
   const { user, loading } = useAuth();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [mode, setMode] = useState<"signin" | "signup" | "forgot">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
