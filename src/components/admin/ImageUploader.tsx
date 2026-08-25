@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { StoredImage } from "./StoredImage";
+import { PRODUCT_BUCKET, removeStoredImages } from "@/lib/productImages";
 import { toast } from "sonner";
 import { Loader2, Upload, X, ImagePlus } from "lucide-react";
 
@@ -11,8 +13,6 @@ interface Props {
   label?: string;
 }
 
-const SIGNED_URL_TTL = 60 * 60 * 24 * 365; // 1 year
-
 export function ImageUploader({ value, onChange, max = 8, label = "Photos" }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
@@ -21,9 +21,9 @@ export function ImageUploader({ value, onChange, max = 8, label = "Photos" }: Pr
     if (!files || !files.length) return;
     setBusy(true);
     try {
-      const newUrls: string[] = [];
+      const newPaths: string[] = [];
       for (const file of Array.from(files)) {
-        if (value.length + newUrls.length >= max) break;
+        if (value.length + newPaths.length >= max) break;
         if (!file.type.startsWith("image/")) {
           toast.error(`${file.name} is not an image`);
           continue;
@@ -32,27 +32,21 @@ export function ImageUploader({ value, onChange, max = 8, label = "Photos" }: Pr
           toast.error(`${file.name} exceeds 10 MB`);
           continue;
         }
-        const ext = file.name.split(".").pop() || "jpg";
-        const path = `${crypto.randomUUID()}.${ext}`;
+        const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const path = `${crypto.randomUUID()}.${ext || "jpg"}`;
         const { error: upErr } = await supabase.storage
-          .from("product-images")
-          .upload(path, file, { cacheControl: "31536000", upsert: false, contentType: file.type });
+          .from(PRODUCT_BUCKET)
+          .upload(path, file, { cacheControl: "3600", upsert: false, contentType: file.type });
         if (upErr) {
           toast.error(upErr.message);
           continue;
         }
-        const { data: signed, error: sErr } = await supabase.storage
-          .from("product-images")
-          .createSignedUrl(path, SIGNED_URL_TTL);
-        if (sErr || !signed) {
-          toast.error(sErr?.message ?? "Could not create URL");
-          continue;
-        }
-        newUrls.push(signed.signedUrl);
+        // Store only the storage path — signed URLs are minted on demand, short-lived.
+        newPaths.push(path);
       }
-      if (newUrls.length) {
-        onChange([...value, ...newUrls]);
-        toast.success(`${newUrls.length} image(s) uploaded`);
+      if (newPaths.length) {
+        onChange([...value, ...newPaths]);
+        toast.success(`${newPaths.length} image(s) uploaded`);
       }
     } finally {
       setBusy(false);
@@ -60,9 +54,12 @@ export function ImageUploader({ value, onChange, max = 8, label = "Photos" }: Pr
     }
   };
 
-  const remove = (idx: number) => {
+  const remove = async (idx: number) => {
+    const target = value[idx];
     onChange(value.filter((_, i) => i !== idx));
+    if (target) await removeStoredImages([target]);
   };
+
 
   return (
     <div className="space-y-3">
