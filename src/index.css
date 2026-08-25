@@ -18,32 +18,32 @@ All colors MUST be HSL.
     --popover: 12 26% 8%;
     --popover-foreground: 30 20% 97%;
 
-    --primary: 32 96% 56%;
+    --primary: 18 95% 58%;
     --primary-foreground: 14 40% 8%;
-    --primary-glow: 42 100% 62%;
+    --primary-glow: 20 100% 62%;
 
-    --secondary: 12 20% 14%;
+    --secondary: 14 22% 13%;
     --secondary-foreground: 30 20% 97%;
 
     --muted: 12 16% 16%;
     --muted-foreground: 24 12% 68%;
 
-    --accent: 14 88% 52%;
+    --accent: 12 92% 54%;
     --accent-foreground: 14 40% 8%;
 
     --destructive: 0 80% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 14 20% 20%;
-    --input: 14 20% 20%;
-    --ring: 32 96% 56%;
+    --border: 16 22% 20%;
+    --input: 16 22% 20%;
+    --ring: 18 95% 58%;
 
     --radius: 0.25rem;
 
-    --gradient-fire: linear-gradient(135deg, hsl(45 100% 58%), hsl(18 95% 52%) 55%, hsl(352 70% 42%));
-    --gradient-sunset: linear-gradient(180deg, hsl(28 90% 55% / 0.22), hsl(352 65% 30% / 0.18) 55%, transparent);
+    --gradient-fire: linear-gradient(135deg, hsl(24 100% 62%), hsl(16 95% 56%) 45%, hsl(352 72% 45%));
+    --gradient-sunset: linear-gradient(180deg, hsl(22 95% 58% / 0.28), hsl(350 70% 38% / 0.22) 55%, transparent);
     --gradient-overlay: linear-gradient(180deg, hsl(10 40% 4% / 0.55), hsl(10 40% 3% / 0.88));
-    --shadow-fire: 0 0 30px hsl(24 95% 55% / 0.45);
+    --shadow-fire: 0 0 34px hsl(18 95% 56% / 0.55);
     --shadow-card: 0 10px 40px -10px hsl(10 60% 2% / 0.85);
     --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -142,11 +142,11 @@ All colors MUST be HSL.
   .shadow-fire { box-shadow: var(--shadow-fire); }
   .shadow-card-elevated { box-shadow: var(--shadow-card); }
   .glow-fire {
-    box-shadow: 0 0 25px hsl(45 100% 55% / 0.45), 0 0 60px hsl(22 100% 52% / 0.3);
+    box-shadow: 0 0 28px hsl(20 100% 58% / 0.55), 0 0 70px hsl(16 100% 52% / 0.38);
   }
   .glow-fire-hover { transition: box-shadow 0.4s ease, transform 0.4s ease; }
   .glow-fire-hover:hover {
-    box-shadow: 0 0 40px hsl(45 100% 55% / 0.7), 0 0 90px hsl(22 100% 52% / 0.45);
+    box-shadow: 0 0 46px hsl(20 100% 58% / 0.75), 0 0 100px hsl(14 100% 52% / 0.52);
   }
   .parallax-fixed {
     background-attachment: fixed;
@@ -192,9 +192,9 @@ All colors MUST be HSL.
     position: relative;
     background-color: hsl(var(--background));
     background-image:
-      radial-gradient(ellipse 60% 40% at 15% 0%, hsl(28 100% 58% / 0.16), transparent 62%),
-      radial-gradient(ellipse 50% 35% at 85% 100%, hsl(352 70% 42% / 0.14), transparent 68%),
-      linear-gradient(180deg, hsl(14 28% 8%), hsl(10 24% 5%));
+      radial-gradient(ellipse 60% 45% at 15% 0%, hsl(22 100% 60% / 0.20), transparent 60%),
+      radial-gradient(ellipse 55% 40% at 85% 100%, hsl(352 72% 45% / 0.18), transparent 66%),
+      linear-gradient(180deg, hsl(14 30% 8%), hsl(10 24% 5%));
   }
 
   .section-theme::before {
@@ -203,8 +203,8 @@ All colors MUST be HSL.
     inset: 0;
     pointer-events: none;
     background-image:
-      linear-gradient(hsl(25 100% 65% / 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(25 100% 65% / 0.04) 1px, transparent 1px);
+      linear-gradient(hsl(22 100% 65% / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(22 100% 65% / 0.05) 1px, transparent 1px);
     background-size: 56px 56px;
     mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
     -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
@@ -217,10 +217,10 @@ All colors MUST be HSL.
   .page-theme-bg {
     background-color: hsl(var(--background));
     background-image:
-      radial-gradient(ellipse 65% 50% at 15% 0%, hsl(28 100% 58% / 0.20), transparent 65%),
-      radial-gradient(ellipse 55% 45% at 85% 25%, hsl(6 85% 45% / 0.16), transparent 68%),
-      radial-gradient(ellipse 70% 50% at 50% 100%, hsl(352 70% 35% / 0.18), transparent 70%),
-      linear-gradient(180deg, hsl(14 30% 8%), hsl(10 26% 5%) 55%, hsl(8 24% 4%));
+      radial-gradient(ellipse 65% 50% at 15% 0%, hsl(22 100% 60% / 0.24), transparent 62%),
+      radial-gradient(ellipse 55% 45% at 85% 25%, hsl(8 90% 48% / 0.20), transparent 65%),
+      radial-gradient(ellipse 70% 50% at 50% 100%, hsl(352 72% 38% / 0.22), transparent 68%),
+      linear-gradient(180deg, hsl(14 32% 8%), hsl(10 26% 5%) 55%, hsl(8 24% 4%));
   }
 
   .page-theme-bg::after {
@@ -228,8 +228,8 @@ All colors MUST be HSL.
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(hsl(25 100% 65% / 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(25 100% 65% / 0.04) 1px, transparent 1px);
+      linear-gradient(hsl(22 100% 65% / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(22 100% 65% / 0.05) 1px, transparent 1px);
     background-size: 64px 64px;
     mask-image: radial-gradient(ellipse at center, black 25%, transparent 80%);
     -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 80%);
@@ -241,8 +241,8 @@ All colors MUST be HSL.
     position: relative;
     background-color: hsl(10 26% 4%);
     background-image:
-      radial-gradient(ellipse 55% 45% at 85% 0%, hsl(24 100% 58% / 0.14), transparent 65%),
-      radial-gradient(ellipse 60% 40% at 10% 100%, hsl(352 70% 42% / 0.12), transparent 68%),
+      radial-gradient(ellipse 55% 45% at 85% 0%, hsl(20 100% 60% / 0.18), transparent 62%),
+      radial-gradient(ellipse 60% 40% at 10% 100%, hsl(352 72% 45% / 0.16), transparent 66%),
       linear-gradient(180deg, hsl(12 26% 6%), hsl(8 24% 3.5%));
   }
 
