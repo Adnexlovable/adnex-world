@@ -13,6 +13,7 @@ import BrandDetail from "./pages/BrandDetail.tsx";
 import MachineryBrandDetail from "./pages/MachineryBrandDetail.tsx";
 import PageLayout from "./components/layout/PageLayout";
 import Auth from "./pages/Auth.tsx";
+import ResetPassword from "./pages/ResetPassword.tsx";
 import OAuthConsent from "./pages/OAuthConsent.tsx";
 import AdminLayout from "./components/admin/AdminLayout";
 import AdminDashboard from "./pages/admin/AdminDashboard.tsx";
@@ -45,6 +46,7 @@ const App = () => {
             <AuthProvider>
               <Routes>
                 <Route path="/auth" element={<Auth />} />
+                <Route path="/reset-password" element={<ResetPassword />} />
                 <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
                 <Route path="/admin" element={<AdminLayout />}>
                   <Route index element={<AdminDashboard />} />

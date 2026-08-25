@@ -21,7 +21,7 @@ export default function Auth() {
   const rawNext = params.get("next") ?? "";
   const nextPath = /^\/(?!\/)/.test(rawNext) ? rawNext : "/admin";
   const { user, loading } = useAuth();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [mode, setMode] = useState<"signin" | "signup" | "forgot">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -35,6 +35,27 @@ export default function Auth() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (mode === "forgot") {
+      const parsedEmail = z.string().trim().email().max(255).safeParse(email);
+      if (!parsedEmail.success) {
+        toast.error("Enter a valid email");
+        return;
+      }
+      setBusy(true);
+      try {
+        const { error } = await supabase.auth.resetPasswordForEmail(parsedEmail.data, {
+          redirectTo: `${window.location.origin}/reset-password`,
+        });
+        if (error) throw error;
+        toast.success("Password reset link sent. Check your email.");
+        setMode("signin");
+      } catch (err: any) {
+        toast.error(err.message ?? "Could not send reset email");
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
     const parsed = schema.safeParse({ email, password });
     if (!parsed.success) {
       toast.error(parsed.error.errors[0].message);
@@ -69,11 +90,15 @@ export default function Auth() {
     <div className="min-h-screen flex items-center justify-center p-4">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>{mode === "signin" ? "Admin Sign In" : "Create Admin Account"}</CardTitle>
+          <CardTitle>
+            {mode === "signin" ? "Admin Sign In" : mode === "signup" ? "Create Admin Account" : "Reset Password"}
+          </CardTitle>
           <CardDescription>
             {mode === "signin"
               ? "Sign in to manage your inventory."
-              : "Sign up with the owner email to get Super Admin access."}
+              : mode === "signup"
+                ? "Sign up with the owner email to get Super Admin access."
+                : "Enter your email and we'll send you a password reset link."}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -89,27 +114,38 @@ export default function Auth() {
                 required
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                autoComplete={mode === "signup" ? "new-password" : "current-password"}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                minLength={6}
-              />
-            </div>
+            {mode !== "forgot" && (
+              <div className="space-y-2">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  autoComplete={mode === "signup" ? "new-password" : "current-password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  minLength={6}
+                />
+              </div>
+            )}
             <Button type="submit" className="w-full" disabled={busy}>
               {busy && <Loader2 className="h-4 w-4 animate-spin" />}
-              {mode === "signin" ? "Sign In" : "Create Account"}
+              {mode === "signin" ? "Sign In" : mode === "signup" ? "Create Account" : "Send reset link"}
             </Button>
           </form>
+          {mode === "signin" && (
+            <button
+              type="button"
+              onClick={() => setMode("forgot")}
+              className="mt-4 w-full text-sm text-muted-foreground hover:text-foreground transition"
+            >
+              Forgot your password?
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-            className="mt-4 w-full text-sm text-muted-foreground hover:text-foreground transition"
+            className="mt-2 w-full text-sm text-muted-foreground hover:text-foreground transition"
           >
             {mode === "signin" ? "Need an account? Sign up" : "Already have an account? Sign in"}
           </button>
