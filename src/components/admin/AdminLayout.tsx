@@ -46,9 +46,10 @@ export default function AdminLayout() {
           <ShieldAlert className="h-12 w-12 mx-auto text-destructive" />
           <h1 className="text-2xl font-semibold">Not Authorized</h1>
           <p className="text-muted-foreground text-sm">
-            Your account ({user.email}) does not have admin access. Sign in with the
-            owner email (contactadnex@gmail.com) to get Super Admin access automatically.
+            Your account does not have admin access. Please contact the site owner
+            if you believe this is a mistake.
           </p>
+
           <Button onClick={async () => { await signOut(); navigate("/auth"); }}>
             Sign Out
           </Button>

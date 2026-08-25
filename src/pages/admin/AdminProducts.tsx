@@ -4,7 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { ProductForm, ProductRow } from "@/components/admin/ProductForm";
+import { StoredImage } from "@/components/admin/StoredImage";
+import { removeStoredImages } from "@/lib/productImages";
 import { toast } from "sonner";
+
 import { Plus, Pencil, Trash2, Loader2, Search, ImageOff } from "lucide-react";
 import {
   AlertDialog,
@@ -47,14 +50,18 @@ export default function AdminProducts({ kind }: Props) {
 
   const del = async () => {
     if (!delId) return;
+    const row = rows.find((x) => x.id === delId);
     const { error } = await supabase.from("admin_products").delete().eq("id", delId);
     if (error) toast.error(error.message);
     else {
+      // Physically remove the files so no outstanding URL can keep serving them.
+      await removeStoredImages(row?.images ?? []);
       toast.success("Deleted");
       setRows((r) => r.filter((x) => x.id !== delId));
     }
     setDelId(null);
   };
+
 
   const filtered = rows.filter((r) =>
     [r.title, r.brand, r.model, r.category]
@@ -107,7 +114,8 @@ export default function AdminProducts({ kind }: Props) {
               <CardContent className="p-3 flex gap-3 items-center">
                 <div className="h-16 w-16 rounded-md overflow-hidden bg-muted flex-shrink-0 flex items-center justify-center">
                   {r.images?.[0] ? (
-                    <img src={r.images[0]} alt={r.title} className="w-full h-full object-cover" />
+                    <StoredImage value={r.images[0]} alt={r.title} className="w-full h-full object-cover" />
+
                   ) : (
                     <ImageOff className="h-6 w-6 text-muted-foreground" />
                   )}
