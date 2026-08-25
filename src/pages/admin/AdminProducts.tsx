@@ -107,7 +107,8 @@ export default function AdminProducts({ kind }: Props) {
               <CardContent className="p-3 flex gap-3 items-center">
                 <div className="h-16 w-16 rounded-md overflow-hidden bg-muted flex-shrink-0 flex items-center justify-center">
                   {r.images?.[0] ? (
-                    <img src={r.images[0]} alt={r.title} className="w-full h-full object-cover" />
+                    <StoredImage value={r.images[0]} alt={r.title} className="w-full h-full object-cover" />
+
                   ) : (
                     <ImageOff className="h-6 w-6 text-muted-foreground" />
                   )}
