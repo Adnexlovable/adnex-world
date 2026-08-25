@@ -35,6 +35,27 @@ export default function Auth() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (mode === "forgot") {
+      const parsedEmail = z.string().trim().email().max(255).safeParse(email);
+      if (!parsedEmail.success) {
+        toast.error("Enter a valid email");
+        return;
+      }
+      setBusy(true);
+      try {
+        const { error } = await supabase.auth.resetPasswordForEmail(parsedEmail.data, {
+          redirectTo: `${window.location.origin}/reset-password`,
+        });
+        if (error) throw error;
+        toast.success("Password reset link sent. Check your email.");
+        setMode("signin");
+      } catch (err: any) {
+        toast.error(err.message ?? "Could not send reset email");
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
     const parsed = schema.safeParse({ email, password });
     if (!parsed.success) {
       toast.error(parsed.error.errors[0].message);
