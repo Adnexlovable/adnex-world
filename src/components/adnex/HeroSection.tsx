@@ -75,9 +75,10 @@ export const HeroSection = () => {
           opacity: prefersReducedMotion ? 1 : 0.95,
           backgroundImage: [
             "radial-gradient(ellipse at center, transparent 35%, hsl(var(--background)/0.40) 95%)",
-            "radial-gradient(circle at 92% 90%, hsl(18 100% 65% / 0.55), transparent 50%)",
-            "radial-gradient(circle at 8% 95%, hsl(340 85% 58% / 0.55), transparent 50%)",
-            "radial-gradient(circle at 50% 115%, hsl(28 100% 62% / 0.70), transparent 65%)",
+            "radial-gradient(circle at 92% 90%, hsl(16 100% 62% / 0.62), transparent 50%)",
+            "radial-gradient(circle at 8% 95%, hsl(350 90% 55% / 0.58), transparent 50%)",
+            "radial-gradient(circle at 50% 115%, hsl(22 100% 64% / 0.78), transparent 62%)",
+            "radial-gradient(circle at 50% 0%, hsl(18 95% 58% / 0.22), transparent 55%)",
           ].join(", "),
         }}
       />
@@ -85,16 +86,16 @@ export const HeroSection = () => {
       {/* Floating sunset sparks */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
         {[
-          { top: "18%", left: "12%", size: 4, delay: 0, color: "hsl(20 100% 65%)" },
-          { top: "62%", left: "8%", size: 5, delay: 1.4, color: "hsl(340 90% 60%)" },
-          { top: "82%", left: "28%", size: 3, delay: 0.7, color: "hsl(30 100% 70%)" },
-          { top: "14%", left: "78%", size: 4, delay: 2.1, color: "hsl(25 100% 68%)" },
-          { top: "70%", left: "84%", size: 5, delay: 0.4, color: "hsl(350 85% 62%)" },
-          { top: "38%", left: "60%", size: 3, delay: 1.8, color: "hsl(45 100% 72%)" },
-          { top: "88%", left: "55%", size: 6, delay: 1.1, color: "hsl(15 95% 58%)" },
-          { top: "8%", left: "48%", size: 3, delay: 2.4, color: "hsl(28 100% 75%)" },
-          { top: "48%", left: "92%", size: 4, delay: 0.9, color: "hsl(22 100% 65%)" },
-          { top: "30%", left: "32%", size: 3, delay: 1.6, color: "hsl(35 100% 68%)" },
+          { top: "18%", left: "12%", size: 4, delay: 0, color: "hsl(18 100% 64%)" },
+          { top: "62%", left: "8%", size: 5, delay: 1.4, color: "hsl(350 92% 58%)" },
+          { top: "82%", left: "28%", size: 3, delay: 0.7, color: "hsl(24 100% 66%)" },
+          { top: "14%", left: "78%", size: 4, delay: 2.1, color: "hsl(20 100% 65%)" },
+          { top: "70%", left: "84%", size: 5, delay: 0.4, color: "hsl(352 88% 60%)" },
+          { top: "38%", left: "60%", size: 3, delay: 1.8, color: "hsl(30 100% 70%)" },
+          { top: "88%", left: "55%", size: 6, delay: 1.1, color: "hsl(14 100% 56%)" },
+          { top: "8%", left: "48%", size: 3, delay: 2.4, color: "hsl(22 100% 72%)" },
+          { top: "48%", left: "92%", size: 4, delay: 0.9, color: "hsl(16 100% 62%)" },
+          { top: "30%", left: "32%", size: 3, delay: 1.6, color: "hsl(28 100% 66%)" },
         ].map((s, i) => (
           <motion.span
             key={i}
