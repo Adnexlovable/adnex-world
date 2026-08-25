@@ -47,14 +47,18 @@ export default function AdminProducts({ kind }: Props) {
 
   const del = async () => {
     if (!delId) return;
+    const row = rows.find((x) => x.id === delId);
     const { error } = await supabase.from("admin_products").delete().eq("id", delId);
     if (error) toast.error(error.message);
     else {
+      // Physically remove the files so no outstanding URL can keep serving them.
+      await removeStoredImages(row?.images ?? []);
       toast.success("Deleted");
       setRows((r) => r.filter((x) => x.id !== delId));
     }
     setDelId(null);
   };
+
 
   const filtered = rows.filter((r) =>
     [r.title, r.brand, r.model, r.category]
