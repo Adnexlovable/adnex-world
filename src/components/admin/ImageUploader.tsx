@@ -73,7 +73,7 @@ export function ImageUploader({ value, onChange, max = 8, label = "Photos" }: Pr
       <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
         {value.map((url, i) => (
           <div key={i} className="relative aspect-square rounded-md overflow-hidden border bg-muted">
-            <img src={url} alt="" className="w-full h-full object-cover" loading="lazy" />
+            <StoredImage value={url} className="w-full h-full object-cover" />
             <button
               type="button"
               onClick={() => remove(i)}
