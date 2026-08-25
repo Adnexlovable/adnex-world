@@ -4,7 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { ProductForm, ProductRow } from "@/components/admin/ProductForm";
+import { StoredImage } from "@/components/admin/StoredImage";
+import { removeStoredImages } from "@/lib/productImages";
 import { toast } from "sonner";
+
 import { Plus, Pencil, Trash2, Loader2, Search, ImageOff } from "lucide-react";
 import {
   AlertDialog,
