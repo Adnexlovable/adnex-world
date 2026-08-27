@@ -71,36 +71,38 @@ export const MachinerySection = () => {
             </button>
           </div>
         </div>
-        <div ref={gridRef} className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 scroll-mt-24">
-          {MACHINERY_CATEGORIES.map((cat) => (
+        <div ref={gridRef} className="flex flex-col gap-8 scroll-mt-24">
+          {MACHINERY_CATEGORIES.map((cat, i) => (
             <article
               key={cat.id}
-              className="group relative flex flex-col overflow-hidden rounded-lg border border-border/70 bg-card/70 backdrop-blur-md transition-all duration-500 hover:border-primary hover:-translate-y-2 glow-fire-hover"
+              className="group relative grid lg:grid-cols-2 overflow-hidden rounded-xl border border-border/70 bg-card/70 backdrop-blur-md transition-all duration-500 hover:border-primary glow-fire-hover"
             >
-              <div className="relative h-36 sm:h-44 overflow-hidden">
+              <div
+                className={`relative h-56 sm:h-72 lg:h-full lg:min-h-[22rem] overflow-hidden ${
+                  i % 2 === 1 ? "lg:order-2" : ""
+                }`}
+              >
                 <img
                   src={cat.image}
                   alt={cat.name}
                   loading="lazy"
                   width={1280}
                   height={832}
-                  className="machinery-thumb h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  className="machinery-thumb h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-card/10 to-transparent" />
-                <div className="absolute bottom-3 left-4 right-4">
-                  <h3 className="font-display text-base sm:text-xl uppercase tracking-wider text-gradient-fire">
-                    {cat.name}
-                  </h3>
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-card/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-card/10 lg:to-card/80" />
               </div>
-              <div className="flex flex-1 flex-col p-4 sm:p-5">
-                <p className="text-xs text-muted-foreground mb-4 leading-relaxed hidden sm:block">
+              <div className="flex flex-col justify-center p-6 sm:p-10">
+                <h3 className="font-display text-2xl sm:text-4xl uppercase tracking-wider text-gradient-fire">
+                  {cat.name}
+                </h3>
+                <p className="text-sm sm:text-base text-muted-foreground mt-4 leading-relaxed max-w-xl">
                   {cat.description}
                 </p>
-                <p className="font-display text-[10px] uppercase tracking-[0.3em] text-primary mb-3">
-                  Tap Brand → View Stock
+                <p className="font-display text-[10px] uppercase tracking-[0.3em] text-primary mt-8 mb-3">
+                  Select Brand → View Stock
                 </p>
-                <div className="flex flex-wrap gap-2 mt-auto">
+                <div className="flex flex-wrap gap-2">
                   {cat.brands.map((b) => (
                     <Link
                       key={b.id}
@@ -108,7 +110,7 @@ export const MachinerySection = () => {
                       onMouseEnter={() => prefetchBrandImages(b)}
                       onFocus={() => prefetchBrandImages(b)}
                       onTouchStart={() => prefetchBrandImages(b)}
-                      className="cta-button-glow inline-flex items-center gap-1.5 text-[11px] font-display uppercase tracking-wider px-3 py-1.5 border border-primary/60 text-foreground hover:bg-gradient-fire hover:border-transparent hover:text-primary-foreground transition-all rounded-sm"
+                      className="cta-button-glow inline-flex items-center gap-1.5 text-[11px] font-display uppercase tracking-wider px-3.5 py-2 border border-primary/60 text-foreground hover:bg-gradient-fire hover:border-transparent hover:text-primary-foreground transition-all rounded-sm"
                     >
                       {b.name}
                       <ArrowRight className="h-3 w-3" />
@@ -119,6 +121,7 @@ export const MachinerySection = () => {
             </article>
           ))}
         </div>
+
       </div>
     </section>
   );
