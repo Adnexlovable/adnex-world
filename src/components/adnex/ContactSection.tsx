@@ -28,7 +28,7 @@ export const ContactSection = () => {
         <div className="grid lg:grid-cols-2 gap-8">
           <div className="space-y-4">
             <a
-              href={waLink("Hello ADNEX, I would like to inquire about your products.")}
+              href={waLink(t("contact.waMessage"))}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-5 border border-border bg-card p-6 hover:border-primary hover:shadow-fire transition-all"
@@ -41,7 +41,7 @@ export const ContactSection = () => {
                   {t("contact.whatsapp")}
                 </p>
                 <p className="font-display text-xl text-foreground group-hover:text-primary transition-colors truncate">
-                  {CONTACT.whatsappDisplay}
+                  <span dir="ltr">{CONTACT.whatsappDisplay}</span>
                 </p>
               </div>
             </a>
@@ -58,7 +58,7 @@ export const ContactSection = () => {
                   {t("contact.phone")}
                 </p>
                 <p className="font-display text-xl text-foreground group-hover:text-primary transition-colors truncate">
-                  {CONTACT.phone}
+                  <span dir="ltr">{CONTACT.phone}</span>
                 </p>
               </div>
             </a>
@@ -75,7 +75,7 @@ export const ContactSection = () => {
                   {t("contact.email")}
                 </p>
                 <p className="font-display text-base md:text-xl text-foreground group-hover:text-primary transition-colors truncate">
-                  {CONTACT.email}
+                  <span dir="ltr">{CONTACT.email}</span>
                 </p>
               </div>
             </a>
@@ -95,7 +95,7 @@ export const ContactSection = () => {
 
           <div className="border border-primary/40 overflow-hidden glow-fire min-h-[400px] lg:min-h-full">
             <iframe
-              title="ADNEX Showroom — Muscat, Oman"
+              title={t("contact.mapTitle")}
               src={CONTACT.mapEmbed}
               className="w-full h-full min-h-[400px] grayscale-[40%] contrast-110"
               loading="lazy"
@@ -121,7 +121,7 @@ export const ContactSection = () => {
               );
             })}
             <a
-              href={waLink("Hello ADNEX, I would like to enquire.")}
+              href={waLink(t("common.whatsappGeneric"))}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat with ADNEX on WhatsApp"
