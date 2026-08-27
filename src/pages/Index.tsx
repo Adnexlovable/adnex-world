@@ -4,7 +4,7 @@ import { Truck, Award, Globe } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
 import { Seo } from "@/components/Seo";
 import { HeroSection } from "@/components/adnex/HeroSection";
-import { ProductCard } from "@/components/adnex/ProductCard";
+
 import { MachinerySection } from "@/components/adnex/MachinerySection";
 import { CarsSection } from "@/components/adnex/CarsSection";
 import { InvestmentSection } from "@/components/adnex/InvestmentSection";
