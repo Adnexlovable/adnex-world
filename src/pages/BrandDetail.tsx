@@ -1,20 +1,15 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, MessageCircle, ShoppingCart } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
 import { Seo } from "@/components/Seo";
+import { Footer } from "@/components/adnex/Footer";
 import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
+import { EnquireButton } from "@/components/adnex/EnquireButton";
 import { BRANDS } from "@/data/brands";
-import { waLink } from "@/lib/contact";
 import NotFound from "./NotFound";
 
-interface Props {
-  cartCount: number;
-  pulse: boolean;
-  add: (name: string) => void;
-}
-
-const BrandDetail = ({ cartCount, pulse, add }: Props) => {
+const BrandDetail = () => {
   const { brand: brandId } = useParams<{ brand: string }>();
   const brand = brandId ? BRANDS[brandId] : undefined;
 
@@ -31,13 +26,13 @@ const BrandDetail = ({ cartCount, pulse, add }: Props) => {
         description={`Explore ${brand.models.length} ${brand.name} ${brand.category.toLowerCase()} available for import and delivery in Oman through ADNEX.`}
         path={`/cars/${brand.id}`}
       />
-      <Header cartCount={cartCount} pulse={pulse} />
+      <Header />
 
       <section className="relative pt-32 pb-20 px-6 overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <Link
             to="/#cars"
-            className="inline-flex items-center gap-2 mb-10 px-4 py-2 border border-border text-sm font-display uppercase tracking-widest text-foreground hover:border-primary hover:text-primary transition-all"
+            className="inline-flex items-center gap-2 mb-10 px-4 py-2 border border-border text-sm font-display uppercase tracking-widest text-foreground hover:border-primary hover:text-primary transition-all rounded-sm"
           >
             <ArrowLeft className="h-4 w-4" /> Back to Cars
           </Link>
@@ -51,11 +46,11 @@ const BrandDetail = ({ cartCount, pulse, add }: Props) => {
             </h1>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="-mx-6 px-6 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 sm:overflow-visible">
             {brand.models.map((model) => (
               <article
                 key={model.name}
-                className="group relative overflow-hidden border border-border bg-card transition-all duration-500 hover:border-primary hover:-translate-y-2 glow-fire-hover"
+                className="group shrink-0 w-[78%] snap-start sm:w-auto relative overflow-hidden rounded-lg border border-border/70 bg-card/80 transition-all duration-500 hover:border-primary hover:-translate-y-2 glow-fire-hover"
               >
                 <div className="relative h-56 overflow-hidden">
                   <img
@@ -67,31 +62,11 @@ const BrandDetail = ({ cartCount, pulse, add }: Props) => {
                   <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
                 </div>
                 <div className="p-6">
-                  <h3 className="font-display text-xl uppercase tracking-wider text-primary mb-2">
+                  <h2 className="font-display text-xl uppercase tracking-wider text-primary mb-2">
                     {model.name}
-                  </h3>
-                  <p className="text-sm text-muted-foreground mb-4">{model.desc}</p>
-                  <p className="text-sm text-muted-foreground mb-5">
-                    Price: <span className="text-accent font-display tracking-wider">Contact for Price</span>
-                  </p>
-                  <div className="flex gap-2">
-                    <a
-                      href={waLink(
-                        `Hello ADNEX, I am interested in the ${brand.name} *${model.name}*. Please share details and pricing.`
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 flex items-center justify-center gap-2 px-3 py-3 font-display text-xs uppercase tracking-widest border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all rounded-sm"
-                    >
-                      <MessageCircle className="h-4 w-4" /> Enquiry
-                    </a>
-                    <button
-                      onClick={() => add(`${brand.name} — ${model.name}`)}
-                      className="flex-1 flex items-center justify-center gap-2 px-3 py-3 font-display text-xs uppercase tracking-widest bg-primary text-primary-foreground hover:bg-primary/85 transition-all rounded-sm"
-                    >
-                      <ShoppingCart className="h-4 w-4" /> Add to Cart
-                    </button>
-                  </div>
+                  </h2>
+                  <p className="text-sm text-muted-foreground mb-5">{model.desc}</p>
+                  <EnquireButton subject={`${brand.name} ${model.name}`} />
                 </div>
               </article>
             ))}
@@ -99,6 +74,7 @@ const BrandDetail = ({ cartCount, pulse, add }: Props) => {
         </div>
       </section>
 
+      <Footer />
       <WhatsAppButton />
     </div>
   );

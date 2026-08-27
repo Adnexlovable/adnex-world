@@ -1,15 +1,11 @@
 import { useEffect, useState } from "react";
-import { ShoppingBag, Menu, X } from "lucide-react";
+import { Menu, X, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Link } from "react-router-dom";
+import { waLink } from "@/lib/contact";
 
-interface HeaderProps {
-  cartCount: number;
-  pulse: boolean;
-}
-
-export const Header = ({ cartCount, pulse }: HeaderProps) => {
+export const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { t, lang, setLang } = useLanguage();
@@ -19,7 +15,7 @@ export const Header = ({ cartCount, pulse }: HeaderProps) => {
     { href: "/#about", label: t("nav.about") },
     { href: "/#machinery", label: t("nav.machinery") },
     { href: "/#cars", label: t("nav.cars") },
-    { href: "/#accessories", label: t("nav.accessories") },
+    { href: "/#spare-parts", label: "Spare Parts" },
     { href: "/#investment", label: t("nav.investment") },
     { href: "/#testimonials", label: t("nav.testimonials") },
     { href: "/#contact", label: t("nav.contact") },
@@ -83,14 +79,13 @@ export const Header = ({ cartCount, pulse }: HeaderProps) => {
             {lang === "en" ? "العربية" : "EN"}
           </button>
           <a
-            href="/#selection"
-            className={cn(
-              "flex items-center gap-2 px-4 py-2 border border-primary text-primary font-display text-xs uppercase tracking-wider hover:bg-primary hover:text-primary-foreground transition-all",
-              pulse && "animate-pulse"
-            )}
+            href={waLink("Hello ADNEX, I would like to enquire.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 py-2 border border-primary text-primary font-display text-xs uppercase tracking-wider hover:bg-primary hover:text-primary-foreground transition-all"
           >
-            <ShoppingBag className="h-4 w-4" />
-            {t("nav.selection")} ({cartCount})
+            <MessageCircle className="h-4 w-4" />
+            Enquire
           </a>
         </nav>
 
@@ -126,11 +121,13 @@ export const Header = ({ cartCount, pulse }: HeaderProps) => {
               </a>
             ))}
             <a
-              href="/#selection"
+              href={waLink("Hello ADNEX, I would like to enquire.")}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setOpen(false)}
               className="flex items-center gap-2 font-display text-sm uppercase text-primary"
             >
-              <ShoppingBag className="h-4 w-4" /> {t("nav.selection")} ({cartCount})
+              <MessageCircle className="h-4 w-4" /> Enquire on WhatsApp
             </a>
           </nav>
         </div>

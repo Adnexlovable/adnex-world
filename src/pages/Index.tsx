@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { Trash2, Send, Truck, Award, Globe } from "lucide-react";
+import { Truck, Award, Globe } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
 import { Seo } from "@/components/Seo";
 import { HeroSection } from "@/components/adnex/HeroSection";
@@ -12,26 +12,17 @@ import { OffroadKitSection } from "@/components/adnex/OffroadKitSection";
 import { TestimonialsSection } from "@/components/adnex/TestimonialsSection";
 import { ContactSection } from "@/components/adnex/ContactSection";
 import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
+import { Footer } from "@/components/adnex/Footer";
+import { COMPANY, CONTACT, SOCIAL_URLS } from "@/lib/contact";
 import { ParallaxToggle } from "@/components/adnex/ParallaxToggle";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useMobileParallax } from "@/hooks/useMobileParallax";
-import { toast } from "sonner";
 import tent from "@/assets/roof-tent.jpg";
 import recovery from "@/assets/recovery-gear.jpg";
 import camping from "@/assets/camping-furniture.jpg";
 import fridge from "@/assets/car-fridge.jpg";
 
-const RECIPIENT = "adnant.t636@gmail.com";
-
-interface IndexProps {
-  items: string[];
-  pulse: boolean;
-  add: (name: string) => void;
-  remove: (idx: number) => void;
-  clear: () => void;
-}
-
-const Index = ({ items, pulse, add, remove }: IndexProps) => {
+const Index = () => {
   const { t } = useLanguage();
   const location = useLocation();
 
@@ -46,21 +37,6 @@ const Index = ({ items, pulse, add, remove }: IndexProps) => {
     }
   }, [location]);
 
-  const submit = () => {
-    if (items.length === 0) {
-      toast.error("Please select at least one product before submitting.");
-      return;
-    }
-    const subject = "ADNEX Website Inquiry - Product Selection List";
-    const body =
-      "Hello ADNEX Team,\n\nI am interested in the following products listed on your website:\n\n" +
-      items.map((it, i) => `${i + 1}. ${it}`).join("\n") +
-      "\n\nPlease provide me with more details and pricing.\n\nThank you.";
-    window.location.href = `mailto:${RECIPIENT}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
-  };
-
   return (
     <div className="min-h-screen text-foreground">
       <Seo
@@ -72,23 +48,26 @@ const Index = ({ items, pulse, add, remove }: IndexProps) => {
           "@type": "Organization",
           name: "ADNEX",
           url: "https://adnex.world",
+          legalName: COMPANY.legalName,
+          telephone: CONTACT.phone,
+          email: CONTACT.email,
           areaServed: "OM",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Muscat",
+            addressCountry: "OM",
+          },
+          sameAs: SOCIAL_URLS,
           description:
             "Import and supply of heavy construction machinery, luxury 4x4 vehicles and outdoor equipment in the Sultanate of Oman.",
         }}
       />
-      <Header cartCount={items.length} pulse={pulse} />
+      <Header />
 
       <HeroSection />
 
       {/* ABOUT */}
-      <section id="about" className="relative py-28 px-6 overflow-hidden">
-        {/* sunset glow band */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-64 opacity-70"
-          style={{ background: "var(--gradient-sunset)" }}
-        />
+      <section id="about" className="section-seamless relative py-28 px-6 overflow-hidden">
         <div className="relative max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-20">
             <div className="lg:col-span-5">
@@ -115,14 +94,14 @@ const Index = ({ items, pulse, add, remove }: IndexProps) => {
           </div>
 
           {/* Credentials strip */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border border border-border mb-16">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/[0.06] rounded-xl overflow-hidden mb-16">
             {[
               { value: "12+", label: "Years in Operation" },
-              { value: "500+", label: "Units Delivered" },
+              { value: "60+", label: "Units Delivered" },
               { value: "20+", label: "Global Suppliers" },
               { value: "100%", label: "Inspected Stock" },
             ].map(({ value, label }) => (
-              <div key={label} className="bg-card px-6 py-8 text-center">
+              <div key={label} className="bg-neutral-950/70 px-6 py-8 text-center">
                 <p className="font-display text-3xl md:text-4xl text-gradient-fire">{value}</p>
                 <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
                   {label}
@@ -139,7 +118,7 @@ const Index = ({ items, pulse, add, remove }: IndexProps) => {
             ].map(({ Icon, title, desc }) => (
               <div
                 key={title}
-                className="relative border border-border bg-card p-8 hover:border-primary transition-colors group overflow-hidden"
+                className="relative rounded-xl border border-white/[0.07] bg-neutral-950/60 p-8 hover:border-primary/60 transition-colors group overflow-hidden"
               >
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-fire opacity-0 group-hover:opacity-100 transition-opacity" />
                 <Icon className="h-9 w-9 text-primary mb-5 group-hover:scale-110 transition-transform" />
@@ -162,27 +141,27 @@ const Index = ({ items, pulse, add, remove }: IndexProps) => {
       <CarsSection />
 
       {/* ACCESSORIES */}
-      <section id="accessories" className="relative py-24 px-6 overflow-hidden">
+      <section id="accessories" className="section-seamless relative py-24 px-6 overflow-hidden">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-4">
-              Touring Gear
+              Genuine & Aftermarket
             </p>
             <h2 className="font-display text-4xl md:text-6xl uppercase tracking-wider">
-              Outdoor <span className="text-gradient-fire">Accessories</span>
+              Machinery <span className="text-gradient-fire">Spare Parts</span>
             </h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <ProductCard title="Roof Top Tents" image={tent} onAdd={() => add("Roof Top Tent")} />
-            <ProductCard title="Recovery Gear" image={recovery} onAdd={() => add("Recovery Boards & Gear")} />
-            <ProductCard title="Camping Furniture" image={camping} onAdd={() => add("Camping Furniture")} />
-            <ProductCard title="Portable Car Fridge" image={fridge} onAdd={() => add("Portable Car Fridge")} />
+            <ProductCard title="Roof Top Tents" image={tent} />
+            <ProductCard title="Recovery Gear" image={recovery} />
+            <ProductCard title="Camping Furniture" image={camping} />
+            <ProductCard title="Portable Car Fridge" image={fridge} />
           </div>
         </div>
       </section>
 
       {/* 4×4 OFFROAD KIT */}
-      <OffroadKitSection add={add} />
+      <OffroadKitSection />
 
       {/* TESTIMONIALS */}
       <TestimonialsSection />
@@ -190,70 +169,7 @@ const Index = ({ items, pulse, add, remove }: IndexProps) => {
       {/* CONTACT */}
       <ContactSection />
 
-      {/* SELECTION / INQUIRY */}
-      <section id="selection" className="relative py-24 px-6 border-t border-border overflow-hidden">
-        <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-12">
-            <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-4">
-              Your Inquiry
-            </p>
-            <h2 className="font-display text-4xl md:text-5xl uppercase tracking-wider">
-              Selection <span className="text-gradient-fire">List</span>
-            </h2>
-          </div>
-
-          <div className="border-2 border-dashed border-primary/60 bg-card p-8 md:p-12 shadow-card-elevated">
-            {items.length === 0 ? (
-              <p className="text-center text-muted-foreground py-12 font-display uppercase tracking-wider">
-                No items selected yet. Browse the catalogue above.
-              </p>
-            ) : (
-              <ul className="space-y-3 mb-8">
-                {items.map((item, i) => (
-                  <li
-                    key={i}
-                    className="flex items-center justify-between bg-background border border-border px-4 py-3 group hover:border-primary transition-colors"
-                  >
-                    <span className="flex items-center gap-4">
-                      <span className="font-display text-primary text-sm w-6">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span>{item}</span>
-                    </span>
-                    <button
-                      onClick={() => remove(i)}
-                      className="text-muted-foreground hover:text-destructive transition-colors"
-                      aria-label={`Remove ${item}`}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <button
-              onClick={submit}
-              disabled={items.length === 0}
-              className="w-full flex items-center justify-center gap-3 bg-gradient-fire text-primary-foreground py-5 font-display text-base md:text-lg uppercase tracking-[0.2em] hover:shadow-fire transition-all disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              <Send className="h-5 w-5" />
-              Submit Inquiry to ADNEX
-            </button>
-
-            <p className="text-xs text-muted-foreground text-center mt-4">
-              Opens your email client to send to {RECIPIENT}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <footer className="border-t border-border py-10 px-6 text-center">
-        <p className="font-display text-2xl tracking-[0.3em] text-gradient-fire mb-2">ADNEX</p>
-        <p className="text-sm text-muted-foreground">
-          © 2026 ADNEX. Professional Machinery & Automotive Solutions. Sultanate of Oman.
-        </p>
-      </footer>
+      <Footer />
 
       <WhatsAppButton />
       <ParallaxToggle />

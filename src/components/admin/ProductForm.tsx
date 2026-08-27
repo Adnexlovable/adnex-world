@@ -8,6 +8,7 @@ import { Switch } from "@/components/ui/switch";
 import { ImageUploader } from "./ImageUploader";
 import { toast } from "sonner";
 import { Loader2, Save, X } from "lucide-react";
+import { CATEGORY_OPTIONS, slugifyValue } from "@/lib/catalog";
 
 export interface ProductRow {
   id?: string;
@@ -64,6 +65,15 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
   useEffect(() => {
     if (initial) setForm({ kind, variants: [], options: [], images: [], ...initial });
   }, [initial, kind]);
+
+  const selectedCategory = CATEGORY_OPTIONS.find(
+    (c) => slugifyValue(c.name) === slugifyValue(form.category),
+  );
+  const brandOptions = selectedCategory?.brands ?? [];
+  const selectedBrand = brandOptions.find(
+    (b) => slugifyValue(b.name) === slugifyValue(form.brand),
+  );
+  const modelOptions = (selectedBrand?.models ?? []).map((m) => m.name);
 
   const update = <K extends keyof ProductRow>(k: K, v: ProductRow[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
@@ -130,18 +140,79 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
                 <Label htmlFor="title">Name *</Label>
                 <Input id="title" value={form.title} onChange={(e) => update("title", e.target.value)} required />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="brand">Brand</Label>
-                <Input id="brand" value={form.brand ?? ""} onChange={(e) => update("brand", e.target.value)} />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="model">Model</Label>
-                <Input id="model" value={form.model ?? ""} onChange={(e) => update("model", e.target.value)} />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="category">Category</Label>
-                <Input id="category" value={form.category ?? ""} onChange={(e) => update("category", e.target.value)} />
-              </div>
+              {kind === "machinery" ? (
+                <>
+                  <div className="space-y-2">
+                    <Label htmlFor="category">Category *</Label>
+                    <select
+                      id="category"
+                      value={form.category ?? ""}
+                      onChange={(e) => {
+                        update("category", e.target.value);
+                        update("brand", "");
+                        update("model", "");
+                      }}
+                      className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+                    >
+                      <option value="">Select category…</option>
+                      {CATEGORY_OPTIONS.map((c) => (
+                        <option key={c.id} value={c.name}>{c.name}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="brand">Brand</Label>
+                    <select
+                      id="brand"
+                      value={form.brand ?? ""}
+                      onChange={(e) => {
+                        update("brand", e.target.value);
+                        update("model", "");
+                      }}
+                      disabled={brandOptions.length === 0}
+                      className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm disabled:opacity-50"
+                    >
+                      <option value="">
+                        {brandOptions.length ? "Select brand…" : "Select a category first"}
+                      </option>
+                      {brandOptions.map((b) => (
+                        <option key={b.id} value={b.name}>{b.name}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="space-y-2 sm:col-span-2">
+                    <Label htmlFor="model">Model</Label>
+                    <Input
+                      id="model"
+                      list="model-options"
+                      value={form.model ?? ""}
+                      onChange={(e) => update("model", e.target.value)}
+                      placeholder={modelOptions[0] ? `e.g. ${modelOptions[0]}` : "Model name"}
+                    />
+                    <datalist id="model-options">
+                      {modelOptions.map((m) => (
+                        <option key={m} value={m} />
+                      ))}
+                    </datalist>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="space-y-2">
+                    <Label htmlFor="brand">Brand</Label>
+                    <Input id="brand" value={form.brand ?? ""} onChange={(e) => update("brand", e.target.value)} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="model">Model</Label>
+                    <Input id="model" value={form.model ?? ""} onChange={(e) => update("model", e.target.value)} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="category">Category</Label>
+                    <Input id="category" value={form.category ?? ""} onChange={(e) => update("category", e.target.value)} />
+                  </div>
+                </>
+              )}
+
               <div className="space-y-2">
                 <Label htmlFor="color">Color</Label>
                 <Input id="color" value={form.color ?? ""} onChange={(e) => update("color", e.target.value)} />

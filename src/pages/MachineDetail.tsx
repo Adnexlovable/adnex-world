@@ -1,6 +1,5 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, Download, Plus, MessageCircle, Check } from "lucide-react";
-import { useState } from "react";
+import { ArrowLeft, Download, MessageCircle } from "lucide-react";
 import { getMachine } from "@/data/machines";
 import { downloadSpecPdf } from "@/lib/spec-pdf";
 import { waLink } from "@/lib/contact";
@@ -8,20 +7,14 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { Header } from "@/components/adnex/Header";
 import { Seo } from "@/components/Seo";
 import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
-import { toast } from "sonner";
+import { Footer } from "@/components/adnex/Footer";
+import { EnquireButton } from "@/components/adnex/EnquireButton";
 
-interface Props {
-  cartCount: number;
-  pulse: boolean;
-  add: (name: string) => void;
-}
-
-export const MachineDetail = ({ cartCount, pulse, add }: Props) => {
+export const MachineDetail = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
   const { t } = useLanguage();
   const machine = slug ? getMachine(slug) : undefined;
-  const [added, setAdded] = useState(false);
 
   if (!machine) {
     return (
@@ -36,13 +29,6 @@ export const MachineDetail = ({ cartCount, pulse, add }: Props) => {
       </div>
     );
   }
-
-  const handleAdd = () => {
-    add(machine.title);
-    setAdded(true);
-    toast.success(`${machine.title} added`);
-    setTimeout(() => setAdded(false), 1500);
-  };
 
   return (
     <div className="min-h-screen text-foreground">
@@ -59,7 +45,7 @@ export const MachineDetail = ({ cartCount, pulse, add }: Props) => {
           brand: { "@type": "Brand", name: "ADNEX" },
         }}
       />
-      <Header cartCount={cartCount} pulse={pulse} />
+      <Header />
 
       <div className="pt-28 pb-16 px-6">
         <div className="max-w-6xl mx-auto">
@@ -101,13 +87,7 @@ export const MachineDetail = ({ cartCount, pulse, add }: Props) => {
               </div>
 
               <div className="space-y-3">
-                <button
-                  onClick={handleAdd}
-                  className="w-full flex items-center justify-center gap-2 bg-gradient-fire text-primary-foreground py-4 font-display uppercase tracking-widest hover:shadow-fire transition-all"
-                >
-                  {added ? <Check className="h-5 w-5" /> : <Plus className="h-5 w-5" />}
-                  {added ? "Added" : t("machine.add")}
-                </button>
+                <EnquireButton subject={machine.title} className="py-4 text-sm" />
                 <div className="grid sm:grid-cols-2 gap-3">
                   <button
                     onClick={() => downloadSpecPdf(machine)}
@@ -164,6 +144,7 @@ export const MachineDetail = ({ cartCount, pulse, add }: Props) => {
           </div>
         </div>
       </div>
+      <Footer />
       <WhatsAppButton />
     </div>
   );
