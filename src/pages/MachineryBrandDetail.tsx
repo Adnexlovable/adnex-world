@@ -26,11 +26,14 @@ const MachineryBrandDetail = () => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [categoryId, brandId]);
 
+  const categoryName = result?.category.name;
+  const brandName = result?.brand.name;
+
   useEffect(() => {
-    if (!result) return;
+    if (!categoryName || !brandName) return;
     let active = true;
     setLoading(true);
-    fetchBrandProducts(result.category.name, result.brand.name).then((rows) => {
+    fetchBrandProducts(categoryName, brandName).then((rows) => {
       if (!active) return;
       setProducts(rows);
       setLoading(false);
@@ -38,7 +41,7 @@ const MachineryBrandDetail = () => {
     return () => {
       active = false;
     };
-  }, [result?.category.name, result?.brand.name, result]);
+  }, [categoryName, brandName]);
 
   if (!result) return <NotFound />;
   const { category, brand } = result;
