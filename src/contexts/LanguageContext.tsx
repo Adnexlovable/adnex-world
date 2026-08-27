@@ -16,7 +16,7 @@ const translations: Record<Language, Dict> = {
     "nav.contact": "Contact",
     "nav.selection": "Selection",
     "hero.tag": "Est. 2014 — Sultanate of Oman",
-    "hero.subtitle": "Heavy Machinery • Luxury 4×4 • Touring Gear",
+    "hero.subtitle": "Heavy Machinery • Luxury 4×4 • Spare Parts",
     "hero.cta1": "Explore Range",
     "hero.cta2": "Build Inquiry",
     "contact.tag": "Get in Touch",
