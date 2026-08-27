@@ -46,7 +46,7 @@ const translations: Record<Language, Dict> = {
     "nav.contact": "اتصل بنا",
     "nav.selection": "القائمة",
     "hero.tag": "تأسست 2014 — سلطنة عُمان",
-    "hero.subtitle": "معدات ثقيلة • سيارات فاخرة • معدات سفر",
+    "hero.subtitle": "معدات ثقيلة • سيارات فاخرة • قطع غيار",
     "hero.cta1": "استعرض المجموعة",
     "hero.cta2": "أنشئ استفسارك",
     "contact.tag": "تواصل معنا",
