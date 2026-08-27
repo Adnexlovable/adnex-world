@@ -68,7 +68,7 @@ const MachineryBrandDetail = () => {
   return (
     <div className="min-h-screen text-foreground">
       <Seo
-        title={`${brand.name} ${category.name} | ADNEX Oman`.slice(0, 60)}
+        title={`${brand.name} ${t(`machinery.cat.${category.id}`, category.name)} | ADNEX Oman`.slice(0, 60)}
         description={`${brand.name} ${category.name.toLowerCase()} stock supplied by ADNEX in Oman — live availability, specifications and WhatsApp enquiry.`}
         path={`/machinery/${category.id}/${brand.id}`}
         jsonLd={[
@@ -84,7 +84,7 @@ const MachineryBrandDetail = () => {
           {
             "@context": "https://schema.org",
             "@type": "ItemList",
-            name: `${brand.name} ${category.name} — ADNEX Oman`,
+            name: `${brand.name} ${t(`machinery.cat.${category.id}`, category.name)} — ADNEX Oman`,
             itemListElement: cards.map((c, i) => ({
               "@type": "ListItem",
               position: i + 1,
@@ -112,17 +112,17 @@ const MachineryBrandDetail = () => {
       <section className="relative h-[52vh] min-h-[340px] w-full overflow-hidden">
         <img
           src={heroImage}
-          alt={`${brand.name} ${category.name}`}
+          alt={`${brand.name} ${t(`machinery.cat.${category.id}`, category.name)}`}
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/40" />
         <div className="absolute inset-x-0 bottom-0 px-6 pb-10">
           <div className="max-w-7xl mx-auto">
             <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-3">
-              {category.name}
+              {t(`machinery.cat.${category.id}`, category.name)}
             </p>
             <h1 className="font-display text-4xl md:text-6xl uppercase tracking-wider">
-              {brand.name} <span className="text-gradient-fire">Stock</span>
+              {brand.name} <span className="text-gradient-fire">{t("brand.stock")}</span>
             </h1>
           </div>
         </div>
@@ -135,19 +135,19 @@ const MachineryBrandDetail = () => {
               to="/#machinery"
               className="inline-flex items-center gap-2 px-4 py-2 border border-border text-sm font-display uppercase tracking-widest text-foreground hover:border-primary hover:text-primary transition-all rounded-sm"
             >
-              <ArrowLeft className="h-4 w-4" /> Back to Machinery
+              <ArrowLeft className="h-4 w-4 rtl:rotate-180" /> {t("brand.backToMachinery")}
             </Link>
 
             <nav
-              aria-label="Breadcrumb"
+              aria-label={t("brand.breadcrumb")}
               className="flex items-center gap-2 text-[11px] font-display uppercase tracking-[0.25em] px-3 py-2 border border-border/60 rounded-sm bg-card/40 backdrop-blur-sm"
             >
               <Link to="/#machinery" className="text-muted-foreground hover:text-primary transition-all">
-                Machinery
+                {t("brand.machinery")}
               </Link>
-              <ChevronRight className="h-3 w-3 text-primary/50" />
-              <span className="text-muted-foreground">{category.name}</span>
-              <ChevronRight className="h-3 w-3 text-primary/50" />
+              <ChevronRight className="h-3 w-3 text-primary/50 rtl:rotate-180" />
+              <span className="text-muted-foreground">{t(`machinery.cat.${category.id}`, category.name)}</span>
+              <ChevronRight className="h-3 w-3 text-primary/50 rtl:rotate-180" />
               <span
                 aria-current="page"
                 className="px-2 py-1 -my-1 rounded-sm bg-gradient-fire text-primary-foreground shadow-fire"
@@ -218,7 +218,7 @@ const MachineryBrandDetail = () => {
                         {card.spec}
                       </p>
                     )}
-                    <EnquireButton subject={`${brand.name} ${card.title} (${category.name})`} />
+                    <EnquireButton subject={`${brand.name} ${card.title} (${t(`machinery.cat.${category.id}`, category.name)})`} />
                   </div>
                 </article>
               ))}

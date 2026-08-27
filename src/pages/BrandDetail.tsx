@@ -22,7 +22,7 @@ const BrandDetail = () => {
   return (
     <div className="min-h-screen text-foreground">
       <Seo
-        title={`${brand.name} ${brand.category} in Oman | ADNEX`.slice(0, 60)}
+        title={`${brand.name} ${t(`cars.cat.${brand.category}`, brand.category)} in Oman | ADNEX`.slice(0, 60)}
         description={`Explore ${brand.models.length} ${brand.name} ${brand.category.toLowerCase()} available for import and delivery in Oman through ADNEX.`}
         path={`/cars/${brand.id}`}
         jsonLd={[
@@ -37,7 +37,7 @@ const BrandDetail = () => {
           {
             "@context": "https://schema.org",
             "@type": "ItemList",
-            name: `${brand.name} ${brand.category} — ADNEX Oman`,
+            name: `${brand.name} ${t(`cars.cat.${brand.category}`, brand.category)} — ADNEX Oman`,
             itemListElement: brand.models.map((model, i) => ({
               "@type": "ListItem",
               position: i + 1,
@@ -67,15 +67,15 @@ const BrandDetail = () => {
             to="/#cars"
             className="inline-flex items-center gap-2 mb-10 px-4 py-2 border border-border text-sm font-display uppercase tracking-widest text-foreground hover:border-primary hover:text-primary transition-all rounded-sm"
           >
-            <ArrowLeft className="h-4 w-4" /> Back to Cars
+            <ArrowLeft className="h-4 w-4 rtl:rotate-180" /> {t("brand.backToCars")}
           </Link>
 
           <div className="text-center mb-14">
             <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-4">
-              {brand.category}
+              {t(`cars.cat.${brand.category}`, brand.category)}
             </p>
             <h1 className="font-display text-4xl md:text-6xl uppercase tracking-wider">
-              {brand.name} <span className="text-gradient-fire">Collection</span>
+              {brand.name} <span className="text-gradient-fire">{t("brand.collection")}</span>
             </h1>
           </div>
 
