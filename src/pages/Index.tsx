@@ -8,19 +8,15 @@ import { ProductCard } from "@/components/adnex/ProductCard";
 import { MachinerySection } from "@/components/adnex/MachinerySection";
 import { CarsSection } from "@/components/adnex/CarsSection";
 import { InvestmentSection } from "@/components/adnex/InvestmentSection";
-import { OffroadKitSection } from "@/components/adnex/OffroadKitSection";
+import { SparePartsSection } from "@/components/adnex/SparePartsSection";
 import { TestimonialsSection } from "@/components/adnex/TestimonialsSection";
 import { ContactSection } from "@/components/adnex/ContactSection";
 import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
 import { Footer } from "@/components/adnex/Footer";
 import { COMPANY, CONTACT, SOCIAL_URLS } from "@/lib/contact";
-import { ParallaxToggle } from "@/components/adnex/ParallaxToggle";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useMobileParallax } from "@/hooks/useMobileParallax";
-import tent from "@/assets/roof-tent.jpg";
-import recovery from "@/assets/recovery-gear.jpg";
-import camping from "@/assets/camping-furniture.jpg";
-import fridge from "@/assets/car-fridge.jpg";
+
 
 const Index = () => {
   const { t } = useLanguage();
