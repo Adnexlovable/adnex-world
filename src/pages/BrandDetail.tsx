@@ -46,12 +46,13 @@ const BrandDetail = () => {
             </h1>
           </div>
 
-          <div className="-mx-6 px-6 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 sm:overflow-visible">
+          <div className="-mx-6 px-6 flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-4 scroll-smooth">
             {brand.models.map((model) => (
               <article
                 key={model.name}
-                className="group shrink-0 w-[78%] snap-start sm:w-auto relative overflow-hidden rounded-lg border border-border/70 bg-card/80 transition-all duration-500 hover:border-primary hover:-translate-y-2 glow-fire-hover"
+                className="group shrink-0 w-[78%] sm:w-[46%] lg:w-[31%] snap-start relative overflow-hidden rounded-lg border border-border/70 bg-card/80 transition-all duration-500 hover:border-primary hover:-translate-y-2 glow-fire-hover"
               >
+
                 <div className="relative h-56 overflow-hidden">
                   <img
                     src={model.img}

@@ -151,12 +151,13 @@ const MachineryBrandDetail = () => {
               <Loader2 className="h-6 w-6 animate-spin" />
             </div>
           ) : (
-            <div className="-mx-6 px-6 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible">
+            <div className="-mx-6 px-6 flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory pb-4 scroll-smooth">
               {cards.map((card) => (
                 <article
                   key={card.key}
-                  className="group shrink-0 w-[78%] snap-start md:w-auto overflow-hidden rounded-lg border border-border/70 bg-card/80 transition-all duration-500 hover:border-primary hover:-translate-y-2 glow-fire-hover"
+                  className="group shrink-0 w-[78%] sm:w-[46%] lg:w-[31%] snap-start overflow-hidden rounded-lg border border-border/70 bg-card/80 transition-all duration-500 hover:border-primary hover:-translate-y-2 glow-fire-hover"
                 >
+
                   <div className="relative h-52 overflow-hidden bg-secondary">
                     {card.storagePath ? (
                       <StoredImage
