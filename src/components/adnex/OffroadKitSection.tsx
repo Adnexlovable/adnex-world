@@ -71,7 +71,6 @@ export const OffroadKitSection = () => (
             description={p.description}
             price={p.price}
             specs={p.specs}
-            enquiry
           />
         ))}
       </div>
