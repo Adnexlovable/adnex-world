@@ -81,6 +81,38 @@ export async function fetchBrandProducts(
     }));
 }
 
+/** Fetch every published product in a category (used by the spare parts section). */
+export async function fetchCategoryProducts(
+  categorySlug: string,
+): Promise<CatalogProduct[]> {
+  const { data, error } = await supabase
+    .from("admin_products")
+    .select(
+      "id, slug, title, model, brand, category, description, cover_image, images, specs",
+    )
+    .eq("published", true)
+    .order("created_at", { ascending: false });
+
+  if (error || !data) return [];
+
+  return data
+    .filter((row) => slugifyValue(row.category) === slugifyValue(categorySlug))
+    .map((row) => ({
+      id: row.id,
+      slug: row.slug,
+      title: row.title,
+      model: row.model,
+      brand: row.brand,
+      category: row.category,
+      description: row.description,
+      cover_image: row.cover_image,
+      images: Array.isArray(row.images) ? (row.images as string[]) : [],
+      specs: toSpecs(row.specs),
+    }));
+}
+
+
+
 /** Pull an HP / hours style headline value out of a product's specs. */
 export function powerOrHours(product: CatalogProduct): string | null {
   const entries = Object.entries(product.specs);
