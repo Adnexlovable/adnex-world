@@ -7,6 +7,7 @@ import { waLink, CONTACT } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 import { getStoredLead, leadSchema, submitLead, type LeadInput } from "@/lib/leads";
 import { toast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface EnquireButtonProps {
   /** Item the visitor is enquiring about — used in the WhatsApp message. */
@@ -26,9 +27,10 @@ const empty: LeadInput = { name: "", email: "", phone: "", company: "" };
 export const EnquireButton = ({
   subject,
   className,
-  label = "Enquire on WhatsApp",
+  label,
   variant = "solid",
 }: EnquireButtonProps) => {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<LeadInput>(empty);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -61,8 +63,8 @@ export const EnquireButton = ({
       await submitLead(parsed.data, subject);
     } catch {
       toast({
-        title: "Could not save your details",
-        description: "Please try again in a moment.",
+        title: t("enquire.errorTitle"),
+        description: t("enquire.errorBody"),
         variant: "destructive",
       });
       setSending(false);
@@ -70,12 +72,12 @@ export const EnquireButton = ({
     }
 
     const lines = [
-      `Hello ADNEX, I would like to enquire about: *${subject}*.`,
-      `Name: ${parsed.data.name.trim()}`,
-      `Company: ${parsed.data.company?.trim() || "—"}`,
-      `Email: ${parsed.data.email.trim()}`,
-      `Contact: ${parsed.data.phone.trim()}`,
-      "Please share availability, specifications and pricing.",
+      `${t("enquire.waIntro")} *${subject}*.`,
+      `${t("enquire.waName")}: ${parsed.data.name.trim()}`,
+      `${t("enquire.waCompany")}: ${parsed.data.company?.trim() || "—"}`,
+      `${t("enquire.waEmail")}: ${parsed.data.email.trim()}`,
+      `${t("enquire.waPhone")}: ${parsed.data.phone.trim()}`,
+      t("enquire.waClose"),
     ];
     window.open(waLink(lines.join("\n")), "_blank", "noopener,noreferrer");
     setSending(false);
@@ -96,40 +98,40 @@ export const EnquireButton = ({
         )}
       >
         <MessageCircle className="h-4 w-4" />
-        {label}
+        {label ?? t("enquire.button")}
       </button>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-md border-border bg-card">
           <DialogHeader>
             <DialogTitle className="font-display uppercase tracking-wider text-lg">
-              Register to Enquire
+              {t("enquire.title")}
             </DialogTitle>
             <DialogDescription className="text-xs">
-              {subject} — share your business details and we continue on WhatsApp{" "}
-              {CONTACT.whatsappDisplay}.
+              {subject} — {t("enquire.description")}{" "}
+              <span dir="ltr">{CONTACT.whatsappDisplay}</span>.
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={send} className="space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="enq-name">Full name *</Label>
-                <Input id="enq-name" value={form.name} onChange={set("name")} autoComplete="name" placeholder="Full name" />
+                <Label htmlFor="enq-name">{t("enquire.name")}</Label>
+                <Input id="enq-name" value={form.name} onChange={set("name")} autoComplete="name" placeholder={t("enquire.namePlaceholder")} />
                 {errors.name && <p className="text-xs text-destructive">{errors.name}</p>}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="enq-company">Company</Label>
+                <Label htmlFor="enq-company">{t("enquire.company")}</Label>
                 <Input
                   id="enq-company"
                   value={form.company ?? ""}
                   onChange={set("company")}
                   autoComplete="organization"
-                  placeholder="Company name"
+                  placeholder={t("enquire.companyPlaceholder")}
                 />
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="enq-email">Business email *</Label>
+              <Label htmlFor="enq-email">{t("enquire.email")}</Label>
               <Input
                 id="enq-email"
                 type="email"
@@ -141,7 +143,7 @@ export const EnquireButton = ({
               {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="enq-phone">Phone / WhatsApp *</Label>
+              <Label htmlFor="enq-phone">{t("enquire.phone")}</Label>
               <Input
                 id="enq-phone"
                 value={form.phone}
@@ -158,10 +160,10 @@ export const EnquireButton = ({
               className="w-full flex items-center justify-center gap-2 bg-gradient-fire text-primary-foreground py-3 font-display text-xs uppercase tracking-[0.2em] hover:shadow-fire transition-all disabled:opacity-60"
             >
               {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <MessageCircle className="h-4 w-4" />}
-              Register &amp; Continue on WhatsApp
+              {t("enquire.submit")}
             </button>
             <p className="flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              <ShieldCheck className="h-3 w-3" /> Details used for this enquiry only
+              <ShieldCheck className="h-3 w-3" /> {t("enquire.privacy")}
             </p>
           </form>
         </DialogContent>

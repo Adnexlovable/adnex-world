@@ -98,23 +98,19 @@ const Index = () => {
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-20">
             <div className="lg:col-span-5">
               <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-4">
-                Who We Are
+                {t("about.tag")}
               </p>
               <h2 className="font-display text-4xl md:text-5xl uppercase tracking-wider leading-tight">
-                Built for the <span className="text-gradient-fire">Toughest</span> Terrain
+                {t("about.title1")} <span className="text-gradient-fire">{t("about.titleAccent")}</span> {t("about.title2")}
               </h2>
               <div className="mt-6 h-px w-24 bg-gradient-fire" />
             </div>
             <div className="lg:col-span-7 space-y-5">
               <p className="text-lg text-muted-foreground leading-relaxed">
-                ADNEX has led the heavy equipment and premium automotive import sector in the
-                Sultanate of Oman for over a decade. We source, verify and deliver machinery and
-                vehicles that perform under the region's harshest operating conditions.
+                {t("about.p1")}
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                From JCB and CAT construction fleets to luxury 4×4 platforms and expedition-grade
-                touring equipment, every unit is inspected, documented and supported by a full
-                logistics chain — import, customs clearance and on-site delivery.
+                {t("about.p2")}
               </p>
             </div>
           </div>
@@ -122,10 +118,10 @@ const Index = () => {
           {/* Credentials strip */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/[0.06] rounded-xl overflow-hidden mb-16">
             {[
-              { value: "12+", label: "Years in Operation" },
-              { value: "60+", label: "Units Delivered" },
-              { value: "20+", label: "Global Suppliers" },
-              { value: "100%", label: "Inspected Stock" },
+              { value: "12+", label: t("about.stat.years") },
+              { value: "60+", label: t("about.stat.units") },
+              { value: "20+", label: t("about.stat.suppliers") },
+              { value: "100%", label: t("about.stat.inspected") },
             ].map(({ value, label }) => (
               <div key={label} className="bg-neutral-950/70 px-6 py-8 text-center">
                 <p className="font-display text-3xl md:text-4xl text-gradient-fire">{value}</p>
@@ -138,9 +134,9 @@ const Index = () => {
 
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { Icon: Award, title: "Proven Heritage", desc: "Twelve years of trusted premium imports across the GCC market." },
-              { Icon: Globe, title: "Global Sourcing", desc: "Direct manufacturer and auction partnerships across Europe, Asia and the Gulf." },
-              { Icon: Truck, title: "Full Logistics", desc: "End-to-end shipping, clearance and delivery managed in-house in Oman." },
+              { Icon: Award, title: t("about.card1.title"), desc: t("about.card1.desc") },
+              { Icon: Globe, title: t("about.card2.title"), desc: t("about.card2.desc") },
+              { Icon: Truck, title: t("about.card3.title"), desc: t("about.card3.desc") },
             ].map(({ Icon, title, desc }) => (
               <div
                 key={title}
