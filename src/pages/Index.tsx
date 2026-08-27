@@ -4,23 +4,19 @@ import { Truck, Award, Globe } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
 import { Seo } from "@/components/Seo";
 import { HeroSection } from "@/components/adnex/HeroSection";
-import { ProductCard } from "@/components/adnex/ProductCard";
+
 import { MachinerySection } from "@/components/adnex/MachinerySection";
 import { CarsSection } from "@/components/adnex/CarsSection";
 import { InvestmentSection } from "@/components/adnex/InvestmentSection";
-import { OffroadKitSection } from "@/components/adnex/OffroadKitSection";
+import { SparePartsSection } from "@/components/adnex/SparePartsSection";
 import { TestimonialsSection } from "@/components/adnex/TestimonialsSection";
 import { ContactSection } from "@/components/adnex/ContactSection";
 import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
 import { Footer } from "@/components/adnex/Footer";
 import { COMPANY, CONTACT, SOCIAL_URLS } from "@/lib/contact";
-import { ParallaxToggle } from "@/components/adnex/ParallaxToggle";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useMobileParallax } from "@/hooks/useMobileParallax";
-import tent from "@/assets/roof-tent.jpg";
-import recovery from "@/assets/recovery-gear.jpg";
-import camping from "@/assets/camping-furniture.jpg";
-import fridge from "@/assets/car-fridge.jpg";
+
 
 const Index = () => {
   const { t } = useLanguage();
@@ -140,31 +136,12 @@ const Index = () => {
       {/* CARS — Categories */}
       <CarsSection />
 
-      {/* ACCESSORIES */}
-      <section id="accessories" className="section-seamless relative py-24 px-6 overflow-hidden">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-4">
-              Genuine & Aftermarket
-            </p>
-            <h2 className="font-display text-4xl md:text-6xl uppercase tracking-wider">
-              Machinery <span className="text-gradient-fire">Spare Parts</span>
-            </h2>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <ProductCard title="Roof Top Tents" image={tent} />
-            <ProductCard title="Recovery Gear" image={recovery} />
-            <ProductCard title="Camping Furniture" image={camping} />
-            <ProductCard title="Portable Car Fridge" image={fridge} />
-          </div>
-        </div>
-      </section>
-
-      {/* 4×4 OFFROAD KIT */}
-      <OffroadKitSection />
+      {/* MACHINERY SPARE PARTS */}
+      <SparePartsSection />
 
       {/* TESTIMONIALS */}
       <TestimonialsSection />
+
 
       {/* CONTACT */}
       <ContactSection />
@@ -172,7 +149,7 @@ const Index = () => {
       <Footer />
 
       <WhatsAppButton />
-      <ParallaxToggle />
+      
     </div>
   );
 };

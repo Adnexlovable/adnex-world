@@ -1,5 +1,4 @@
 import { ReactNode } from "react";
-import { PerformanceOverlay } from "@/components/PerformanceOverlay";
 
 interface PageLayoutProps {
   children: ReactNode;
@@ -13,10 +12,8 @@ interface PageLayoutProps {
 
 /**
  * PageLayout — global wrapper that applies the ADNEX industrial dark theme
- * (deep charcoal base, warm amber/orange radial glows, faint grid texture)
- * as a fixed-position layer behind page content. Every route is wrapped in
- * this component so individual pages and sections no longer need to opt in
- * via `section-theme` / `section-theme-alt` classes.
+ * (seamless deep charcoal base with subtle reddish/amber gradient accents)
+ * as a fixed-position layer behind page content.
  */
 export const PageLayout = ({ children, className }: PageLayoutProps) => {
   return (
@@ -30,7 +27,6 @@ export const PageLayout = ({ children, className }: PageLayoutProps) => {
         className="page-theme-bg pointer-events-none fixed inset-0 -z-10"
       />
       {children}
-      <PerformanceOverlay />
     </div>
   );
 };
