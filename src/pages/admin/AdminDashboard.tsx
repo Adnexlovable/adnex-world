@@ -2,19 +2,20 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Truck, Car, Tag } from "lucide-react";
+import { Truck, Car, Tag, Users } from "lucide-react";
 
 export default function AdminDashboard() {
-  const [counts, setCounts] = useState({ machinery: 0, cars: 0, brands: 0 });
+  const [counts, setCounts] = useState({ machinery: 0, cars: 0, brands: 0, leads: 0 });
 
   useEffect(() => {
     (async () => {
-      const [m, c, b] = await Promise.all([
+      const [m, c, b, l] = await Promise.all([
         supabase.from("admin_products").select("id", { count: "exact", head: true }).eq("kind", "machinery"),
         supabase.from("admin_products").select("id", { count: "exact", head: true }).eq("kind", "car"),
         supabase.from("admin_brands").select("id", { count: "exact", head: true }),
+        supabase.from("leads").select("id", { count: "exact", head: true }),
       ]);
-      setCounts({ machinery: m.count ?? 0, cars: c.count ?? 0, brands: b.count ?? 0 });
+      setCounts({ machinery: m.count ?? 0, cars: c.count ?? 0, brands: b.count ?? 0, leads: l.count ?? 0 });
     })();
   }, []);
 
@@ -22,6 +23,7 @@ export default function AdminDashboard() {
     { to: "/admin/machinery", label: "Machinery", icon: Truck, value: counts.machinery },
     { to: "/admin/cars", label: "Cars", icon: Car, value: counts.cars },
     { to: "/admin/brands", label: "Brands", icon: Tag, value: counts.brands },
+    { to: "/admin/leads", label: "Verified Leads", icon: Users, value: counts.leads },
   ];
 
   return (
@@ -33,7 +35,7 @@ export default function AdminDashboard() {
         </p>
       </header>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {tiles.map((t) => (
           <Link key={t.to} to={t.to}>
             <Card className="hover:border-primary transition cursor-pointer">

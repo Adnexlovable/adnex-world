@@ -1,10 +1,12 @@
-import { useState } from "react";
-import { MessageCircle, Loader2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { MessageCircle, Loader2, ShieldCheck } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { waLink, CONTACT } from "@/lib/contact";
 import { cn } from "@/lib/utils";
+import { getStoredLead, leadSchema, submitLead, type LeadInput } from "@/lib/leads";
+import { toast } from "@/hooks/use-toast";
 
 interface EnquireButtonProps {
   /** Item the visitor is enquiring about — used in the WhatsApp message. */
@@ -14,9 +16,12 @@ interface EnquireButtonProps {
   variant?: "solid" | "outline";
 }
 
+const empty: LeadInput = { name: "", email: "", phone: "", company: "" };
+
 /**
- * Single site-wide B2B call to action. Opens a short lead-capture dialog and
- * then hands the visitor over to WhatsApp with a pre-filled enquiry.
+ * Single site-wide B2B call to action. Every enquiry passes through a
+ * "Register to Enquire" wall: the lead is stored in the CRM, then the visitor
+ * is handed over to WhatsApp with a pre-filled enquiry.
  */
 export const EnquireButton = ({
   subject,
@@ -25,19 +30,53 @@ export const EnquireButton = ({
   variant = "solid",
 }: EnquireButtonProps) => {
   const [open, setOpen] = useState(false);
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
+  const [form, setForm] = useState<LeadInput>(empty);
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [sending, setSending] = useState(false);
 
-  const send = (e: React.FormEvent) => {
+  useEffect(() => {
+    if (open) {
+      setForm(getStoredLead() ?? empty);
+      setErrors({});
+    }
+  }, [open]);
+
+  const set = (key: keyof LeadInput) => (e: React.ChangeEvent<HTMLInputElement>) =>
+    setForm((f) => ({ ...f, [key]: e.target.value }));
+
+  const send = async (e: React.FormEvent) => {
     e.preventDefault();
+    const parsed = leadSchema.safeParse(form);
+    if (!parsed.success) {
+      const next: Record<string, string> = {};
+      parsed.error.issues.forEach((i) => {
+        next[String(i.path[0])] = i.message;
+      });
+      setErrors(next);
+      return;
+    }
+
     setSending(true);
+    try {
+      await submitLead(parsed.data, subject);
+    } catch {
+      toast({
+        title: "Could not save your details",
+        description: "Please try again in a moment.",
+        variant: "destructive",
+      });
+      setSending(false);
+      return;
+    }
+
     const lines = [
       `Hello ADNEX, I would like to enquire about: *${subject}*.`,
-      name.trim() ? `Name: ${name.trim()}` : "",
-      phone.trim() ? `Contact: ${phone.trim()}` : "",
+      `Name: ${parsed.data.name.trim()}`,
+      `Company: ${parsed.data.company?.trim() || "—"}`,
+      `Email: ${parsed.data.email.trim()}`,
+      `Contact: ${parsed.data.phone.trim()}`,
       "Please share availability, specifications and pricing.",
-    ].filter(Boolean);
+    ];
     window.open(waLink(lines.join("\n")), "_blank", "noopener,noreferrer");
     setSending(false);
     setOpen(false);
@@ -61,45 +100,69 @@ export const EnquireButton = ({
       </button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-sm border-border bg-card">
+        <DialogContent className="max-w-md border-border bg-card">
           <DialogHeader>
             <DialogTitle className="font-display uppercase tracking-wider text-lg">
-              Request a Quotation
+              Register to Enquire
             </DialogTitle>
             <DialogDescription className="text-xs">
-              {subject} — we reply on WhatsApp {CONTACT.whatsappDisplay}.
+              {subject} — share your business details and we continue on WhatsApp{" "}
+              {CONTACT.whatsappDisplay}.
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={send} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="enq-name">Your name</Label>
-              <Input
-                id="enq-name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Full name"
-                autoComplete="name"
-              />
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="enq-name">Full name *</Label>
+                <Input id="enq-name" value={form.name} onChange={set("name")} autoComplete="name" placeholder="Full name" />
+                {errors.name && <p className="text-xs text-destructive">{errors.name}</p>}
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="enq-company">Company</Label>
+                <Input
+                  id="enq-company"
+                  value={form.company ?? ""}
+                  onChange={set("company")}
+                  autoComplete="organization"
+                  placeholder="Company name"
+                />
+              </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="enq-phone">Phone / WhatsApp</Label>
+              <Label htmlFor="enq-email">Business email *</Label>
+              <Input
+                id="enq-email"
+                type="email"
+                value={form.email}
+                onChange={set("email")}
+                autoComplete="email"
+                placeholder="you@company.com"
+              />
+              {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="enq-phone">Phone / WhatsApp *</Label>
               <Input
                 id="enq-phone"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+968 …"
+                value={form.phone}
+                onChange={set("phone")}
                 autoComplete="tel"
                 inputMode="tel"
+                placeholder="+968 …"
               />
+              {errors.phone && <p className="text-xs text-destructive">{errors.phone}</p>}
             </div>
             <button
               type="submit"
               disabled={sending}
-              className="w-full flex items-center justify-center gap-2 bg-gradient-fire text-primary-foreground py-3 font-display text-xs uppercase tracking-[0.2em] hover:shadow-fire transition-all"
+              className="w-full flex items-center justify-center gap-2 bg-gradient-fire text-primary-foreground py-3 font-display text-xs uppercase tracking-[0.2em] hover:shadow-fire transition-all disabled:opacity-60"
             >
               {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <MessageCircle className="h-4 w-4" />}
-              Continue on WhatsApp
+              Register &amp; Continue on WhatsApp
             </button>
+            <p className="flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+              <ShieldCheck className="h-3 w-3" /> Details used for this enquiry only
+            </p>
           </form>
         </DialogContent>
       </Dialog>

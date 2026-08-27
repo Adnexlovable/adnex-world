@@ -7,6 +7,7 @@ import {
   Truck,
   Car,
   Tag,
+  Users,
   LogOut,
   Menu,
   X,
@@ -19,6 +20,7 @@ const nav = [
   { to: "/admin/machinery", label: "Machinery", icon: Truck },
   { to: "/admin/cars", label: "Cars", icon: Car },
   { to: "/admin/brands", label: "Brands", icon: Tag },
+  { to: "/admin/leads", label: "Leads", icon: Users },
 ];
 
 export default function AdminLayout() {

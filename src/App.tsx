@@ -17,6 +17,7 @@ import AdminLayout from "./components/admin/AdminLayout";
 import AdminDashboard from "./pages/admin/AdminDashboard.tsx";
 import AdminProducts from "./pages/admin/AdminProducts.tsx";
 import AdminBrands from "./pages/admin/AdminBrands.tsx";
+import AdminLeads from "./pages/admin/AdminLeads.tsx";
 import { AuthProvider } from "./hooks/useAuth";
 
 const queryClient = new QueryClient();
@@ -38,6 +39,7 @@ const App = () => (
                 <Route path="machinery" element={<AdminProducts kind="machinery" />} />
                 <Route path="cars" element={<AdminProducts kind="car" />} />
                 <Route path="brands" element={<AdminBrands />} />
+                <Route path="leads" element={<AdminLeads />} />
               </Route>
               <Route
                 path="/*"
