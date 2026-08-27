@@ -13,6 +13,7 @@ import { TestimonialsSection } from "@/components/adnex/TestimonialsSection";
 import { ContactSection } from "@/components/adnex/ContactSection";
 import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
 import { Footer } from "@/components/adnex/Footer";
+import { COMPANY, CONTACT, SOCIALS } from "@/lib/contact";
 import { ParallaxToggle } from "@/components/adnex/ParallaxToggle";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useMobileParallax } from "@/hooks/useMobileParallax";
@@ -47,7 +48,16 @@ const Index = () => {
           "@type": "Organization",
           name: "ADNEX",
           url: "https://adnex.world",
+          legalName: COMPANY.legalName,
+          telephone: CONTACT.phone,
+          email: CONTACT.email,
           areaServed: "OM",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Muscat",
+            addressCountry: "OM",
+          },
+          sameAs: SOCIALS.map((s) => s.href),
           description:
             "Import and supply of heavy construction machinery, luxury 4x4 vehicles and outdoor equipment in the Sultanate of Oman.",
         }}
