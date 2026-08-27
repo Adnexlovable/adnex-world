@@ -103,7 +103,7 @@ export const ContactSection = () => {
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="lg:col-span-2 flex flex-wrap items-center justify-center gap-3 pt-2">
             {SOCIALS.map((s) => {
               const Icon = socialIcon(s.id);
               return (
