@@ -58,7 +58,9 @@ export const MachinerySection = () => {
             Machinery <span className="text-gradient-fire">Section</span>
           </h2>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-            Eight categories. Top global brands. Pick a brand to open its dedicated stock page.
+            GCC-focused equipment categories. Top global brands. Pick a brand to open its
+            dedicated stock page.
+
           </p>
           <div className="mt-8 flex justify-center">
             <button
