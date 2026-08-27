@@ -8,6 +8,7 @@ import { Switch } from "@/components/ui/switch";
 import { ImageUploader } from "./ImageUploader";
 import { toast } from "sonner";
 import { Loader2, Save, X } from "lucide-react";
+import { CATEGORY_OPTIONS, slugifyValue } from "@/lib/catalog";
 
 export interface ProductRow {
   id?: string;
@@ -64,6 +65,15 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
   useEffect(() => {
     if (initial) setForm({ kind, variants: [], options: [], images: [], ...initial });
   }, [initial, kind]);
+
+  const selectedCategory = CATEGORY_OPTIONS.find(
+    (c) => slugifyValue(c.name) === slugifyValue(form.category),
+  );
+  const brandOptions = selectedCategory?.brands ?? [];
+  const selectedBrand = brandOptions.find(
+    (b) => slugifyValue(b.name) === slugifyValue(form.brand),
+  );
+  const modelOptions = (selectedBrand?.models ?? []).map((m) => m.name);
 
   const update = <K extends keyof ProductRow>(k: K, v: ProductRow[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
