@@ -149,54 +149,28 @@ All colors MUST be HSL.
       radial-gradient(ellipse at top, hsl(28 100% 65% / 0.20), transparent 60%);
   }
   /* === Unified section background themes === */
-  /* Subtle warm industrial backdrop for plain (non-parallax) sections.
-     Combines a deep charcoal base with soft amber/orange radial glows
-     and a faint diagonal grid texture for an industrial feel. */
+  /* Seamless deep charcoal backdrop with soft reddish/amber gradient glows. */
   .section-theme {
     position: relative;
     background-color: hsl(var(--background));
     background-image:
-      radial-gradient(ellipse 60% 45% at 15% 0%, hsl(22 100% 60% / 0.20), transparent 60%),
-      radial-gradient(ellipse 55% 40% at 85% 100%, hsl(352 72% 45% / 0.18), transparent 66%),
-      linear-gradient(180deg, hsl(14 30% 8%), hsl(10 24% 5%));
+      radial-gradient(ellipse 60% 45% at 15% 0%, hsl(22 100% 60% / 0.14), transparent 65%),
+      radial-gradient(ellipse 55% 40% at 85% 100%, hsl(352 72% 45% / 0.12), transparent 70%),
+      linear-gradient(180deg, hsl(15 12% 6%), hsl(12 14% 4.5%));
   }
 
-  .section-theme::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      linear-gradient(hsl(22 100% 65% / 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(22 100% 65% / 0.05) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-  }
   .section-theme > * { position: relative; z-index: 1; }
 
   /* === Global page theme (used by <PageLayout />) ===
      Renders as a fixed full-viewport layer behind all routes so every page
-     inherits the industrial dark backdrop without per-section opt-in. */
+     inherits the seamless charcoal backdrop without per-section opt-in. */
   .page-theme-bg {
     background-color: hsl(var(--background));
     background-image:
-      radial-gradient(ellipse 65% 50% at 15% 0%, hsl(22 100% 60% / 0.24), transparent 62%),
-      radial-gradient(ellipse 55% 45% at 85% 25%, hsl(8 90% 48% / 0.20), transparent 65%),
-      radial-gradient(ellipse 70% 50% at 50% 100%, hsl(352 72% 38% / 0.22), transparent 68%),
-      linear-gradient(180deg, hsl(14 32% 8%), hsl(10 26% 5%) 55%, hsl(8 24% 4%));
-  }
-
-  .page-theme-bg::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(hsl(22 100% 65% / 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(22 100% 65% / 0.05) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse at center, black 25%, transparent 80%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 80%);
+      radial-gradient(ellipse 65% 50% at 15% 0%, hsl(22 100% 60% / 0.16), transparent 65%),
+      radial-gradient(ellipse 55% 45% at 85% 25%, hsl(8 90% 48% / 0.12), transparent 68%),
+      radial-gradient(ellipse 70% 50% at 50% 100%, hsl(352 72% 38% / 0.14), transparent 70%),
+      linear-gradient(180deg, hsl(15 12% 6%), hsl(12 14% 5%) 55%, hsl(10 14% 4%));
   }
 
   /* Alternate variant — slightly darker, used to alternate rhythm
@@ -205,12 +179,13 @@ All colors MUST be HSL.
     position: relative;
     background-color: hsl(10 26% 4%);
     background-image:
-      radial-gradient(ellipse 55% 45% at 85% 0%, hsl(20 100% 60% / 0.18), transparent 62%),
-      radial-gradient(ellipse 60% 40% at 10% 100%, hsl(352 72% 45% / 0.16), transparent 66%),
-      linear-gradient(180deg, hsl(12 26% 6%), hsl(8 24% 3.5%));
+      radial-gradient(ellipse 55% 45% at 85% 0%, hsl(20 100% 60% / 0.12), transparent 65%),
+      radial-gradient(ellipse 60% 40% at 10% 100%, hsl(352 72% 45% / 0.10), transparent 70%),
+      linear-gradient(180deg, hsl(13 13% 5.5%), hsl(11 14% 4%));
   }
 
   .section-theme-alt > * { position: relative; z-index: 1; }
+
 
   /* Smooth fade transitions between sections so the theme reads as one
      continuous industrial environment instead of hard color stops. */
