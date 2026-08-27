@@ -267,3 +267,33 @@ All colors MUST be HSL.
       linear-gradient(180deg, hsl(15 12% 6%), hsl(12 14% 4.5%));
   }
 }
+
+/* ---------------------------------------------------------------
+   Arabic / RTL support — premium Cairo typeface + directional fixes
+--------------------------------------------------------------- */
+html.lang-ar body,
+html[dir="rtl"] body {
+  font-family: 'Cairo', 'Rajdhani', system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+html.lang-ar h1,
+html.lang-ar h2,
+html.lang-ar h3,
+html.lang-ar h4,
+html.lang-ar .font-display,
+html[dir="rtl"] .font-display {
+  font-family: 'Cairo', 'Black Ops One', sans-serif;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Arabic reads better without the wide industrial tracking */
+html.lang-ar [class*="tracking-"] {
+  letter-spacing: 0.02em !important;
+}
+
+html.lang-ar .uppercase {
+  text-transform: none;
+}
