@@ -101,41 +101,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://adnex.world/machinery/skid-steer-loader/cat</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://adnex.world/machinery/skid-steer-loader/jcb</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://adnex.world/machinery/skid-steer-loader/bobcat</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://adnex.world/machinery/telehandler/jcb</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://adnex.world/machinery/telehandler/manitou</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://adnex.world/machinery/crane/liebherr</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://adnex.world/machinery/crane/terex</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://adnex.world/machinery/dump-trucks/volvo</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -146,12 +111,27 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://adnex.world/machinery/road-equipment/dynapac</loc>
+    <loc>https://adnex.world/machinery/mobile-crane/liebherr</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://adnex.world/machinery/road-equipment/bomag</loc>
+    <loc>https://adnex.world/machinery/mobile-crane/terex</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://adnex.world/machinery/piling-machine/xcmg</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://adnex.world/machinery/piling-machine/soilmec</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://adnex.world/machinery/piling-machine/sany</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
