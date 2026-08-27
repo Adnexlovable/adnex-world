@@ -10,8 +10,10 @@ import { StoredImage } from "@/components/admin/StoredImage";
 import { getMachineryBrand } from "@/data/machinery";
 import { fetchBrandProducts, powerOrHours, type CatalogProduct } from "@/lib/catalog";
 import NotFound from "./NotFound";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const MachineryBrandDetail = () => {
+  const { t } = useLanguage();
   const { category: categoryId, brand: brandId } = useParams<{
     category: string;
     brand: string;

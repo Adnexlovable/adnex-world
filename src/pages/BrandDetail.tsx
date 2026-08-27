@@ -8,8 +8,10 @@ import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
 import { EnquireButton } from "@/components/adnex/EnquireButton";
 import { BRANDS } from "@/data/brands";
 import NotFound from "./NotFound";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const BrandDetail = () => {
+  const { t } = useLanguage();
   const { brand: brandId } = useParams<{ brand: string }>();
   const brand = brandId ? BRANDS[brandId] : undefined;
 
