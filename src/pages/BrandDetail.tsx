@@ -25,7 +25,40 @@ const BrandDetail = () => {
         title={`${brand.name} ${brand.category} in Oman | ADNEX`.slice(0, 60)}
         description={`Explore ${brand.models.length} ${brand.name} ${brand.category.toLowerCase()} available for import and delivery in Oman through ADNEX.`}
         path={`/cars/${brand.id}`}
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Vehicles", item: "https://adnex.world/#cars" },
+              { "@type": "ListItem", position: 2, name: brand.name, item: `https://adnex.world/cars/${brand.id}` },
+            ],
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: `${brand.name} ${brand.category} — ADNEX Oman`,
+            itemListElement: brand.models.map((model, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              item: {
+                "@type": "Product",
+                name: `${brand.name} ${model.name}`,
+                description: model.desc,
+                category: brand.category,
+                brand: { "@type": "Brand", name: brand.name },
+                offers: {
+                  "@type": "Offer",
+                  availability: "https://schema.org/InStock",
+                  priceCurrency: "OMR",
+                  url: `https://adnex.world/cars/${brand.id}`,
+                },
+              },
+            })),
+          },
+        ]}
       />
+
       <Header />
 
       <section className="relative pt-32 pb-20 px-6 overflow-hidden">

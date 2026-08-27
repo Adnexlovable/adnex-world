@@ -43,7 +43,16 @@ export const MachineDetail = () => {
           category: machine.category,
           description: machine.description,
           brand: { "@type": "Brand", name: "ADNEX" },
+          url: `https://adnex.world/machinery/${machine.slug}`,
+          offers: {
+            "@type": "Offer",
+            availability: "https://schema.org/InStock",
+            priceCurrency: "OMR",
+            url: `https://adnex.world/machinery/${machine.slug}`,
+            seller: { "@type": "Organization", name: "ADNEX" },
+          },
         }}
+
       />
       <Header />
 

@@ -71,7 +71,41 @@ const MachineryBrandDetail = () => {
         title={`${brand.name} ${category.name} | ADNEX Oman`.slice(0, 60)}
         description={`${brand.name} ${category.name.toLowerCase()} stock supplied by ADNEX in Oman — live availability, specifications and WhatsApp enquiry.`}
         path={`/machinery/${category.id}/${brand.id}`}
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Machinery", item: "https://adnex.world/#machinery" },
+              { "@type": "ListItem", position: 2, name: category.name, item: `https://adnex.world/machinery/${category.id}` },
+              { "@type": "ListItem", position: 3, name: brand.name, item: `https://adnex.world/machinery/${category.id}/${brand.id}` },
+            ],
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: `${brand.name} ${category.name} — ADNEX Oman`,
+            itemListElement: cards.map((c, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              item: {
+                "@type": "Product",
+                name: c.title,
+                category: category.name,
+                brand: { "@type": "Brand", name: brand.name },
+                ...(c.spec ? { description: String(c.spec) } : {}),
+                offers: {
+                  "@type": "Offer",
+                  availability: "https://schema.org/InStock",
+                  priceCurrency: "OMR",
+                  url: `https://adnex.world/machinery/${category.id}/${brand.id}`,
+                },
+              },
+            })),
+          },
+        ]}
       />
+
       <Header />
 
       {/* Full-width premium brand hero */}

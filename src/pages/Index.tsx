@@ -39,24 +39,54 @@ const Index = () => {
         title="ADNEX | Heavy Machinery & 4x4 Imports in Oman"
         description="ADNEX imports JCB and CAT heavy machinery, luxury 4x4 vehicles and outdoor touring gear to Oman, with full shipping, clearance and delivery support."
         path="/"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: "ADNEX",
-          url: "https://adnex.world",
-          legalName: COMPANY.legalName,
-          telephone: CONTACT.phone,
-          email: CONTACT.email,
-          areaServed: "OM",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Muscat",
-            addressCountry: "OM",
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "@id": "https://adnex.world/#business",
+            name: "ADNEX",
+            url: "https://adnex.world",
+            image: "https://adnex.world/og-image.jpg",
+            logo: "https://adnex.world/icon-512.png",
+            legalName: COMPANY.legalName,
+            telephone: CONTACT.phone,
+            email: CONTACT.email,
+            priceRange: "$$$",
+            areaServed: { "@type": "Country", name: "Oman" },
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "Muscat",
+              addressLocality: "Muscat",
+              addressCountry: "OM",
+            },
+            openingHoursSpecification: [
+              {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: [
+                  "Saturday",
+                  "Sunday",
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                ],
+                opens: "08:00",
+                closes: "19:00",
+              },
+            ],
+            sameAs: SOCIAL_URLS,
+            description:
+              "Import and supply of heavy construction machinery, machinery spare parts and premium 4x4 vehicles in the Sultanate of Oman.",
           },
-          sameAs: SOCIAL_URLS,
-          description:
-            "Import and supply of heavy construction machinery, luxury 4x4 vehicles and outdoor equipment in the Sultanate of Oman.",
-        }}
+          {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "ADNEX",
+            url: "https://adnex.world",
+            publisher: { "@id": "https://adnex.world/#business" },
+          },
+        ]}
+
       />
       <Header />
 
