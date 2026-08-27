@@ -1,30 +1,35 @@
+# Start collecting payments with Shopify
 
+## Goal
+Enable built-in payments for ADNEX so customers can buy physical products (machinery, vehicles, gear) online.
 
-## Update showroom map with exact location
+## Context
+- Seller country: Oman
+- Product type: physical goods (heavy machinery, luxury 4x4 vehicles, outdoor/camping gear)
+- Built-in Stripe and Paddle are not available for this combination; Shopify is the supported built-in option.
 
-I'm ready to swap the generic Muscat map for your exact showroom pin — I just need the location from you.
+## Plan
 
-### What I need from you
+1. Enable Shopify integration
+   - Create a new Shopify development store (default, since no existing store was provided).
+   - Explain the 30-day unclaimed-store window and the 120-day post-claim free trial.
 
-Please reply with **one** of these (a Google Maps share link is best):
+2. Connect store data to the app
+   - After enable, retrieve the Shopify connection details and credentials.
+   - Set up server-side calls to fetch products/collections from Shopify via the Lovable connector gateway.
 
-1. **Google Maps share link** — open the showroom in Google Maps → Share → Copy link
-2. **Full street address** — e.g. "Building 123, Way 4567, Al Ghubrah, Muscat"
-3. **GPS coordinates** — e.g. `23.5880, 58.3829`
-4. **Plus Code** — e.g. `JFR4+8C Muscat, Oman`
+3. Build storefront UI
+   - Add a Shopify-powered product grid/listing page.
+   - Add product detail pages linked from the grid.
+   - Reuse the existing dark/reddish-orange theme.
 
-### What will change once you send it
+4. Cart and checkout
+   - Add an "Add to cart" flow using Shopify's checkout or cart API.
+   - Redirect buyers to Shopify checkout to complete payment.
 
-**`src/lib/contact.ts`**
-- Update `CONTACT.address` with the readable street address
-- Replace `CONTACT.mapEmbed` with a precise embed URL (`q=<address or lat,lng>` + `z=17`) so the iframe drops a pin on the showroom instead of centering on Muscat city
+5. Verify
+   - Confirm products load, cart works, and checkout redirects successfully in preview.
 
-**`src/components/adnex/ContactSection.tsx`**
-- Update the iframe `title` to reflect the new address
-- Add an "Open in Google Maps" link below the map using `https://www.google.com/maps/search/?api=1&query=...` so mobile visitors can launch turn-by-turn directions in one tap
-
-**`src/contexts/LanguageContext.tsx`**
-- Update the `contact.location` value (and any other affected keys) in both EN and AR so the address shows correctly when users toggle Arabic
-
-No layout, styling, glow, or grid changes — the existing contact section design stays exactly as it is.
-
+## Notes
+- Claiming the store is deferred until the user explicitly asks to claim.
+- A paid Shopify plan is required after the post-claim trial to go live selling.
