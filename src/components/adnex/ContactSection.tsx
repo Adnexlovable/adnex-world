@@ -1,6 +1,14 @@
-import { MessageCircle, Phone, Mail, MapPin } from "lucide-react";
-import { CONTACT, waLink } from "@/lib/contact";
+import { MessageCircle, Phone, Mail, MapPin, Instagram, Facebook, Linkedin, Globe } from "lucide-react";
+import { CONTACT, SOCIALS, waLink } from "@/lib/contact";
 import { useLanguage } from "@/contexts/LanguageContext";
+
+const socialIcon = (id: string) => {
+  if (id === "instagram") return Instagram;
+  if (id === "facebook") return Facebook;
+  if (id === "linkedin") return Linkedin;
+  return Globe;
+};
+
 
 export const ContactSection = () => {
   const { t } = useLanguage();
@@ -94,7 +102,36 @@ export const ContactSection = () => {
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            {SOCIALS.map((s) => {
+              const Icon = socialIcon(s.id);
+              return (
+                <a
+                  key={s.id}
+                  href={s.url}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  aria-label={`ADNEX on ${s.label}`}
+                  title={s.label}
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-muted-foreground hover:border-primary hover:text-primary transition-all"
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              );
+            })}
+            <a
+              href={waLink("Hello ADNEX, I would like to enquire.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat with ADNEX on WhatsApp"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-primary px-4 text-xs font-display uppercase tracking-widest text-primary hover:bg-primary hover:text-primary-foreground transition-all"
+            >
+              <MessageCircle className="h-4 w-4" /> WhatsApp
+            </a>
+          </div>
         </div>
+
       </div>
     </section>
   );
