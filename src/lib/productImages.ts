@@ -16,11 +16,12 @@ export function toStoragePath(value: string): string | null {
 
 /** Resolve a stored value to a displayable URL (short-lived signed URL for paths). */
 export async function resolveImageUrl(value: string): Promise<string> {
-  if (!isStoragePath(value)) return value;
+  const path = toStoragePath(value);
+  if (!path) return value;
   const { data } = await supabase.storage
     .from(PRODUCT_BUCKET)
-    .createSignedUrl(value, SIGNED_URL_TTL);
-  return data?.signedUrl ?? "";
+    .createSignedUrl(path, SIGNED_URL_TTL);
+  return data?.signedUrl ?? (isStoragePath(value) ? "" : value);
 }
 
 export async function resolveImageUrls(values: string[]): Promise<string[]> {
