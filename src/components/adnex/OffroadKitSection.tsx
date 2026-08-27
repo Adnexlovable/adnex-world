@@ -4,10 +4,6 @@ import snorkelImg from "@/assets/offroad-snorkel.jpg";
 import winchImg from "@/assets/offroad-winch.jpg";
 import ledsImg from "@/assets/offroad-leds.jpg";
 
-interface OffroadKitSectionProps {
-  add: (name: string) => void;
-}
-
 const products = [
   {
     title: "Heavy Duty Suspension",
@@ -51,7 +47,7 @@ const products = [
   },
 ];
 
-export const OffroadKitSection = ({ add }: OffroadKitSectionProps) => (
+export const OffroadKitSection = () => (
   <section id="offroad" className="relative py-24 px-6 border-t border-border overflow-hidden">
     <div className="max-w-7xl mx-auto">
       <div className="text-center mb-16">
@@ -75,7 +71,6 @@ export const OffroadKitSection = ({ add }: OffroadKitSectionProps) => (
             description={p.description}
             price={p.price}
             specs={p.specs}
-            onAdd={() => add(p.title)}
             enquiry
           />
         ))}

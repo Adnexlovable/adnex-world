@@ -3,12 +3,10 @@ import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { Loader2, ShieldCheck } from "lucide-react";
 
 const schema = z.object({
   email: z.string().trim().email().max(255),
@@ -86,25 +84,40 @@ export default function Auth() {
     }
   };
 
+  const heading =
+    mode === "signin" ? "Admin Sign In" : mode === "signup" ? "Create Account" : "Reset Password";
+
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle>
-            {mode === "signin" ? "Admin Sign In" : mode === "signup" ? "Create Admin Account" : "Reset Password"}
-          </CardTitle>
-          <CardDescription>
-            {mode === "signin"
-              ? "Sign in to manage your inventory."
-              : mode === "signup"
-                ? "Sign up with the owner email to get Super Admin access."
-                : "Enter your email and we'll send you a password reset link."}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={submit} className="space-y-4">
+    <div className="relative min-h-screen flex items-center justify-center px-5 py-16 bg-neutral-950">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(60% 45% at 50% 0%, hsl(18 95% 55% / 0.16), transparent 70%), radial-gradient(50% 40% at 50% 100%, hsl(352 70% 40% / 0.12), transparent 70%)",
+        }}
+      />
+
+      <div className="relative w-full max-w-sm">
+        <div className="text-center mb-8">
+          <Link to="/" className="font-display text-3xl tracking-[0.35em] text-gradient-fire">
+            ADNEX
+          </Link>
+          <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] font-display uppercase tracking-[0.3em] text-muted-foreground">
+            <ShieldCheck className="h-3.5 w-3.5 text-primary" /> Secure Area
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-white/10 bg-neutral-900/80 backdrop-blur-xl p-8 shadow-[0_30px_80px_-30px_hsl(10_60%_2%/0.95)]">
+          <h1 className="font-display text-xl uppercase tracking-[0.2em] text-foreground mb-6 text-center">
+            {heading}
+          </h1>
+
+          <form onSubmit={submit} className="space-y-5">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email" className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+                Email
+              </Label>
               <Input
                 id="email"
                 type="email"
@@ -112,11 +125,14 @@ export default function Auth() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
+                className="h-12 rounded-lg border-white/10 bg-white/[0.03] px-4 focus-visible:ring-primary"
               />
             </div>
             {mode !== "forgot" && (
               <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
+                <Label htmlFor="password" className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+                  Password
+                </Label>
                 <Input
                   id="password"
                   type="password"
@@ -125,35 +141,47 @@ export default function Auth() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   minLength={6}
+                  className="h-12 rounded-lg border-white/10 bg-white/[0.03] px-4 focus-visible:ring-primary"
                 />
               </div>
             )}
-            <Button type="submit" className="w-full" disabled={busy}>
+            <button
+              type="submit"
+              disabled={busy}
+              className="w-full flex items-center justify-center gap-2 rounded-lg bg-gradient-fire py-3.5 font-display text-xs uppercase tracking-[0.25em] text-primary-foreground hover:shadow-fire transition-all disabled:opacity-60"
+            >
               {busy && <Loader2 className="h-4 w-4 animate-spin" />}
-              {mode === "signin" ? "Sign In" : mode === "signup" ? "Create Account" : "Send reset link"}
-            </Button>
+              {mode === "signin" ? "Sign In" : mode === "signup" ? "Create Account" : "Send Reset Link"}
+            </button>
           </form>
-          {mode === "signin" && (
+
+          <div className="mt-6 space-y-2 text-center">
+            {mode === "signin" && (
+              <button
+                type="button"
+                onClick={() => setMode("forgot")}
+                className="block w-full text-xs text-muted-foreground hover:text-primary transition"
+              >
+                Forgot your password?
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => setMode("forgot")}
-              className="mt-4 w-full text-sm text-muted-foreground hover:text-foreground transition"
+              onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
+              className="block w-full text-xs text-muted-foreground hover:text-primary transition"
             >
-              Forgot your password?
+              {mode === "signin" ? "Need an account? Sign up" : "Already have an account? Sign in"}
             </button>
-          )}
-          <button
-            type="button"
-            onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-            className="mt-2 w-full text-sm text-muted-foreground hover:text-foreground transition"
-          >
-            {mode === "signin" ? "Need an account? Sign up" : "Already have an account? Sign in"}
-          </button>
-          <Link to="/" className="mt-2 block text-center text-xs text-muted-foreground hover:text-foreground">
-            ← Back to site
-          </Link>
-        </CardContent>
-      </Card>
+          </div>
+        </div>
+
+        <Link
+          to="/"
+          className="mt-6 block text-center text-[11px] uppercase tracking-[0.25em] text-muted-foreground hover:text-primary transition"
+        >
+          ← Back to site
+        </Link>
+      </div>
     </div>
   );
 }

@@ -1,20 +1,17 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ChevronRight, MessageCircle, ShoppingCart } from "lucide-react";
+import { ArrowLeft, ChevronRight, Loader2 } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
 import { Seo } from "@/components/Seo";
+import { Footer } from "@/components/adnex/Footer";
 import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
+import { EnquireButton } from "@/components/adnex/EnquireButton";
+import { StoredImage } from "@/components/admin/StoredImage";
 import { getMachineryBrand } from "@/data/machinery";
-import { waLink } from "@/lib/contact";
+import { fetchBrandProducts, powerOrHours, type CatalogProduct } from "@/lib/catalog";
 import NotFound from "./NotFound";
 
-interface Props {
-  cartCount: number;
-  pulse: boolean;
-  add: (name: string) => void;
-}
-
-const MachineryBrandDetail = ({ cartCount, pulse, add }: Props) => {
+const MachineryBrandDetail = () => {
   const { category: categoryId, brand: brandId } = useParams<{
     category: string;
     brand: string;
@@ -22,28 +19,84 @@ const MachineryBrandDetail = ({ cartCount, pulse, add }: Props) => {
   const result =
     categoryId && brandId ? getMachineryBrand(categoryId, brandId) : undefined;
 
+  const [products, setProducts] = useState<CatalogProduct[]>([]);
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [categoryId, brandId]);
 
+  useEffect(() => {
+    if (!result) return;
+    let active = true;
+    setLoading(true);
+    fetchBrandProducts(result.category.name, result.brand.name).then((rows) => {
+      if (!active) return;
+      setProducts(rows);
+      setLoading(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, [result?.category.name, result?.brand.name, result]);
+
   if (!result) return <NotFound />;
   const { category, brand } = result;
+
+  const heroImage = brand.models[0]?.img ?? category.image;
+
+  /** Live admin stock first; fall back to the reference model catalogue. */
+  const cards = products.length
+    ? products.map((p) => ({
+        key: p.id,
+        title: p.model?.trim() || p.title,
+        spec: powerOrHours(p),
+        storagePath: p.cover_image ?? p.images[0] ?? null,
+        staticImg: null as string | null,
+      }))
+    : brand.models.map((m) => ({
+        key: m.name,
+        title: m.name,
+        spec: m.power,
+        storagePath: null,
+        staticImg: m.img,
+      }));
 
   return (
     <div className="min-h-screen text-foreground">
       <Seo
         title={`${brand.name} ${category.name} | ADNEX Oman`.slice(0, 60)}
-        description={`${brand.name} ${category.name.toLowerCase()} models supplied by ADNEX in Oman — specifications, power ratings and import support.`}
+        description={`${brand.name} ${category.name.toLowerCase()} stock supplied by ADNEX in Oman — live availability, specifications and WhatsApp enquiry.`}
         path={`/machinery/${category.id}/${brand.id}`}
       />
-      <Header cartCount={cartCount} pulse={pulse} />
+      <Header />
 
-      <section className="pt-32 pb-20 px-6">
+      {/* Full-width premium brand hero */}
+      <section className="relative h-[52vh] min-h-[340px] w-full overflow-hidden">
+        <img
+          src={heroImage}
+          alt={`${brand.name} ${category.name}`}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/40" />
+        <div className="absolute inset-x-0 bottom-0 px-6 pb-10">
+          <div className="max-w-7xl mx-auto">
+            <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-3">
+              {category.name}
+            </p>
+            <h1 className="font-display text-4xl md:text-6xl uppercase tracking-wider">
+              {brand.name} <span className="text-gradient-fire">Stock</span>
+            </h1>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 py-14">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
             <Link
               to="/#machinery"
-              className="inline-flex items-center gap-2 px-4 py-2 border border-border text-sm font-display uppercase tracking-widest text-foreground hover:border-primary hover:text-primary transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2 border border-border text-sm font-display uppercase tracking-widest text-foreground hover:border-primary hover:text-primary transition-all rounded-sm"
             >
               <ArrowLeft className="h-4 w-4" /> Back to Machinery
             </Link>
@@ -52,19 +105,11 @@ const MachineryBrandDetail = ({ cartCount, pulse, add }: Props) => {
               aria-label="Breadcrumb"
               className="flex items-center gap-2 text-[11px] font-display uppercase tracking-[0.25em] px-3 py-2 border border-border/60 rounded-sm bg-card/40 backdrop-blur-sm"
             >
-              <Link
-                to="/#machinery"
-                className="text-muted-foreground hover:text-primary hover:drop-shadow-[0_0_6px_hsl(var(--primary)/0.7)] transition-all"
-              >
+              <Link to="/#machinery" className="text-muted-foreground hover:text-primary transition-all">
                 Machinery
               </Link>
               <ChevronRight className="h-3 w-3 text-primary/50" />
-              <Link
-                to="/#machinery"
-                className="text-muted-foreground hover:text-primary hover:drop-shadow-[0_0_6px_hsl(var(--primary)/0.7)] transition-all"
-              >
-                {category.name}
-              </Link>
+              <span className="text-muted-foreground">{category.name}</span>
               <ChevronRight className="h-3 w-3 text-primary/50" />
               <span
                 aria-current="page"
@@ -75,101 +120,76 @@ const MachineryBrandDetail = ({ cartCount, pulse, add }: Props) => {
             </nav>
           </div>
 
-          <div className="text-center mb-14">
-            <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-4">
-              {category.name}
-            </p>
-            <h1 className="font-display text-4xl md:text-6xl uppercase tracking-wider">
-              {brand.name}{" "}
-              <span className="text-gradient-fire">{category.name} Models</span>
-            </h1>
-          </div>
-
           {category.brands.length > 1 && (
-            <div className="mb-12">
-              <p className="font-display text-[10px] uppercase tracking-[0.3em] text-primary text-center mb-4">
-                Switch Brand
-              </p>
-              <div className="flex flex-wrap justify-center gap-2">
-                {category.brands.map((b) => {
-                  const isActive = b.id === brandId;
-                  return (
-                    <Link
-                      key={b.id}
-                      to={`/machinery/${category.id}/${b.id}`}
-                      aria-current={isActive ? "page" : undefined}
-                      className={
-                        "text-[11px] font-display uppercase tracking-wider px-4 py-2 border rounded-sm transition-all " +
-                        (isActive
-                          ? "bg-gradient-fire border-transparent text-primary-foreground shadow-fire"
-                          : "cta-button-glow border-primary/50 text-foreground hover:bg-gradient-fire hover:border-transparent hover:text-primary-foreground")
-                      }
-                    >
-                      {b.name}
-                    </Link>
-                  );
-                })}
-              </div>
+            <div className="mb-12 flex flex-wrap justify-center gap-2">
+              {category.brands.map((b) => {
+                const isActive = b.id === brandId;
+                return (
+                  <Link
+                    key={b.id}
+                    to={`/machinery/${category.id}/${b.id}`}
+                    aria-current={isActive ? "page" : undefined}
+                    className={
+                      "text-[11px] font-display uppercase tracking-wider px-4 py-2 border rounded-sm transition-all " +
+                      (isActive
+                        ? "bg-gradient-fire border-transparent text-primary-foreground shadow-fire"
+                        : "cta-button-glow border-primary/50 text-foreground hover:bg-gradient-fire hover:border-transparent hover:text-primary-foreground")
+                    }
+                  >
+                    {b.name}
+                  </Link>
+                );
+              })}
             </div>
           )}
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {brand.models.map((model) => (
-              <article
-                key={model.name}
-                className="group relative overflow-hidden border border-border bg-card transition-all duration-500 hover:border-primary hover:-translate-y-2 glow-fire-hover"
-              >
-                <div className="relative h-56 overflow-hidden">
-                  <img
-                    src={model.img}
-                    alt={model.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
-                </div>
-                <div className="p-6">
-                  <h3 className="font-display text-xl uppercase tracking-wider text-primary mb-3">
-                    {model.name}
-                  </h3>
-                  <p className="text-sm text-muted-foreground mb-4">{model.desc}</p>
-
-                  <ul className="grid grid-cols-1 gap-1.5 mb-5 border-t border-border pt-3">
-                    <li className="flex justify-between text-xs">
-                      <span className="text-muted-foreground uppercase tracking-wider">Power</span>
-                      <span className="text-primary font-display tracking-wider">{model.power}</span>
-                    </li>
-                    <li className="flex justify-between text-xs">
-                      <span className="text-muted-foreground uppercase tracking-wider">Highlight</span>
-                      <span className="text-accent font-display tracking-wider">{model.highlight}</span>
-                    </li>
-                  </ul>
-
-                  <div className="flex gap-2">
-                    <a
-                      href={waLink(
-                        `Hello ADNEX, I am interested in the ${brand.name} *${model.name}* (${category.name}). Please share details and pricing.`
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 flex items-center justify-center gap-2 px-3 py-3 font-display text-xs uppercase tracking-widest border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all rounded-sm"
-                    >
-                      <MessageCircle className="h-4 w-4" /> Quotation
-                    </a>
-                    <button
-                      onClick={() => add(`${brand.name} ${model.name}`)}
-                      className="flex-1 flex items-center justify-center gap-2 px-3 py-3 font-display text-xs uppercase tracking-widest bg-primary text-primary-foreground hover:bg-primary/85 transition-all rounded-sm"
-                    >
-                      <ShoppingCart className="h-4 w-4" /> Add to Cart
-                    </button>
+          {loading ? (
+            <div className="flex justify-center py-20 text-primary">
+              <Loader2 className="h-6 w-6 animate-spin" />
+            </div>
+          ) : (
+            <div className="-mx-6 px-6 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible">
+              {cards.map((card) => (
+                <article
+                  key={card.key}
+                  className="group shrink-0 w-[78%] snap-start md:w-auto overflow-hidden rounded-lg border border-border/70 bg-card/80 transition-all duration-500 hover:border-primary hover:-translate-y-2 glow-fire-hover"
+                >
+                  <div className="relative h-52 overflow-hidden bg-secondary">
+                    {card.storagePath ? (
+                      <StoredImage
+                        value={card.storagePath}
+                        alt={card.title}
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      />
+                    ) : (
+                      <img
+                        src={card.staticImg ?? category.image}
+                        alt={card.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
+                  <div className="p-5">
+                    <h2 className="font-display text-lg uppercase tracking-wider text-foreground mb-2">
+                      {card.title}
+                    </h2>
+                    {card.spec && (
+                      <p className="font-display text-xs uppercase tracking-[0.2em] text-primary mb-4">
+                        {card.spec}
+                      </p>
+                    )}
+                    <EnquireButton subject={`${brand.name} ${card.title} (${category.name})`} />
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
+      <Footer />
       <WhatsAppButton />
     </div>
   );

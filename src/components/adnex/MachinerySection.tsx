@@ -1,12 +1,8 @@
-import { useRef, useState, useCallback } from "react";
+import { useRef, useCallback } from "react";
+import { Link } from "react-router-dom";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import parallaxBg from "@/assets/parallax-machinery.jpg";
-import {
-  MACHINERY_CATEGORIES,
-  type MachineryBrand,
-  type MachineryCategory,
-} from "@/data/machinery";
-import { MachineryBrandModal } from "./MachineryBrandModal";
+import { MACHINERY_CATEGORIES, type MachineryBrand } from "@/data/machinery";
 import { useScrollParallax } from "@/hooks/useScrollParallax";
 
 export const MachinerySection = () => {
@@ -14,10 +10,6 @@ export const MachinerySection = () => {
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
   const prefetchedRef = useRef<Set<string>>(new Set());
-  const [activeBrand, setActiveBrand] = useState<{
-    category: MachineryCategory;
-    brand: MachineryBrand;
-  } | null>(null);
 
   const handleExplore = () => {
     gridRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -29,16 +21,12 @@ export const MachinerySection = () => {
     brand.models.forEach((model) => {
       if (!model.img) return;
       const img = new Image();
-      // Hint the browser this is a low-priority warm-up.
       img.decoding = "async";
-      // `fetchPriority` is supported in modern browsers; safe to set as any.
       (img as HTMLImageElement & { fetchPriority?: string }).fetchPriority = "low";
       img.src = model.img;
     });
   }, []);
 
-  // Scroll-linked parallax — rAF-throttled, IntersectionObserver-gated.
-  // Range narrows on tablet so scrolling stays buttery on weaker GPUs.
   useScrollParallax(sectionRef, overlayRef, (progress, el) => {
     const isTablet = window.matchMedia(
       "(min-width: 769px) and (max-width: 1024px)",
@@ -70,7 +58,7 @@ export const MachinerySection = () => {
             Machinery <span className="text-gradient-fire">Section</span>
           </h2>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-            Eight categories. Top global brands. Pick a brand to view models, specs and pricing.
+            Eight categories. Top global brands. Pick a brand to open its dedicated stock page.
           </p>
           <div className="mt-8 flex justify-center">
             <button
@@ -83,13 +71,13 @@ export const MachinerySection = () => {
             </button>
           </div>
         </div>
-        <div ref={gridRef} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 scroll-mt-24">
+        <div ref={gridRef} className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 scroll-mt-24">
           {MACHINERY_CATEGORIES.map((cat) => (
             <article
               key={cat.id}
-              className="group relative flex flex-col overflow-hidden border border-border bg-card/70 backdrop-blur-md transition-all duration-500 hover:border-primary hover:-translate-y-2 glow-fire-hover"
+              className="group relative flex flex-col overflow-hidden rounded-lg border border-border/70 bg-card/70 backdrop-blur-md transition-all duration-500 hover:border-primary hover:-translate-y-2 glow-fire-hover"
             >
-              <div className="relative h-44 overflow-hidden">
+              <div className="relative h-36 sm:h-44 overflow-hidden">
                 <img
                   src={cat.image}
                   alt={cat.name}
@@ -99,28 +87,24 @@ export const MachinerySection = () => {
                   className="machinery-thumb h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-card/10 to-transparent" />
-                <div className="absolute bottom-3 left-5 right-5">
-                  <h3 className="font-display text-xl uppercase tracking-wider text-gradient-fire">
+                <div className="absolute bottom-3 left-4 right-4">
+                  <h3 className="font-display text-base sm:text-xl uppercase tracking-wider text-gradient-fire">
                     {cat.name}
                   </h3>
                 </div>
               </div>
-              <div className="flex flex-1 flex-col p-5">
-                <p className="text-xs text-muted-foreground mb-4 leading-relaxed">
+              <div className="flex flex-1 flex-col p-4 sm:p-5">
+                <p className="text-xs text-muted-foreground mb-4 leading-relaxed hidden sm:block">
                   {cat.description}
                 </p>
                 <p className="font-display text-[10px] uppercase tracking-[0.3em] text-primary mb-3">
-                  Tap Brand → View Models
+                  Tap Brand → View Stock
                 </p>
                 <div className="flex flex-wrap gap-2 mt-auto">
                   {cat.brands.map((b) => (
-                    <button
+                    <Link
                       key={b.id}
-                      type="button"
-                      onClick={() => {
-                        prefetchBrandImages(b);
-                        setActiveBrand({ category: cat, brand: b });
-                      }}
+                      to={`/machinery/${cat.id}/${b.id}`}
                       onMouseEnter={() => prefetchBrandImages(b)}
                       onFocus={() => prefetchBrandImages(b)}
                       onTouchStart={() => prefetchBrandImages(b)}
@@ -128,7 +112,7 @@ export const MachinerySection = () => {
                     >
                       {b.name}
                       <ArrowRight className="h-3 w-3" />
-                    </button>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -136,14 +120,6 @@ export const MachinerySection = () => {
           ))}
         </div>
       </div>
-      <MachineryBrandModal
-        open={activeBrand !== null}
-        onOpenChange={(open) => {
-          if (!open) setActiveBrand(null);
-        }}
-        category={activeBrand?.category ?? null}
-        brand={activeBrand?.brand ?? null}
-      />
     </section>
   );
 };
