@@ -128,7 +128,7 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
         variants: form.variants ?? [],
         options: form.options ?? [],
         features: form.features ?? [],
-        specs: buildSpecs(),
+        specs: buildSpecs() as unknown as Record<string, string>[],
         images: form.images ?? [],
         cover_image: (form.images ?? [])[0] ?? null,
         published: !!form.published,
