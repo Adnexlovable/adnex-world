@@ -41,19 +41,29 @@ const blank = (vertical: string): PartnerInput => ({
 const fieldClass =
   "h-11 w-full rounded-md border border-neutral-700 bg-neutral-900 px-3 text-sm text-foreground";
 
-export function PartnershipDialog({ vertical, open, onOpenChange }: Props) {
+export function PartnershipDialog({ vertical, open, mode = "apply", onOpenChange }: Props) {
   const [form, setForm] = useState<PartnerInput>(() => blank(vertical));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  /** null = follow the form; a string = the user edited the WhatsApp prefill. */
+  const [waDraft, setWaDraft] = useState<string | null>(null);
 
   if (!open) return null;
+
+  const isDeck = mode === "deck";
+  const autoMessage = partnerWhatsAppMessage({ ...form, vertical });
+  const waMessage = waDraft ?? autoMessage;
 
   const set = <K extends keyof PartnerInput>(k: K, v: PartnerInput[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = partnerSchema.safeParse({ ...form, vertical });
+    const parsed = partnerSchema.safeParse({
+      ...form,
+      vertical,
+      message: isDeck && !form.message ? "Requested the ADNEX investment deck." : form.message,
+    });
     if (!parsed.success) {
       const next: Record<string, string> = {};
       for (const issue of parsed.error.issues) next[String(issue.path[0])] = issue.message;
@@ -64,10 +74,16 @@ export function PartnershipDialog({ vertical, open, onOpenChange }: Props) {
     setBusy(true);
     try {
       await submitPartnerApplication(parsed.data);
-      toast.success("Application received — opening WhatsApp");
-      window.open(waLink(partnerWhatsAppMessage(parsed.data)), "_blank", "noopener,noreferrer");
+      if (isDeck) {
+        toast.success("Deck unlocked — download starting");
+        window.open(DECK_URL, "_blank", "noopener,noreferrer");
+      } else {
+        toast.success("Application received — opening WhatsApp");
+      }
+      window.open(waLink(waMessage), "_blank", "noopener,noreferrer");
       onOpenChange(false);
       setForm(blank(vertical));
+      setWaDraft(null);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not submit — please try again");
     } finally {
@@ -85,6 +101,7 @@ export function PartnershipDialog({ vertical, open, onOpenChange }: Props) {
           onSubmit={submit}
           className="w-full max-w-lg my-6 rounded-2xl border border-neutral-800 bg-neutral-950 shadow-2xl"
         >
+
           <div className="flex items-start justify-between gap-4 border-b border-neutral-800 px-5 py-4">
             <div>
               <h3 className="font-display text-lg uppercase tracking-wider text-orange-400">
