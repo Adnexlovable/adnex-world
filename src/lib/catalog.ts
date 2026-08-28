@@ -13,6 +13,18 @@ export const CATEGORY_OPTIONS = [
   { ...SPARE_PARTS_CATEGORY, brands: [] as { id: string; name: string; models: { name: string }[] }[] },
 ];
 
+/** Component types available for spare parts. */
+export const PART_CATEGORY_OPTIONS = [
+  "Hydraulics",
+  "Engine",
+  "Filters",
+  "Undercarriage",
+  "Electrical",
+  "Transmission",
+  "Brakes & Axles",
+  "Cabin & Body",
+];
+
 /** Loose slug used to compare admin-entered strings with route params. */
 export const slugifyValue = (value: string | null | undefined) =>
   (value ?? "")
@@ -21,27 +33,82 @@ export const slugifyValue = (value: string | null | undefined) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+export interface ProductSpec {
+  label: string;
+  value: string;
+}
+
 export interface CatalogProduct {
   id: string;
+  kind: string;
   slug: string;
   title: string;
   model: string | null;
   brand: string | null;
   category: string | null;
   description: string | null;
+  long_description?: string | null;
+  price?: number | null;
   cover_image: string | null;
   images: string[];
-  specs: Record<string, string>;
+  /** Ordered spec rows, exactly as rendered on the public detail page. */
+  specs: ProductSpec[];
+  features?: string[];
 }
 
-const toSpecs = (raw: unknown): Record<string, string> => {
-  if (!raw || typeof raw !== "object") return {};
-  const out: Record<string, string> = {};
-  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
-    if (v !== null && v !== undefined && typeof v !== "object") out[k] = String(v);
+/** Accepts both the new ordered array shape and the legacy object shape. */
+export const toSpecs = (raw: unknown): ProductSpec[] => {
+  if (Array.isArray(raw)) {
+    return raw
+      .map((row) => {
+        if (!row || typeof row !== "object") return null;
+        const r = row as Record<string, unknown>;
+        const label = String(r.label ?? r.name ?? "").trim();
+        const value = String(r.value ?? "").trim();
+        return label && value ? { label, value } : null;
+      })
+      .filter((r): r is ProductSpec => !!r);
   }
-  return out;
+  if (raw && typeof raw === "object") {
+    return Object.entries(raw as Record<string, unknown>)
+      .filter(([, v]) => v !== null && v !== undefined && typeof v !== "object" && String(v).trim())
+      .map(([label, value]) => ({ label, value: String(value) }));
+  }
+  return [];
 };
+
+const toStringList = (raw: unknown): string[] =>
+  Array.isArray(raw) ? raw.filter((x) => typeof x === "string") : [];
+
+const SELECT_COLUMNS =
+  "id, kind, slug, title, model, brand, category, description, long_description, price, cover_image, images, specs, features";
+
+const mapRow = (row: any): CatalogProduct => ({
+  id: row.id,
+  kind: row.kind,
+  slug: row.slug,
+  title: row.title,
+  model: row.model,
+  brand: row.brand,
+  category: row.category,
+  description: row.description,
+  long_description: row.long_description ?? null,
+  price: row.price ?? null,
+  cover_image: row.cover_image,
+  images: toStringList(row.images),
+  specs: toSpecs(row.specs),
+  features: toStringList(row.features),
+});
+
+async function fetchPublished(): Promise<CatalogProduct[]> {
+  const { data, error } = await supabase
+    .from("admin_products")
+    .select(SELECT_COLUMNS)
+    .eq("published", true)
+    .order("created_at", { ascending: false });
+  if (error || !data) return [];
+  return data.map(mapRow);
+}
 
 /**
  * Fetch published products for a category + brand. Matching is slug-based and
@@ -51,72 +118,57 @@ export async function fetchBrandProducts(
   categorySlug: string,
   brandSlug: string,
 ): Promise<CatalogProduct[]> {
-  const { data, error } = await supabase
-    .from("admin_products")
-    .select(
-      "id, slug, title, model, brand, category, description, cover_image, images, specs",
-    )
-    .eq("published", true)
-    .order("created_at", { ascending: false });
-
-  if (error || !data) return [];
-
-  return data
-    .filter(
-      (row) =>
-        slugifyValue(row.category) === slugifyValue(categorySlug) &&
-        slugifyValue(row.brand) === slugifyValue(brandSlug),
-    )
-    .map((row) => ({
-      id: row.id,
-      slug: row.slug,
-      title: row.title,
-      model: row.model,
-      brand: row.brand,
-      category: row.category,
-      description: row.description,
-      cover_image: row.cover_image,
-      images: Array.isArray(row.images) ? (row.images as string[]) : [],
-      specs: toSpecs(row.specs),
-    }));
+  const rows = await fetchPublished();
+  return rows.filter(
+    (row) =>
+      slugifyValue(row.category) === slugifyValue(categorySlug) &&
+      slugifyValue(row.brand) === slugifyValue(brandSlug),
+  );
 }
 
-/** Fetch every published product in a category (used by the spare parts section). */
+/** Fetch every published product in a category. */
 export async function fetchCategoryProducts(
   categorySlug: string,
 ): Promise<CatalogProduct[]> {
-  const { data, error } = await supabase
-    .from("admin_products")
-    .select(
-      "id, slug, title, model, brand, category, description, cover_image, images, specs",
-    )
-    .eq("published", true)
-    .order("created_at", { ascending: false });
-
-  if (error || !data) return [];
-
-  return data
-    .filter((row) => slugifyValue(row.category) === slugifyValue(categorySlug))
-    .map((row) => ({
-      id: row.id,
-      slug: row.slug,
-      title: row.title,
-      model: row.model,
-      brand: row.brand,
-      category: row.category,
-      description: row.description,
-      cover_image: row.cover_image,
-      images: Array.isArray(row.images) ? (row.images as string[]) : [],
-      specs: toSpecs(row.specs),
-    }));
+  const rows = await fetchPublished();
+  return rows.filter((row) => slugifyValue(row.category) === slugifyValue(categorySlug));
 }
 
+/** Published spare parts — new `part` rows plus legacy category-tagged rows. */
+export async function fetchSparePartProducts(): Promise<CatalogProduct[]> {
+  const rows = await fetchPublished();
+  return rows.filter(
+    (row) =>
+      row.kind === "part" ||
+      slugifyValue(row.category) === slugifyValue(SPARE_PARTS_CATEGORY.id) ||
+      slugifyValue(row.category) === slugifyValue(SPARE_PARTS_CATEGORY.name),
+  );
+}
 
+/** Published cars for a brand slug. */
+export async function fetchCarProducts(brandSlug: string): Promise<CatalogProduct[]> {
+  const rows = await fetchPublished();
+  return rows.filter(
+    (row) => row.kind === "car" && slugifyValue(row.brand) === slugifyValue(brandSlug),
+  );
+}
+
+/** Single published product by slug — powers the deep detail pages. */
+export async function fetchProductBySlug(slug: string): Promise<CatalogProduct | null> {
+  const { data, error } = await supabase
+    .from("admin_products")
+    .select(SELECT_COLUMNS)
+    .eq("published", true)
+    .eq("slug", slug)
+    .maybeSingle();
+  if (error || !data) return null;
+  return mapRow(data);
+}
 
 /** Pull an HP / hours style headline value out of a product's specs. */
 export function powerOrHours(product: CatalogProduct): string | null {
-  const entries = Object.entries(product.specs);
-  const match = entries.find(([k]) => /(^|\b)(hp|power|horsepower|hours|hrs)\b/i.test(k));
-  if (match) return `${match[1]}`;
-  return null;
+  const match = product.specs.find((s) =>
+    /(^|\b)(hp|power|horsepower|hours|hrs|engine)\b/i.test(s.label),
+  );
+  return match ? match.value : null;
 }
