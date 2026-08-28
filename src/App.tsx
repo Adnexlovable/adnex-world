@@ -6,7 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
-import MachineDetail from "./pages/MachineDetail.tsx";
+import MachineryRoute from "./pages/MachineryRoute.tsx";
 import BrandDetail from "./pages/BrandDetail.tsx";
 import MachineryBrandDetail from "./pages/MachineryBrandDetail.tsx";
 import PageLayout from "./components/layout/PageLayout";
@@ -47,7 +47,7 @@ const App = () => (
                   <PageLayout>
                     <Routes>
                       <Route path="/" element={<Index />} />
-                      <Route path="/machinery/:slug" element={<MachineDetail />} />
+                      <Route path="/machinery/:slug" element={<MachineryRoute />} />
                       <Route
                         path="/machinery/:category/:brand"
                         element={<MachineryBrandDetail />}

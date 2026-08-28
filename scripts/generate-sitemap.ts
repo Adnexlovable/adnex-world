@@ -38,8 +38,15 @@ const brandsSrc = read("src/data/brands.ts");
 const brandsBlock = brandsSrc.slice(brandsSrc.indexOf("export const BRANDS"));
 const carBrands = [...brandsBlock.matchAll(/^ {2}([a-z0-9-]+):\s*\{/gm)].map((m) => m[1]);
 
+const categoryIds = [...new Set(categoryBrandPaths.map((p) => p.split("/")[0]))];
+
 const entries: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
+  ...categoryIds.map((c) => ({
+    path: `/machinery/${c}`,
+    changefreq: "weekly" as const,
+    priority: "0.9",
+  })),
   ...machineSlugs.map((s) => ({
     path: `/machinery/${s}`,
     changefreq: "monthly" as const,

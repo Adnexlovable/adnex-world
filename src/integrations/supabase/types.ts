@@ -125,6 +125,30 @@ export type Database = {
         }
         Relationships: []
       }
+      category_clicks: {
+        Row: {
+          category_id: string
+          category_name: string
+          created_at: string
+          id: string
+          source_path: string | null
+        }
+        Insert: {
+          category_id: string
+          category_name: string
+          created_at?: string
+          id?: string
+          source_path?: string | null
+        }
+        Update: {
+          category_id?: string
+          category_name?: string
+          created_at?: string
+          id?: string
+          source_path?: string | null
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           company: string | null
