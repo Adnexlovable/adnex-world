@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { Handshake, Landmark, ShieldCheck } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ChevronDown, Download, Handshake, Landmark, ShieldCheck } from "lucide-react";
 import parallaxBg from "@/assets/parallax-investment.jpg";
 import { PartnershipDialog } from "./PartnershipDialog";
 import { useLanguage } from "@/contexts/LanguageContext";
+
 
 interface Pillar {
   heading: string;
