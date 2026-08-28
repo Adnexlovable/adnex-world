@@ -4,11 +4,7 @@ import { ChevronRight, Loader2 } from "lucide-react";
 import { StoredImage } from "@/components/admin/StoredImage";
 import { sparePartListings, listingPath } from "@/data/showcase";
 import { EnquireButton } from "./EnquireButton";
-import {
-  fetchCategoryProducts,
-  SPARE_PARTS_CATEGORY,
-  type CatalogProduct,
-} from "@/lib/catalog";
+import { fetchSparePartProducts, type CatalogProduct } from "@/lib/catalog";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 /**
@@ -22,7 +18,7 @@ export const SparePartsSection = () => {
 
   useEffect(() => {
     let active = true;
-    fetchCategoryProducts(SPARE_PARTS_CATEGORY.id)
+    fetchSparePartProducts()
       .then((rows) => {
         if (active) setProducts(rows);
       })
@@ -105,7 +101,7 @@ export const SparePartsSection = () => {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {products.map((p) => {
               const image = p.cover_image ?? p.images[0] ?? null;
-              const specs = Object.entries(p.specs).slice(0, 3);
+              const specs = p.specs.slice(0, 3);
               return (
                 <article
                   key={p.id}
@@ -132,7 +128,7 @@ export const SparePartsSection = () => {
                     )}
                     {specs.length > 0 && (
                       <ul className="grid gap-1.5 mb-4 border-t border-border pt-3">
-                        {specs.map(([label, value]) => (
+                        {specs.map(({ label, value }) => (
                           <li key={label} className="flex justify-between text-xs">
                             <span className="text-muted-foreground uppercase tracking-wider">
                               {label}

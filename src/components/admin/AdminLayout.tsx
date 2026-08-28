@@ -11,6 +11,7 @@ import {
   LogOut,
   Menu,
   X,
+  Wrench,
   ShieldAlert,
   Loader2,
 } from "lucide-react";
@@ -19,6 +20,7 @@ const nav = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
   { to: "/admin/machinery", label: "Machinery", icon: Truck },
   { to: "/admin/cars", label: "Cars", icon: Car },
+  { to: "/admin/spare-parts", label: "Spare Parts", icon: Wrench },
   { to: "/admin/brands", label: "Brands", icon: Tag },
   { to: "/admin/leads", label: "Leads", icon: Users },
 ];
