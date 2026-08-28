@@ -247,6 +247,15 @@ export const MACHINERY_CATEGORIES: MachineryCategory[] = [
           { name: "Terex AC 250-1", power: "510 HP", highlight: "Cap. 250 t", desc: "Heavy-duty 5-axle all-terrain.", img: terexCrane },
         ],
       },
+      {
+        id: "xcmg",
+        name: "XCMG",
+        models: [
+          { name: "XCMG QY50K Mobile Crane", power: "336 HP", highlight: "Cap. 50 t", desc: "Best-selling 50-tonne truck crane with 40 m boom.", img: xcmgCrane },
+          { name: "XCMG QY25K5", power: "276 HP", highlight: "Cap. 25 t", desc: "Compact city crane for plant maintenance.", img: xcmgCrane },
+          { name: "XCMG XCT80", power: "400 HP", highlight: "Cap. 80 t", desc: "Heavy truck crane for infrastructure lifts.", img: xcmgCrane },
+        ],
+      },
     ],
   },
   {
@@ -260,7 +269,7 @@ export const MACHINERY_CATEGORIES: MachineryCategory[] = [
         name: "XCMG",
         models: [
           { name: "XCMG XR180D", power: "227 HP", highlight: "Pile Dia. 1.5 m", desc: "Compact rotary rig for urban foundation work.", img: xcmgPiling },
-          { name: "XCMG XR260E", power: "354 HP", highlight: "Pile Dia. 2.0 m", desc: "Popular mid-class rig for GCC infrastructure piling.", img: xcmgPiling },
+          { name: "XCMG XR260E Rotary Drilling Rig", power: "354 HP", highlight: "Pile Dia. 2.0 m", desc: "Popular mid-class rig for GCC infrastructure piling.", img: xcmgRig },
           { name: "XCMG XR360E", power: "429 HP", highlight: "Depth 105 m", desc: "Heavy rotary drilling rig for deep bored piles.", img: xcmgPiling },
         ],
       },
@@ -280,6 +289,23 @@ export const MACHINERY_CATEGORIES: MachineryCategory[] = [
           { name: "SANY SR155", power: "205 HP", highlight: "Pile Dia. 1.3 m", desc: "Compact rig for utility and small pile work.", img: sanyPiling },
           { name: "SANY SR285R", power: "355 HP", highlight: "Pile Dia. 2.0 m", desc: "Workhorse rotary rig for bridge and tower piling.", img: sanyPiling },
           { name: "SANY SR445R", power: "496 HP", highlight: "Depth 118 m", desc: "Heavy-duty rig for deep marine and highway piles.", img: sanyPiling },
+        ],
+      },
+    ],
+  },
+  {
+    id: "telehandler",
+    name: "Telehandler",
+    description: "Telescopic handlers for high-reach lifting, block work and steel erection.",
+    image: jcbTelehandler,
+    brands: [
+      {
+        id: "jcb",
+        name: "JCB",
+        models: [
+          { name: "JCB 540-170 Telehandler", power: "109 HP", highlight: "4.0 t @ 17 m", desc: "The highest-demand telehandler on Omani sites.", img: jcbTelehandler },
+          { name: "JCB 540-140", power: "109 HP", highlight: "4.0 t @ 14 m", desc: "Four tonne handler for mid-rise block work.", img: jcbTelehandlerWork },
+          { name: "JCB 531-70", power: "74 HP", highlight: "3.1 t @ 7 m", desc: "Compact handler for tight site access.", img: jcbTelehandler },
         ],
       },
     ],
