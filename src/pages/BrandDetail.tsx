@@ -23,7 +23,7 @@ const BrandDetail = () => {
   if (!brand) return <NotFound />;
 
   return (
-    <div className="min-h-screen text-foreground">
+    <div className="min-h-screen text-foreground overflow-x-hidden">
       <Seo
         title={`${brand.name} ${t(`cars.cat.${brand.category}`, brand.category)} in Oman | ADNEX`.slice(0, 60)}
         description={`Explore ${brand.models.length} ${brand.name} ${brand.category.toLowerCase()} available for import and delivery in Oman through ADNEX.`}
@@ -64,8 +64,8 @@ const BrandDetail = () => {
 
       <Header />
 
-      <section className="relative pt-32 pb-20 px-6 overflow-hidden">
-        <div className="max-w-7xl mx-auto">
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-12 min-h-screen overflow-x-hidden">
+        <div className="w-full">
           <Link
             to="/#cars"
             className="inline-flex items-center gap-2 mb-10 px-4 py-2 border border-border text-sm font-display uppercase tracking-widest text-foreground hover:border-primary hover:text-primary transition-all rounded-sm"
@@ -77,7 +77,7 @@ const BrandDetail = () => {
             <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-4">
               {t(`cars.cat.${brand.category}`, brand.category)}
             </p>
-            <h1 className="font-display text-4xl md:text-6xl uppercase tracking-wider">
+            <h1 className="font-display text-2xl sm:text-4xl md:text-6xl uppercase tracking-wider break-words">
               {brand.name} <span className="text-gradient-fire">{t("brand.collection")}</span>
             </h1>
           </div>
@@ -90,7 +90,7 @@ const BrandDetail = () => {
                   key={model.name}
                   className="group relative overflow-hidden rounded-lg border border-border/70 bg-card/80 transition-all duration-500 hover:border-primary hover:-translate-y-1 glow-fire-hover"
                 >
-                  <div className="relative h-60 sm:h-72 overflow-hidden">
+                  <div className="relative aspect-[4/3] overflow-hidden">
                     <img
                       src={listing?.gallery[0]?.src ?? model.img}
                       alt={`${brand.name} ${model.name}`}
