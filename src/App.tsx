@@ -9,6 +9,7 @@ import NotFound from "./pages/NotFound.tsx";
 import MachineryRoute from "./pages/MachineryRoute.tsx";
 import BrandDetail from "./pages/BrandDetail.tsx";
 import MachineryBrandDetail from "./pages/MachineryBrandDetail.tsx";
+import ShowcaseDetail from "./pages/ShowcaseDetail.tsx";
 import PageLayout from "./components/layout/PageLayout";
 import Auth from "./pages/Auth.tsx";
 import ResetPassword from "./pages/ResetPassword.tsx";
@@ -52,7 +53,13 @@ const App = () => (
                         path="/machinery/:category/:brand"
                         element={<MachineryBrandDetail />}
                       />
+                      <Route
+                        path="/machinery/:category/:brand/:slug"
+                        element={<ShowcaseDetail />}
+                      />
                       <Route path="/cars/:brand" element={<BrandDetail />} />
+                      <Route path="/cars/:brand/:slug" element={<ShowcaseDetail />} />
+                      <Route path="/spare-parts/:slug" element={<ShowcaseDetail />} />
                       <Route path="*" element={<NotFound />} />
                     </Routes>
                   </PageLayout>
