@@ -73,6 +73,7 @@ export type Database = {
           published: boolean
           slug: string
           specs: Json
+          status: string
           title: string
           updated_at: string
           variants: Json
@@ -96,6 +97,7 @@ export type Database = {
           published?: boolean
           slug: string
           specs?: Json
+          status?: string
           title: string
           updated_at?: string
           variants?: Json
@@ -119,6 +121,7 @@ export type Database = {
           published?: boolean
           slug?: string
           specs?: Json
+          status?: string
           title?: string
           updated_at?: string
           variants?: Json
@@ -184,6 +187,86 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      partner_leads: {
+        Row: {
+          company: string
+          corporate_title: string | null
+          country: string
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          linkedin_url: string | null
+          message: string | null
+          source_path: string | null
+          vertical: string
+          whatsapp: string
+        }
+        Insert: {
+          company: string
+          corporate_title?: string | null
+          country: string
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          linkedin_url?: string | null
+          message?: string | null
+          source_path?: string | null
+          vertical: string
+          whatsapp: string
+        }
+        Update: {
+          company?: string
+          corporate_title?: string | null
+          country?: string
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          linkedin_url?: string | null
+          message?: string | null
+          source_path?: string | null
+          vertical?: string
+          whatsapp?: string
+        }
+        Relationships: []
+      }
+      product_revisions: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          note: string | null
+          product_id: string
+          snapshot: Json
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          note?: string | null
+          product_id: string
+          snapshot: Json
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          note?: string | null
+          product_id?: string
+          snapshot?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_revisions_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "admin_products"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
