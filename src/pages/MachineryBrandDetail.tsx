@@ -58,14 +58,19 @@ const MachineryBrandDetail = () => {
         spec: powerOrHours(p),
         storagePath: p.cover_image ?? p.images[0] ?? null,
         staticImg: null as string | null,
+        href: null as string | null,
       }))
-    : brand.models.map((m) => ({
-        key: m.name,
-        title: m.name,
-        spec: m.power,
-        storagePath: null,
-        staticImg: m.img,
-      }));
+    : brand.models.map((m) => {
+        const listing = listingForModel("machinery", brand.id, m.name);
+        return {
+          key: m.name,
+          title: m.name,
+          spec: m.power,
+          storagePath: null,
+          staticImg: m.img,
+          href: listing ? listingPath(listing) : null,
+        };
+      });
 
   return (
     <div className="min-h-screen text-foreground">
