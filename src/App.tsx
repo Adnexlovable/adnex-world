@@ -44,6 +44,8 @@ const App = () => (
 
                 <Route path="brands" element={<AdminBrands />} />
                 <Route path="leads" element={<AdminLeads />} />
+                <Route path="partners" element={<AdminPartners />} />
+
               </Route>
               <Route
                 path="/*"
