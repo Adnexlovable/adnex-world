@@ -136,7 +136,7 @@ export const MACHINERY_CATEGORIES: MachineryCategory[] = [
         id: "komatsu",
         name: "Komatsu",
         models: [
-          { name: "Komatsu WA380-8", power: "243 HP", highlight: "Bucket 3.4 m³", desc: "Smooth ECSS hydraulics and great visibility.", img: komatsuWheelLoader },
+          { name: "Komatsu WA380 Wheel Loader", power: "191 HP", highlight: "Bucket 3.4 m³", desc: "Smooth ECSS hydraulics and great visibility.", img: komatsuWheelLoader },
           { name: "Komatsu WA470-8", power: "299 HP", highlight: "Bucket 4.2 m³", desc: "Workhorse loader for heavy applications.", img: komatsuWheelLoader },
           { name: "Komatsu WA500-8", power: "353 HP", highlight: "Bucket 5.4 m³", desc: "Production-class quarry loader.", img: komatsuWheelLoader },
         ],
