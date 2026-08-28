@@ -2,10 +2,16 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Truck, Car, Tag, Users } from "lucide-react";
+import { Truck, Car, Tag, Users, MousePointerClick } from "lucide-react";
+import { fetchTopCategoryClicks, type CategoryClickStat } from "@/lib/categoryClicks";
 
 export default function AdminDashboard() {
   const [counts, setCounts] = useState({ machinery: 0, cars: 0, brands: 0, leads: 0 });
+  const [topCategories, setTopCategories] = useState<CategoryClickStat[]>([]);
+
+  useEffect(() => {
+    fetchTopCategoryClicks().then(setTopCategories);
+  }, []);
 
   useEffect(() => {
     (async () => {
@@ -51,6 +57,40 @@ export default function AdminDashboard() {
           </Link>
         ))}
       </div>
+
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+          <CardTitle className="text-sm font-medium">Top clicked categories</CardTitle>
+          <MousePointerClick className="h-4 w-4 text-muted-foreground" />
+        </CardHeader>
+        <CardContent>
+          {topCategories.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              No category clicks recorded yet.
+            </p>
+          ) : (
+            <ul className="space-y-3">
+              {topCategories.map((c) => {
+                const max = topCategories[0].clicks || 1;
+                return (
+                  <li key={c.categoryId} className="space-y-1">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="font-medium">{c.categoryName}</span>
+                      <span className="text-muted-foreground">{c.clicks} clicks</span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-muted">
+                      <div
+                        className="h-2 rounded-full bg-primary"
+                        style={{ width: `${Math.round((c.clicks / max) * 100)}%` }}
+                      />
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </CardContent>
+      </Card>
     </div>
   );
 }
