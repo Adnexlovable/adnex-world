@@ -36,9 +36,10 @@ const Index = () => {
   return (
     <div className="min-h-screen text-foreground">
       <Seo
-        title="ADNEX | Heavy Machinery & 4x4 Imports in Oman"
-        description="ADNEX imports JCB and CAT heavy machinery, luxury 4x4 vehicles and outdoor touring gear to Oman, with full shipping, clearance and delivery support."
+        title="ADNEX Oman — Vision 2040 Machinery Investment & US 4x4 Sourcing"
+        description="Deploy capital into asset-backed Oman Vision 2040 heavy equipment leasing and US auction 4x4 vehicle imports. 12+ years GCC trade dominance."
         path="/"
+        image="/og-investment.jpg"
         jsonLd={[
           {
             "@context": "https://schema.org",
@@ -77,6 +78,73 @@ const Index = () => {
             sameAs: SOCIAL_URLS,
             description:
               "Import and supply of heavy construction machinery, machinery spare parts and premium 4x4 vehicles in the Sultanate of Oman.",
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "@id": "https://adnex.world/#organization",
+            name: "ADNEX",
+            legalName: COMPANY.legalName,
+            url: "https://adnex.world",
+            logo: "https://adnex.world/icon-512.png",
+            image: "https://adnex.world/og-investment.jpg",
+            foundingDate: "2013",
+            email: CONTACT.email,
+            telephone: CONTACT.phone,
+            sameAs: SOCIAL_URLS,
+            areaServed: ["Oman", "United Arab Emirates", "India", "Saudi Arabia", "United States"],
+            knowsAbout: [
+              "Oman Vision 2040 machinery investment",
+              "US car auction import to Oman",
+              "heavy equipment consignment Muscat",
+              "GCC equipment leasing returns",
+              "JCB export India to Oman",
+            ],
+            description:
+              "Institutional heavy machinery consignment, Oman Vision 2040 equipment leasing and US auction 4x4 sourcing, operated from Muscat, Sultanate of Oman.",
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "@id": "https://adnex.world/#b2b",
+            additionalType: "https://schema.org/Organization",
+            name: "ADNEX B2B Investment & Consignment Desk",
+            url: "https://adnex.world/#investment",
+            parentOrganization: { "@id": "https://adnex.world/#organization" },
+            areaServed: { "@type": "Country", name: "Oman" },
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Muscat",
+              addressCountry: "OM",
+            },
+            description:
+              "Business-to-business heavy equipment consignment in Muscat for Indian, UAE and global machinery exporters, with in-house customs clearance at Sohar Port.",
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FinancialProduct",
+            "@id": "https://adnex.world/#vision2040-leasing",
+            name: "Oman Vision 2040 Heavy Machinery Leasing Programme",
+            category: "Asset-backed equipment leasing",
+            provider: { "@id": "https://adnex.world/#organization" },
+            areaServed: { "@type": "Country", name: "Oman" },
+            url: "https://adnex.world/#investment",
+            description:
+              "Asset-backed investment into JCB backhoes, telehandlers, excavators and mobile cranes leased to Tier-1 Omani contractors across Duqm, green hydrogen, infrastructure and mining projects, with GPS telematics and monthly distributions.",
+            feesAndCommissionsSpecification:
+              "Transparent audited reporting with bank-to-bank settlement in OMR, AED or USD.",
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FinancialProduct",
+            "@id": "https://adnex.world/#us-auction-4x4",
+            name: "US Auction 4x4 Sourcing & Monetization Programme",
+            category: "Trade finance / vehicle import",
+            provider: { "@id": "https://adnex.world/#organization" },
+            areaServed: { "@type": "Country", name: "Oman" },
+            url: "https://adnex.world/#investment",
+            description:
+              "High-margin capital rotation through US-spec 4x4s, pickups and luxury SUVs sourced from Copart, Manheim and IAAI, with turnkey freight, customs, GCC conversion, ROP testing and fast retail liquidation in Oman.",
           },
           {
             "@context": "https://schema.org",
