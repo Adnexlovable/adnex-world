@@ -12,6 +12,7 @@ import {
   Menu,
   X,
   Wrench,
+  Briefcase,
   ShieldAlert,
   Loader2,
 } from "lucide-react";
