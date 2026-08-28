@@ -59,7 +59,7 @@ const MachineryBrandDetail = () => {
         spec: powerOrHours(p),
         storagePath: p.cover_image ?? p.images[0] ?? null,
         staticImg: null as string | null,
-        href: null as string | null,
+        href: `/machinery/${category.id}/${brand.id}/${p.slug}` as string | null,
       }))
     : brand.models.map((m) => {
         const listing = listingForModel("machinery", brand.id, m.name);
