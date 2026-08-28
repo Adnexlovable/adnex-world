@@ -8,6 +8,7 @@ import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
 import { EnquireButton } from "@/components/adnex/EnquireButton";
 import { StoredImage } from "@/components/admin/StoredImage";
 import { getMachineryBrand } from "@/data/machinery";
+import { listingForModel, listingPath } from "@/data/showcase";
 import { fetchBrandProducts, powerOrHours, type CatalogProduct } from "@/lib/catalog";
 import NotFound from "./NotFound";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -58,14 +59,19 @@ const MachineryBrandDetail = () => {
         spec: powerOrHours(p),
         storagePath: p.cover_image ?? p.images[0] ?? null,
         staticImg: null as string | null,
+        href: null as string | null,
       }))
-    : brand.models.map((m) => ({
-        key: m.name,
-        title: m.name,
-        spec: m.power,
-        storagePath: null,
-        staticImg: m.img,
-      }));
+    : brand.models.map((m) => {
+        const listing = listingForModel("machinery", brand.id, m.name);
+        return {
+          key: m.name,
+          title: m.name,
+          spec: m.power,
+          storagePath: null,
+          staticImg: m.img,
+          href: listing ? listingPath(listing) : null,
+        };
+      });
 
   return (
     <div className="min-h-screen text-foreground">
@@ -187,31 +193,32 @@ const MachineryBrandDetail = () => {
               <Loader2 className="h-6 w-6 animate-spin" />
             </div>
           ) : (
-            <div className="-mx-6 px-6 flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory pb-4 scroll-smooth">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {cards.map((card) => (
                 <article
                   key={card.key}
-                  className="group shrink-0 w-[78%] sm:w-[46%] lg:w-[31%] snap-start overflow-hidden rounded-lg border border-border/70 bg-card/80 transition-all duration-500 hover:border-primary hover:-translate-y-2 glow-fire-hover"
+                  className="group overflow-hidden rounded-lg border border-border/70 bg-card/80 transition-all duration-500 hover:border-primary hover:-translate-y-1 glow-fire-hover"
                 >
-
-                  <div className="relative h-52 overflow-hidden bg-secondary">
+                  <div className="relative h-60 sm:h-72 overflow-hidden bg-secondary">
                     {card.storagePath ? (
                       <StoredImage
                         value={card.storagePath}
                         alt={card.title}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                     ) : (
                       <img
                         src={card.staticImg ?? category.image}
                         alt={card.title}
                         loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        width={1280}
+                        height={864}
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
                   </div>
-                  <div className="p-5">
+                  <div className="p-6">
                     <h2 className="font-display text-lg uppercase tracking-wider text-foreground mb-2">
                       {card.title}
                     </h2>
@@ -220,7 +227,22 @@ const MachineryBrandDetail = () => {
                         {card.spec}
                       </p>
                     )}
-                    <EnquireButton subject={`${brand.name} ${card.title} (${t(`machinery.cat.${category.id}`, category.name)})`} />
+                    <div className="grid gap-3">
+                      {card.href && (
+                        <Link
+                          to={card.href}
+                          className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-sm bg-gradient-fire text-primary-foreground font-display text-xs uppercase tracking-[0.18em] hover:shadow-fire transition-all"
+                        >
+                          {t("listing.viewDetails")}
+                          <ChevronRight className="h-4 w-4 rtl:rotate-180" />
+                        </Link>
+                      )}
+                      <EnquireButton
+                        subject={`${brand.name} ${card.title} (${t(`machinery.cat.${category.id}`, category.name)})`}
+                        variant={card.href ? "outline" : "solid"}
+                        label={t("enquire.askPrice")}
+                      />
+                    </div>
                   </div>
                 </article>
               ))}

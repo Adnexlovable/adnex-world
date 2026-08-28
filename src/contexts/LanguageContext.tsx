@@ -65,6 +65,7 @@ const en: Dict = {
   "machinery.cat.dump-truck": "Dump Trucks",
   "machinery.cat.mobile-crane": "Mobile Crane",
   "machinery.cat.piling-machine": "Piling Machine",
+  "machinery.cat.telehandler": "Telehandler",
 
   // Cars
   "cars.tag": "Premium Imports",
@@ -165,6 +166,26 @@ const en: Dict = {
   "enquire.waEmail": "Email",
   "enquire.waPhone": "Contact",
   "enquire.waClose": "Please share availability, specifications and pricing.",
+  "enquire.askPrice": "Ask Price on WhatsApp",
+
+  // Listings
+  "listing.viewDetails": "View Details",
+  "listing.models": "Available Models",
+  "listing.inStock": "In stock — Oman",
+
+  // Reviews
+  "review.write": "Write a Review",
+  "review.title": "Share your experience",
+  "review.description": "Your review appears on this page immediately.",
+  "review.name": "Your name *",
+  "review.company": "Company",
+  "review.rating": "Rating *",
+  "review.body": "Your review *",
+  "review.submit": "Publish review",
+  "review.thanksTitle": "Thank you!",
+  "review.thanksBody": "Your review is now live on the site.",
+  "review.errorTitle": "Could not publish your review",
+  "review.errorBody": "Please try again in a moment.",
 
   // Generic
   "common.whatsappGeneric": "Hello ADNEX, I would like to enquire.",
@@ -186,6 +207,7 @@ const en: Dict = {
   "machinery.desc.dump-truck": "Heavy haul tippers for sand, aggregate and bulk transport across the Gulf.",
   "machinery.desc.mobile-crane": "Multi-axle all-terrain mobile cranes for heavy lifting on sites and ports.",
   "machinery.desc.piling-machine": "Tracked rotary drilling rigs for bored piles and deep foundation works.",
+  "machinery.desc.telehandler": "Telescopic handlers for high-reach lifting, block work and steel erection.",
   "brand.backToMachinery": "Back to Machinery",
   "brand.backToCars": "Back to Cars",
   "brand.stock": "Stock",
@@ -249,6 +271,7 @@ const ar: Dict = {
   "machinery.cat.dump-truck": "شاحنات قلابة",
   "machinery.cat.mobile-crane": "رافعة متحركة",
   "machinery.cat.piling-machine": "آلة حفر الركائز",
+  "machinery.cat.telehandler": "رافعة تلسكوبية",
 
   "cars.tag": "استيراد فاخر",
   "cars.title": "السيارات حسب",
@@ -342,6 +365,24 @@ const ar: Dict = {
   "enquire.waEmail": "البريد الإلكتروني",
   "enquire.waPhone": "رقم التواصل",
   "enquire.waClose": "يرجى إرسال التوفر والمواصفات والأسعار.",
+  "enquire.askPrice": "اسأل عن السعر عبر واتساب",
+
+  "listing.viewDetails": "عرض التفاصيل",
+  "listing.models": "الموديلات المتوفرة",
+  "listing.inStock": "متوفر — عُمان",
+
+  "review.write": "اكتب تقييمًا",
+  "review.title": "شاركنا تجربتك",
+  "review.description": "سيظهر تقييمك على الصفحة فورًا.",
+  "review.name": "اسمك *",
+  "review.company": "الشركة",
+  "review.rating": "التقييم *",
+  "review.body": "نص التقييم *",
+  "review.submit": "نشر التقييم",
+  "review.thanksTitle": "شكرًا لك!",
+  "review.thanksBody": "تم نشر تقييمك على الموقع.",
+  "review.errorTitle": "تعذّر نشر التقييم",
+  "review.errorBody": "يرجى المحاولة مرة أخرى بعد قليل.",
 
   "common.whatsappGeneric": "مرحبًا أدنكس، أود الاستفسار.",
   "common.whatsappInfo": "مرحبًا أدنكس، أود الحصول على مزيد من المعلومات.",
@@ -362,6 +403,7 @@ const ar: Dict = {
   "machinery.desc.dump-truck": "قلابات ثقيلة لنقل الرمل والركام والمواد السائبة في دول الخليج.",
   "machinery.desc.mobile-crane": "رافعات متحركة متعددة المحاور لجميع التضاريس للرفع الثقيل في المواقع والموانئ.",
   "machinery.desc.piling-machine": "حفارات دوارة مجنزرة لأعمال الركائز والأساسات العميقة.",
+  "machinery.desc.telehandler": "رافعات تلسكوبية للرفع على ارتفاعات عالية وأعمال البلوك والهياكل المعدنية.",
   "brand.backToMachinery": "العودة إلى المعدات",
   "brand.backToCars": "العودة إلى السيارات",
   "brand.stock": "المخزون",
