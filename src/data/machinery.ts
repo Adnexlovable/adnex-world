@@ -27,6 +27,12 @@ import scaniaDumpTruck from "@/assets/brand-scania-dumptruck.jpg";
 import xcmgPiling from "@/assets/brand-xcmg-piling.jpg";
 import soilmecPiling from "@/assets/brand-soilmec-piling.jpg";
 import sanyPiling from "@/assets/brand-sany-piling.jpg";
+import jcbTelehandler from "@/assets/showcase/jcb-540-170-1.jpg";
+import jcbTelehandlerWork from "@/assets/showcase/jcb-540-170-2.jpg";
+import xcmgCrane from "@/assets/showcase/xcmg-crane-1.jpg";
+import xcmgRig from "@/assets/showcase/xcmg-rig-1.jpg";
+
+
 
 
 export interface MachineryModel {
