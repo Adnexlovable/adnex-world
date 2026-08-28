@@ -165,6 +165,26 @@ const en: Dict = {
   "enquire.waEmail": "Email",
   "enquire.waPhone": "Contact",
   "enquire.waClose": "Please share availability, specifications and pricing.",
+  "enquire.askPrice": "Ask Price on WhatsApp",
+
+  // Listings
+  "listing.viewDetails": "View Details",
+  "listing.models": "Available Models",
+  "listing.inStock": "In stock — Oman",
+
+  // Reviews
+  "review.write": "Write a Review",
+  "review.title": "Share your experience",
+  "review.description": "Your review appears on this page immediately.",
+  "review.name": "Your name *",
+  "review.company": "Company",
+  "review.rating": "Rating *",
+  "review.body": "Your review *",
+  "review.submit": "Publish review",
+  "review.thanksTitle": "Thank you!",
+  "review.thanksBody": "Your review is now live on the site.",
+  "review.errorTitle": "Could not publish your review",
+  "review.errorBody": "Please try again in a moment.",
 
   // Generic
   "common.whatsappGeneric": "Hello ADNEX, I would like to enquire.",
@@ -342,6 +362,24 @@ const ar: Dict = {
   "enquire.waEmail": "البريد الإلكتروني",
   "enquire.waPhone": "رقم التواصل",
   "enquire.waClose": "يرجى إرسال التوفر والمواصفات والأسعار.",
+  "enquire.askPrice": "اسأل عن السعر عبر واتساب",
+
+  "listing.viewDetails": "عرض التفاصيل",
+  "listing.models": "الموديلات المتوفرة",
+  "listing.inStock": "متوفر — عُمان",
+
+  "review.write": "اكتب تقييمًا",
+  "review.title": "شاركنا تجربتك",
+  "review.description": "سيظهر تقييمك على الصفحة فورًا.",
+  "review.name": "اسمك *",
+  "review.company": "الشركة",
+  "review.rating": "التقييم *",
+  "review.body": "نص التقييم *",
+  "review.submit": "نشر التقييم",
+  "review.thanksTitle": "شكرًا لك!",
+  "review.thanksBody": "تم نشر تقييمك على الموقع.",
+  "review.errorTitle": "تعذّر نشر التقييم",
+  "review.errorBody": "يرجى المحاولة مرة أخرى بعد قليل.",
 
   "common.whatsappGeneric": "مرحبًا أدنكس، أود الاستفسار.",
   "common.whatsappInfo": "مرحبًا أدنكس، أود الحصول على مزيد من المعلومات.",
