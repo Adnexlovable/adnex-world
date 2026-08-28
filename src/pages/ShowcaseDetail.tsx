@@ -23,7 +23,7 @@ const ShowcaseDetail = () => {
   const [loading, setLoading] = useState(!staticListing);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" as ShowcaseScrollBehavior as ScrollBehavior });
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [slug]);
 
   // Admin-created inventory renders through the same Tier-3 template.
