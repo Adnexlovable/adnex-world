@@ -5,6 +5,7 @@ import luxury from "@/assets/cars-luxury.jpg";
 import hatchback from "@/assets/cars-hatchback.jpg";
 import carsBg from "@/assets/cars-parallax.jpg";
 import { BRANDS, CAR_CATEGORIES } from "@/data/brands";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const categoryImages: Record<string, string> = {
   Sedans: sedans,
@@ -13,7 +14,9 @@ const categoryImages: Record<string, string> = {
   Hatchbacks: hatchback,
 };
 
-export const CarsSection = () => (
+export const CarsSection = () => {
+  const { t } = useLanguage();
+  return (
   <section
     id="cars"
     className="relative py-24 px-6 parallax-fixed"
@@ -23,10 +26,10 @@ export const CarsSection = () => (
     <div className="relative max-w-7xl mx-auto">
       <div className="text-center mb-16">
         <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-4">
-          Premium Imports
+          {t("cars.tag")}
         </p>
         <h2 className="font-display text-4xl md:text-6xl uppercase tracking-wider">
-          Cars by <span className="text-gradient-fire">Category</span>
+          {t("cars.title")} <span className="text-gradient-fire">{t("cars.titleAccent")}</span>
         </h2>
       </div>
 
@@ -48,12 +51,12 @@ export const CarsSection = () => (
               <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
               <div className="absolute bottom-4 left-6 right-6">
                 <h3 className="font-display text-3xl uppercase tracking-wider text-gradient-fire">
-                  {cat.title}
+                  {t(`cars.cat.${cat.title}`, cat.title)}
                 </h3>
               </div>
             </div>
             <div className="p-6">
-              <p className="text-sm text-muted-foreground mb-4">{cat.description}</p>
+              <p className="text-sm text-muted-foreground mb-4">{t(`cars.catDesc.${cat.title}`, cat.description)}</p>
               <div className="flex flex-wrap gap-2">
                 {cat.brands.map((id) => {
                   const brand = BRANDS[id];
@@ -75,4 +78,5 @@ export const CarsSection = () => (
       </div>
     </div>
   </section>
-);
+  );
+};

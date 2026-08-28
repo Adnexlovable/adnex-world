@@ -4,8 +4,10 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import parallaxBg from "@/assets/parallax-machinery.jpg";
 import { MACHINERY_CATEGORIES, type MachineryBrand } from "@/data/machinery";
 import { useScrollParallax } from "@/hooks/useScrollParallax";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export const MachinerySection = () => {
+  const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
@@ -52,15 +54,13 @@ export const MachinerySection = () => {
       <div className="relative z-[2] max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-4">
-            Heavy Equipment
+            {t("machinery.tag")}
           </p>
           <h2 className="font-display text-4xl md:text-6xl uppercase tracking-wider">
-            Machinery <span className="text-gradient-fire">Section</span>
+            {t("machinery.title")} <span className="text-gradient-fire">{t("machinery.titleAccent")}</span>
           </h2>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-            GCC-focused equipment categories. Top global brands. Pick a brand to open its
-            dedicated stock page.
-
+            {t("machinery.intro")}
           </p>
           <div className="mt-8 flex justify-center">
             <button
@@ -68,7 +68,7 @@ export const MachinerySection = () => {
               onClick={handleExplore}
               className="group inline-flex items-center gap-2 bg-gradient-fire px-8 py-3.5 text-xs font-display uppercase tracking-[0.28em] text-primary-foreground shadow-fire transition-all hover:scale-[1.03]"
             >
-              Explore Equipment
+              {t("machinery.explore")}
               <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
             </button>
           </div>
@@ -96,13 +96,13 @@ export const MachinerySection = () => {
               </div>
               <div className="flex flex-col justify-center p-6 sm:p-10">
                 <h3 className="font-display text-2xl sm:text-4xl uppercase tracking-wider text-gradient-fire">
-                  {cat.name}
+                  {t(`machinery.cat.${cat.id}`, cat.name)}
                 </h3>
                 <p className="text-sm sm:text-base text-muted-foreground mt-4 leading-relaxed max-w-xl">
-                  {cat.description}
+                  {t(`machinery.desc.${cat.id}`, cat.description)}
                 </p>
                 <p className="font-display text-[10px] uppercase tracking-[0.3em] text-primary mt-8 mb-3">
-                  Select Brand → View Stock
+                  {t("machinery.selectBrand")}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {cat.brands.map((b) => (
@@ -115,7 +115,7 @@ export const MachinerySection = () => {
                       className="cta-button-glow inline-flex items-center gap-1.5 text-[11px] font-display uppercase tracking-wider px-3.5 py-2 border border-primary/60 text-foreground hover:bg-gradient-fire hover:border-transparent hover:text-primary-foreground transition-all rounded-sm"
                     >
                       {b.name}
-                      <ArrowRight className="h-3 w-3" />
+                      <ArrowRight className="h-3 w-3 rtl:rotate-180" />
                     </Link>
                   ))}
                 </div>

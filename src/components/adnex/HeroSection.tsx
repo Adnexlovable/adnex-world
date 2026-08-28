@@ -52,7 +52,7 @@ export const HeroSection = () => {
       >
         <img
           src={heroBg}
-          alt="ADNEX premium machinery and automotive display"
+          alt={t("hero.imageAlt")}
           className="h-full w-full object-cover object-center opacity-90"
           loading="eager"
           fetchPriority="high"
@@ -154,13 +154,13 @@ export const HeroSection = () => {
             href="#selection"
             className="bg-gradient-fire px-6 py-3.5 text-xs font-display uppercase tracking-[0.2em] text-primary-foreground shadow-fire transition-all hover:shadow-fire sm:px-8 sm:py-4 sm:text-sm sm:tracking-[0.24em] sm:min-w-60"
           >
-            Request a Quote
+            {t("hero.cta1")}
           </a>
           <a
             href="#machinery"
             className="border-2 border-foreground/35 bg-background/10 px-6 py-3.5 text-xs font-display uppercase tracking-[0.2em] text-foreground backdrop-blur-sm transition-all hover:border-primary hover:text-primary sm:px-8 sm:py-4 sm:text-sm sm:tracking-[0.24em] sm:min-w-60"
           >
-            Explore Products
+            {t("hero.cta2")}
           </a>
         </motion.div>
       </div>
@@ -171,7 +171,7 @@ export const HeroSection = () => {
         animate={prefersReducedMotion ? undefined : { opacity: 1, y: [0, 8, 0] }}
         transition={prefersReducedMotion ? undefined : { opacity: { duration: 0.8, delay: 0.5 }, y: { repeat: Infinity, duration: 1.8 } }}
         className="absolute bottom-5 left-1/2 z-20 -translate-x-1/2 text-primary sm:bottom-8"
-        aria-label="Scroll to about section"
+        aria-label={t("hero.scroll")}
       >
         <ChevronDown className="h-7 w-7 sm:h-8 sm:w-8" />
       </motion.a>

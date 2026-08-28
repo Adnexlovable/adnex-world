@@ -7,12 +7,14 @@ import {
   SPARE_PARTS_CATEGORY,
   type CatalogProduct,
 } from "@/lib/catalog";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 /**
  * Machinery Spare Parts — live catalogue of engines, hydraulics and
  * components uploaded by the admin. Every card leads to a WhatsApp enquiry.
  */
 export const SparePartsSection = () => {
+  const { t } = useLanguage();
   const [products, setProducts] = useState<CatalogProduct[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -37,14 +39,13 @@ export const SparePartsSection = () => {
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-4">
-            Genuine &amp; Aftermarket
+            {t("spare.tag")}
           </p>
           <h2 className="font-display text-4xl md:text-6xl uppercase tracking-wider">
-            Machinery <span className="text-gradient-fire">Spare Parts</span>
+            {t("spare.title")} <span className="text-gradient-fire">{t("spare.titleAccent")}</span>
           </h2>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-            Engines, hydraulics, undercarriage and wear parts sourced for
-            construction fleets across Oman.
+            {t("spare.intro")}
           </p>
         </div>
 
@@ -95,7 +96,7 @@ export const SparePartsSection = () => {
                         ))}
                       </ul>
                     )}
-                    <EnquireButton subject={`Spare part: ${p.title}`} />
+                    <EnquireButton subject={`${t("spare.subject")}: ${p.title}`} />
                   </div>
                 </article>
               );

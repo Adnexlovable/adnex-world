@@ -15,7 +15,7 @@ export const Header = () => {
     { href: "/#about", label: t("nav.about") },
     { href: "/#machinery", label: t("nav.machinery") },
     { href: "/#cars", label: t("nav.cars") },
-    { href: "/#spare-parts", label: "Spare Parts" },
+    { href: "/#spare-parts", label: t("nav.spareParts") },
     { href: "/#investment", label: t("nav.investment") },
     { href: "/#testimonials", label: t("nav.testimonials") },
     { href: "/#contact", label: t("nav.contact") },
@@ -74,18 +74,18 @@ export const Header = () => {
           <button
             onClick={() => setLang(lang === "en" ? "ar" : "en")}
             className="font-display text-xs uppercase tracking-wider px-2 py-1 border border-primary/60 text-primary hover:bg-primary hover:text-primary-foreground transition-all"
-            aria-label="Toggle language"
+            aria-label={t("nav.toggleLanguage")}
           >
             {lang === "en" ? "العربية" : "EN"}
           </button>
           <a
-            href={waLink("Hello ADNEX, I would like to enquire.")}
+            href={waLink(t("common.whatsappGeneric"))}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 px-4 py-2 border border-primary text-primary font-display text-xs uppercase tracking-wider hover:bg-primary hover:text-primary-foreground transition-all"
           >
             <MessageCircle className="h-4 w-4" />
-            Enquire
+            {t("nav.enquire")}
           </a>
         </nav>
 
@@ -93,14 +93,14 @@ export const Header = () => {
           <button
             onClick={() => setLang(lang === "en" ? "ar" : "en")}
             className="font-display text-xs uppercase px-2 py-1 border border-primary/60 text-primary"
-            aria-label="Toggle language"
+            aria-label={t("nav.toggleLanguage")}
           >
             {lang === "en" ? "ع" : "EN"}
           </button>
           <button
             className="text-foreground"
             onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
+            aria-label={t("nav.toggleMenu")}
           >
             {open ? <X /> : <Menu />}
           </button>
@@ -121,13 +121,13 @@ export const Header = () => {
               </a>
             ))}
             <a
-              href={waLink("Hello ADNEX, I would like to enquire.")}
+              href={waLink(t("common.whatsappGeneric"))}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
               className="flex items-center gap-2 font-display text-sm uppercase text-primary"
             >
-              <MessageCircle className="h-4 w-4" /> Enquire on WhatsApp
+              <MessageCircle className="h-4 w-4" /> {t("nav.enquireWhatsApp")}
             </a>
           </nav>
         </div>
