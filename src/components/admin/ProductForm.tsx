@@ -4,12 +4,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Switch } from "@/components/ui/switch";
 import { ImageUploader } from "./ImageUploader";
+import { RevisionHistory } from "./RevisionHistory";
+import { snapshotProduct } from "@/lib/revisions";
 import { toast } from "sonner";
-import { Loader2, Save, X, Plus, Trash2 } from "lucide-react";
+import { Loader2, Save, X, Plus, Trash2, Send, FileEdit } from "lucide-react";
 import { CATEGORY_OPTIONS, PART_CATEGORY_OPTIONS, slugifyValue, toSpecs, type ProductSpec } from "@/lib/catalog";
 import { SPEC_FIELDS, KIND_LABEL, type InventoryKind } from "@/lib/specFields";
+
+export type ProductStatus = "draft" | "in_review" | "published";
 
 export interface ProductRow {
   id?: string;
@@ -29,6 +32,7 @@ export interface ProductRow {
   specs?: unknown;
   images?: string[];
   published?: boolean;
+  status?: ProductStatus;
 }
 
 interface Props {
@@ -60,7 +64,8 @@ const emptyForm = (kind: InventoryKind): ProductRow => ({
   options: [],
   features: [],
   images: [],
-  published: true,
+  published: false,
+  status: "draft",
 });
 
 export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
@@ -105,8 +110,9 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
       .filter((s) => s.label && s.value),
   ];
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent, nextStatus?: ProductStatus) => {
     e.preventDefault();
+    const status: ProductStatus = nextStatus ?? form.status ?? "draft";
     if (!form.title.trim()) return toast.error("Title is required");
     const slug = form.slug?.trim() || slugify(form.title);
     setBusy(true);
@@ -131,14 +137,25 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
         specs: buildSpecs() as unknown as Record<string, string>[],
         images: form.images ?? [],
         cover_image: (form.images ?? [])[0] ?? null,
-        published: !!form.published,
+        status,
       };
+      if (initial?.id) {
+        // Snapshot the stored row first so this change can be undone.
+        await snapshotProduct(initial.id, `Before save (${status})`);
+      }
       const q = initial?.id
         ? supabase.from("admin_products").update(payload).eq("id", initial.id)
         : supabase.from("admin_products").insert(payload);
       const { error } = await q;
       if (error) throw error;
-      toast.success(initial?.id ? "Saved — live on the site" : "Created — live on the site");
+      update("status", status);
+      toast.success(
+        status === "published"
+          ? "Published — live on the site"
+          : status === "in_review"
+            ? "Sent for review — hidden from the public site"
+            : "Draft saved — hidden from the public site",
+      );
       onSaved();
     } catch (err: any) {
       toast.error(err.message ?? "Save failed");
@@ -157,7 +174,7 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
     <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur overflow-y-auto overflow-x-hidden">
       <div className="min-h-screen flex items-start justify-center p-3 sm:p-4">
         <form
-          onSubmit={submit}
+          onSubmit={(e) => submit(e, "published")}
           className="w-full max-w-2xl bg-card border rounded-lg shadow-lg my-4 sm:my-6"
         >
           <div className="sticky top-0 z-10 flex items-center justify-between px-4 sm:px-6 py-4 border-b bg-card rounded-t-lg">
@@ -434,22 +451,58 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
               label={kind === "part" ? "Part photos" : "Multi-angle gallery"}
             />
 
-            <div className="flex items-center justify-between border rounded-md p-3">
-              <div>
-                <div className="font-medium text-sm">Published</div>
-                <div className="text-xs text-muted-foreground">Visible on the public storefront</div>
+            <div className="border rounded-md p-3 space-y-1">
+              <div className="font-medium text-sm">
+                Workflow status:{" "}
+                <span className={form.status === "published" ? "text-primary" : "text-amber-500"}>
+                  {form.status === "published"
+                    ? "Published"
+                    : form.status === "in_review"
+                      ? "In review"
+                      : "Draft"}
+                </span>
               </div>
-              <Switch checked={!!form.published} onCheckedChange={(v) => update("published", v)} />
+              <div className="text-xs text-muted-foreground">
+                Drafts and items in review are saved but stay hidden from the public site until you
+                publish them.
+              </div>
             </div>
+
+            {initial?.id && (
+              <RevisionHistory
+                productId={initial.id}
+                onRestored={() => {
+                  onSaved();
+                  onClose();
+                }}
+              />
+            )}
           </div>
 
-          <div className="sticky bottom-0 flex items-center justify-end gap-2 px-4 sm:px-6 py-4 border-t bg-card rounded-b-lg">
+          <div className="sticky bottom-0 flex flex-wrap items-center justify-end gap-2 px-4 sm:px-6 py-4 border-t bg-card rounded-b-lg">
             <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={busy}
+              onClick={(e) => submit(e as unknown as React.FormEvent, "draft")}
+            >
+              <FileEdit className="h-4 w-4" /> Save draft
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={busy}
+              onClick={(e) => submit(e as unknown as React.FormEvent, "in_review")}
+            >
+              <Save className="h-4 w-4" /> Send for review
+            </Button>
             <Button type="submit" disabled={busy}>
-              {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-              Save
+              {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+              Publish
             </Button>
           </div>
+
         </form>
       </div>
     </div>

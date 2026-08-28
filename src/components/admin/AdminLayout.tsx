@@ -12,6 +12,7 @@ import {
   Menu,
   X,
   Wrench,
+  Briefcase,
   ShieldAlert,
   Loader2,
 } from "lucide-react";
@@ -23,6 +24,7 @@ const nav = [
   { to: "/admin/spare-parts", label: "Spare Parts", icon: Wrench },
   { to: "/admin/brands", label: "Brands", icon: Tag },
   { to: "/admin/leads", label: "Leads", icon: Users },
+  { to: "/admin/partners", label: "Institutional Leads", icon: Briefcase },
 ];
 
 export default function AdminLayout() {

@@ -1,0 +1,152 @@
+import { useEffect, useState } from "react";
+import { Loader2, Linkedin, Mail, Phone, RefreshCw, Trash2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card, CardContent } from "@/components/ui/card";
+
+interface PartnerLead {
+  id: string;
+  full_name: string;
+  corporate_title: string | null;
+  company: string;
+  country: string;
+  email: string;
+  whatsapp: string;
+  linkedin_url: string | null;
+  vertical: string;
+  message: string | null;
+  created_at: string;
+}
+
+export default function AdminPartners() {
+  const [rows, setRows] = useState<PartnerLead[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [q, setQ] = useState("");
+
+  const load = async () => {
+    setLoading(true);
+    const { data } = await supabase
+      .from("partner_leads")
+      .select("*")
+      .order("created_at", { ascending: false });
+    setRows((data ?? []) as PartnerLead[]);
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    load();
+  }, []);
+
+  const remove = async (id: string) => {
+    if (!confirm("Delete this application?")) return;
+    await supabase.from("partner_leads").delete().eq("id", id);
+    setRows((r) => r.filter((x) => x.id !== id));
+  };
+
+  const term = q.trim().toLowerCase();
+  const list = term
+    ? rows.filter((r) =>
+        [r.full_name, r.company, r.country, r.email, r.vertical]
+          .filter(Boolean)
+          .some((v) => String(v).toLowerCase().includes(term)),
+      )
+    : rows;
+
+  return (
+    <div className="space-y-6">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">Verified Institutional Leads</h1>
+          <p className="text-muted-foreground text-sm">
+            Partnership and investment applications submitted from the investment section.
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <Input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search applications…"
+            className="w-56"
+          />
+          <Button variant="outline" size="icon" onClick={load} aria-label="Refresh applications">
+            <RefreshCw className="h-4 w-4" />
+          </Button>
+        </div>
+      </header>
+
+      {loading ? (
+        <div className="flex justify-center py-16">
+          <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+        </div>
+      ) : list.length === 0 ? (
+        <Card>
+          <CardContent className="py-16 text-center text-sm text-muted-foreground">
+            No applications yet.
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="grid gap-3">
+          {list.map((r) => (
+            <Card key={r.id}>
+              <CardContent className="p-4 space-y-2">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div className="font-semibold">
+                      {r.full_name}
+                      {r.corporate_title && (
+                        <span className="text-muted-foreground font-normal"> · {r.corporate_title}</span>
+                      )}
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      {r.company} · {r.country}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs rounded-full border border-primary/40 text-primary px-3 py-1">
+                      {r.vertical}
+                    </span>
+                    <Button size="icon" variant="ghost" aria-label="Delete" onClick={() => remove(r.id)}>
+                      <Trash2 className="h-4 w-4 text-destructive" />
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                  <a href={`mailto:${r.email}`} className="flex items-center gap-1.5 hover:text-primary">
+                    <Mail className="h-3.5 w-3.5" /> {r.email}
+                  </a>
+                  <a
+                    href={`https://wa.me/${r.whatsapp.replace(/[^0-9]/g, "")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 hover:text-primary"
+                  >
+                    <Phone className="h-3.5 w-3.5" /> {r.whatsapp}
+                  </a>
+                  {r.linkedin_url && (
+                    <a
+                      href={r.linkedin_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1.5 hover:text-primary"
+                    >
+                      <Linkedin className="h-3.5 w-3.5" /> LinkedIn
+                    </a>
+                  )}
+                </div>
+
+                {r.message && (
+                  <p className="text-sm text-muted-foreground border-t pt-2">{r.message}</p>
+                )}
+                <p className="text-xs text-muted-foreground">
+                  {new Date(r.created_at).toLocaleString()}
+                </p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
