@@ -19,6 +19,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard.tsx";
 import AdminProducts from "./pages/admin/AdminProducts.tsx";
 import AdminBrands from "./pages/admin/AdminBrands.tsx";
 import AdminLeads from "./pages/admin/AdminLeads.tsx";
+import AdminPartners from "./pages/admin/AdminPartners.tsx";
 import { AuthProvider } from "./hooks/useAuth";
 
 const queryClient = new QueryClient();
