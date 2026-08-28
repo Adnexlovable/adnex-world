@@ -105,12 +105,14 @@ export function PartnershipDialog({ vertical, open, mode = "apply", onOpenChange
           <div className="flex items-start justify-between gap-4 border-b border-neutral-800 px-5 py-4">
             <div>
               <h3 className="font-display text-lg uppercase tracking-wider text-orange-400">
-                Apply for Partnership
+                {isDeck ? "Download Investment Deck" : "Apply for Partnership"}
               </h3>
               <p className="mt-1 text-xs text-muted-foreground">
-                Institutional vetting — {vertical}
+                {isDeck ? "Verified access — " : "Institutional vetting — "}
+                {vertical}
               </p>
             </div>
+
             <button
               type="button"
               onClick={() => onOpenChange(false)}
