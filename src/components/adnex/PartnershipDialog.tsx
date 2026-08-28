@@ -18,8 +18,13 @@ import {
 interface Props {
   vertical: string;
   open: boolean;
+  /** "apply" = partnership application, "deck" = gated investment deck download. */
+  mode?: "apply" | "deck";
   onOpenChange: (open: boolean) => void;
 }
+
+export const DECK_URL = "/adnex-investment-deck.pdf";
+
 
 const blank = (vertical: string): PartnerInput => ({
   full_name: "",
