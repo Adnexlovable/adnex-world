@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,8 +21,10 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 
+import { KIND_LABEL, type InventoryKind } from "@/lib/specFields";
+
 interface Props {
-  kind: "machinery" | "car";
+  kind: InventoryKind;
 }
 
 export default function AdminProducts({ kind }: Props) {
@@ -31,6 +34,16 @@ export default function AdminProducts({ kind }: Props) {
   const [creating, setCreating] = useState(false);
   const [query, setQuery] = useState("");
   const [delId, setDelId] = useState<string | null>(null);
+  const [params, setParams] = useSearchParams();
+
+  // "Add New Inventory" from the dashboard deep-links straight into the form.
+  useEffect(() => {
+    if (params.get("new") === "1") {
+      setCreating(true);
+      params.delete("new");
+      setParams(params, { replace: true });
+    }
+  }, [params, setParams]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -71,7 +84,7 @@ export default function AdminProducts({ kind }: Props) {
       .includes(query.toLowerCase()),
   );
 
-  const label = kind === "machinery" ? "Machinery" : "Cars";
+  const label = KIND_LABEL[kind];
 
   return (
     <div className="space-y-5">
@@ -83,7 +96,7 @@ export default function AdminProducts({ kind }: Props) {
           </p>
         </div>
         <Button onClick={() => setCreating(true)}>
-          <Plus className="h-4 w-4" /> Add {kind === "machinery" ? "Machine" : "Car"}
+          <Plus className="h-4 w-4" /> Add {label}
         </Button>
       </header>
 

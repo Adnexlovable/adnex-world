@@ -37,7 +37,7 @@ const MachineryCategoryDetail = () => {
   );
 
   return (
-    <div className="min-h-screen text-foreground">
+    <div className="min-h-screen text-foreground overflow-x-hidden">
       <Seo
         title={`${category.name} for Sale & Hire in Oman | ADNEX`.slice(0, 60)}
         description={`${category.name} supply in Oman by ADNEX — ${category.brands
@@ -81,7 +81,7 @@ const MachineryCategoryDetail = () => {
 
       <Header />
 
-      <section className="relative h-[52vh] min-h-[340px] w-full overflow-hidden">
+      <section className="relative w-full aspect-[16/10] sm:aspect-[21/9] max-h-[60vh] overflow-hidden">
         <div className="absolute inset-0">
           <ResponsiveCover
             categoryId={category.id}
@@ -92,21 +92,21 @@ const MachineryCategoryDetail = () => {
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/40" />
-        <div className="absolute inset-x-0 bottom-0 px-6 pb-10">
-          <div className="max-w-7xl mx-auto">
+        <div className="absolute inset-x-0 bottom-0 px-4 sm:px-6 pb-6 sm:pb-10">
+          <div className="w-full max-w-7xl mx-auto">
             <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-3">
               {t("machinery.tag")}
             </p>
-            <h1 className="font-display text-4xl md:text-6xl uppercase tracking-wider text-gradient-fire">
+            <h1 className="font-display text-2xl sm:text-4xl md:text-6xl uppercase tracking-wider text-gradient-fire break-words">
               {localName}
             </h1>
-            <p className="text-muted-foreground mt-4 max-w-2xl">{localDesc}</p>
+            <p className="text-muted-foreground mt-3 sm:mt-4 max-w-2xl text-sm sm:text-base line-clamp-3 sm:line-clamp-none">{localDesc}</p>
           </div>
         </div>
       </section>
 
-      <section className="px-6 py-14">
-        <div className="max-w-7xl mx-auto">
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 min-h-screen overflow-x-hidden">
+        <div className="w-full">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
             <Link
               to="/#machinery"
@@ -150,13 +150,13 @@ const MachineryCategoryDetail = () => {
                 </Link>
               </div>
 
-              <div className="-mx-6 px-6 flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory pb-4 scroll-smooth">
+              <div className="-mx-4 sm:-mx-6 px-4 sm:px-6 flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory pb-4 scroll-smooth">
                 {brand.models.map((model) => (
                   <article
                     key={`${brand.id}-${model.name}`}
                     className="group shrink-0 w-[78%] sm:w-[46%] lg:w-[31%] snap-start overflow-hidden rounded-lg border border-border/70 bg-card/80 transition-all duration-500 hover:border-primary hover:-translate-y-2 glow-fire-hover"
                   >
-                    <div className="relative h-52 overflow-hidden bg-secondary">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
                       <img
                         src={model.img ?? category.image}
                         alt={`${model.name} — ${localName}`}

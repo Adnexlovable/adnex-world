@@ -59,7 +59,7 @@ const MachineryBrandDetail = () => {
         spec: powerOrHours(p),
         storagePath: p.cover_image ?? p.images[0] ?? null,
         staticImg: null as string | null,
-        href: null as string | null,
+        href: `/machinery/${category.id}/${brand.id}/${p.slug}` as string | null,
       }))
     : brand.models.map((m) => {
         const listing = listingForModel("machinery", brand.id, m.name);
@@ -74,7 +74,7 @@ const MachineryBrandDetail = () => {
       });
 
   return (
-    <div className="min-h-screen text-foreground">
+    <div className="min-h-screen text-foreground overflow-x-hidden">
       <Seo
         title={`${brand.name} ${t(`machinery.cat.${category.id}`, category.name)} | ADNEX Oman`.slice(0, 60)}
         description={`${brand.name} ${category.name.toLowerCase()} stock supplied by ADNEX in Oman — live availability, specifications and WhatsApp enquiry.`}
@@ -117,27 +117,27 @@ const MachineryBrandDetail = () => {
       <Header />
 
       {/* Full-width premium brand hero */}
-      <section className="relative h-[52vh] min-h-[340px] w-full overflow-hidden">
+      <section className="relative w-full aspect-[16/10] sm:aspect-[21/9] max-h-[60vh] overflow-hidden">
         <img
           src={heroImage}
           alt={`${brand.name} ${t(`machinery.cat.${category.id}`, category.name)}`}
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/40" />
-        <div className="absolute inset-x-0 bottom-0 px-6 pb-10">
-          <div className="max-w-7xl mx-auto">
+        <div className="absolute inset-x-0 bottom-0 px-4 sm:px-6 pb-6 sm:pb-10">
+          <div className="w-full max-w-7xl mx-auto">
             <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-3">
               {t(`machinery.cat.${category.id}`, category.name)}
             </p>
-            <h1 className="font-display text-4xl md:text-6xl uppercase tracking-wider">
+            <h1 className="font-display text-2xl sm:text-4xl md:text-6xl uppercase tracking-wider break-words">
               {brand.name} <span className="text-gradient-fire">{t("brand.stock")}</span>
             </h1>
           </div>
         </div>
       </section>
 
-      <section className="px-6 py-14">
-        <div className="max-w-7xl mx-auto">
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 min-h-screen overflow-x-hidden">
+        <div className="w-full">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
             <Link
               to="/#machinery"
@@ -199,7 +199,7 @@ const MachineryBrandDetail = () => {
                   key={card.key}
                   className="group overflow-hidden rounded-lg border border-border/70 bg-card/80 transition-all duration-500 hover:border-primary hover:-translate-y-1 glow-fire-hover"
                 >
-                  <div className="relative h-60 sm:h-72 overflow-hidden bg-secondary">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
                     {card.storagePath ? (
                       <StoredImage
                         value={card.storagePath}

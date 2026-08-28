@@ -39,6 +39,8 @@ const App = () => (
                 <Route index element={<AdminDashboard />} />
                 <Route path="machinery" element={<AdminProducts kind="machinery" />} />
                 <Route path="cars" element={<AdminProducts kind="car" />} />
+                <Route path="spare-parts" element={<AdminProducts kind="part" />} />
+
                 <Route path="brands" element={<AdminBrands />} />
                 <Route path="leads" element={<AdminLeads />} />
               </Route>
