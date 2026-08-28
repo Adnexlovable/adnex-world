@@ -242,6 +242,32 @@ export function PartnershipDialog({ vertical, open, mode = "apply", onOpenChange
                 placeholder="Ticket size, timeline, equipment classes or vehicle segments of interest…"
               />
             </div>
+
+            <div className="space-y-1.5 rounded-lg border border-neutral-800 bg-neutral-900/60 p-4">
+              <div className="flex items-center justify-between gap-3">
+                <Label htmlFor="p-wa-preview">WhatsApp message preview</Label>
+                {waDraft !== null && (
+                  <button
+                    type="button"
+                    onClick={() => setWaDraft(null)}
+                    className="text-[11px] uppercase tracking-wider text-primary hover:underline"
+                  >
+                    Reset
+                  </button>
+                )}
+              </div>
+              <Textarea
+                id="p-wa-preview"
+                rows={5}
+                value={waMessage}
+                onChange={(e) => setWaDraft(e.target.value)}
+                className="text-xs"
+              />
+              <p className="text-[11px] text-muted-foreground">
+                This is exactly what will be sent to the ADNEX desk — edit it freely before
+                submitting.
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 border-t border-neutral-800 px-5 py-4">
@@ -251,12 +277,15 @@ export function PartnershipDialog({ vertical, open, mode = "apply", onOpenChange
             <Button type="submit" disabled={busy} className="gap-2">
               {busy ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
+              ) : isDeck ? (
+                <Download className="h-4 w-4" />
               ) : (
                 <MessageCircle className="h-4 w-4" />
               )}
-              Submit &amp; open WhatsApp
+              {isDeck ? "Get the deck" : "Submit & open WhatsApp"}
             </Button>
           </div>
+
         </form>
       </div>
     </div>
