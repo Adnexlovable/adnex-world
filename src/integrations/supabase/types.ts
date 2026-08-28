@@ -206,6 +206,36 @@ export type Database = {
         }
         Relationships: []
       }
+      reviews: {
+        Row: {
+          body: string
+          company: string | null
+          created_at: string
+          id: string
+          name: string
+          published: boolean
+          rating: number
+        }
+        Insert: {
+          body: string
+          company?: string | null
+          created_at?: string
+          id?: string
+          name: string
+          published?: boolean
+          rating: number
+        }
+        Update: {
+          body?: string
+          company?: string | null
+          created_at?: string
+          id?: string
+          name?: string
+          published?: boolean
+          rating?: number
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -239,6 +269,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_published_product_image: { Args: { _path: string }; Returns: boolean }
     }
     Enums: {
       app_role: "super_admin" | "admin" | "user"
