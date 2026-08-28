@@ -174,7 +174,7 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
     <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur overflow-y-auto overflow-x-hidden">
       <div className="min-h-screen flex items-start justify-center p-3 sm:p-4">
         <form
-          onSubmit={submit}
+          onSubmit={(e) => submit(e, "published")}
           className="w-full max-w-2xl bg-card border rounded-lg shadow-lg my-4 sm:my-6"
         >
           <div className="sticky top-0 z-10 flex items-center justify-between px-4 sm:px-6 py-4 border-b bg-card rounded-t-lg">
