@@ -7,12 +7,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { ImageUploader } from "./ImageUploader";
 import { toast } from "sonner";
-import { Loader2, Save, X } from "lucide-react";
-import { CATEGORY_OPTIONS, slugifyValue } from "@/lib/catalog";
+import { Loader2, Save, X, Plus, Trash2 } from "lucide-react";
+import { CATEGORY_OPTIONS, PART_CATEGORY_OPTIONS, slugifyValue, toSpecs, type ProductSpec } from "@/lib/catalog";
+import { SPEC_FIELDS, KIND_LABEL, type InventoryKind } from "@/lib/specFields";
 
 export interface ProductRow {
   id?: string;
-  kind: "machinery" | "car";
+  kind: InventoryKind;
   slug: string;
   title: string;
   category?: string | null;
@@ -24,12 +25,14 @@ export interface ProductRow {
   long_description?: string | null;
   variants?: string[];
   options?: string[];
+  features?: string[];
+  specs?: unknown;
   images?: string[];
   published?: boolean;
 }
 
 interface Props {
-  kind: "machinery" | "car";
+  kind: InventoryKind;
   initial?: ProductRow | null;
   onClose: () => void;
   onSaved: () => void;
@@ -42,28 +45,43 @@ const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+const emptyForm = (kind: InventoryKind): ProductRow => ({
+  kind,
+  slug: "",
+  title: "",
+  category: "",
+  brand: "",
+  model: "",
+  price: null,
+  color: "",
+  description: "",
+  long_description: "",
+  variants: [],
+  options: [],
+  features: [],
+  images: [],
+  published: true,
+});
+
 export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
   const [busy, setBusy] = useState(false);
-  const [form, setForm] = useState<ProductRow>({
-    kind,
-    slug: "",
-    title: "",
-    category: "",
-    brand: "",
-    model: "",
-    price: null,
-    color: "",
-    description: "",
-    long_description: "",
-    variants: [],
-    options: [],
-    images: [],
-    published: true,
-    ...initial,
-  });
+  const [form, setForm] = useState<ProductRow>({ ...emptyForm(kind), ...initial, kind });
+
+  /** Known spec fields keyed by their public label + free-form extra rows. */
+  const fieldDefs = SPEC_FIELDS[kind];
+  const initialSpecs = toSpecs(initial?.specs);
+  const [specValues, setSpecValues] = useState<Record<string, string>>(() =>
+    Object.fromEntries(initialSpecs.map((s) => [s.label, s.value])),
+  );
+  const [extraSpecs, setExtraSpecs] = useState<ProductSpec[]>(() =>
+    initialSpecs.filter((s) => !fieldDefs.some((f) => f.label === s.label)),
+  );
 
   useEffect(() => {
-    if (initial) setForm({ kind, variants: [], options: [], images: [], ...initial });
+    const rows = toSpecs(initial?.specs);
+    setForm({ ...emptyForm(kind), ...initial, kind });
+    setSpecValues(Object.fromEntries(rows.map((s) => [s.label, s.value])));
+    setExtraSpecs(rows.filter((s) => !SPEC_FIELDS[kind].some((f) => f.label === s.label)));
   }, [initial, kind]);
 
   const selectedCategory = CATEGORY_OPTIONS.find(
@@ -78,6 +96,15 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
   const update = <K extends keyof ProductRow>(k: K, v: ProductRow[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
 
+  const buildSpecs = (): ProductSpec[] => [
+    ...fieldDefs
+      .map((f) => ({ label: f.label, value: (specValues[f.label] ?? "").trim() }))
+      .filter((s) => s.value),
+    ...extraSpecs
+      .map((s) => ({ label: s.label.trim(), value: s.value.trim() }))
+      .filter((s) => s.label && s.value),
+  ];
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.title.trim()) return toast.error("Title is required");
@@ -91,12 +118,17 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
         category: form.category || null,
         brand: form.brand || null,
         model: form.model || null,
-        price: form.price === null || form.price === undefined || (form.price as any) === "" ? null : Number(form.price),
+        price:
+          form.price === null || form.price === undefined || (form.price as any) === ""
+            ? null
+            : Number(form.price),
         color: form.color || null,
         description: form.description || null,
         long_description: form.long_description || null,
         variants: form.variants ?? [],
         options: form.options ?? [],
+        features: form.features ?? [],
+        specs: buildSpecs(),
         images: form.images ?? [],
         cover_image: (form.images ?? [])[0] ?? null,
         published: !!form.published,
@@ -106,7 +138,7 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
         : supabase.from("admin_products").insert(payload);
       const { error } = await q;
       if (error) throw error;
-      toast.success(initial?.id ? "Product updated" : "Product created");
+      toast.success(initial?.id ? "Saved — live on the site" : "Created — live on the site");
       onSaved();
     } catch (err: any) {
       toast.error(err.message ?? "Save failed");
@@ -118,29 +150,33 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
   const csv = (arr?: string[]) => (arr ?? []).join(", ");
   const parseCsv = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean);
 
+  const selectClass =
+    "h-10 w-full rounded-md border border-input bg-background px-3 text-sm disabled:opacity-50";
+
   return (
-    <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur overflow-y-auto">
-      <div className="min-h-screen flex items-start justify-center p-4">
+    <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur overflow-y-auto overflow-x-hidden">
+      <div className="min-h-screen flex items-start justify-center p-3 sm:p-4">
         <form
           onSubmit={submit}
-          className="w-full max-w-2xl bg-card border rounded-lg shadow-lg my-6"
+          className="w-full max-w-2xl bg-card border rounded-lg shadow-lg my-4 sm:my-6"
         >
-          <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 border-b bg-card rounded-t-lg">
+          <div className="sticky top-0 z-10 flex items-center justify-between px-4 sm:px-6 py-4 border-b bg-card rounded-t-lg">
             <h2 className="text-lg font-semibold">
-              {initial?.id ? "Edit" : "New"} {kind === "machinery" ? "Machine" : "Car"}
+              {initial?.id ? "Edit" : "New"} {KIND_LABEL[kind]}
             </h2>
             <button type="button" onClick={onClose} aria-label="Close" className="p-2 hover:bg-accent rounded">
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="p-6 space-y-5">
+          <div className="p-4 sm:p-6 space-y-5">
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-2 sm:col-span-2">
                 <Label htmlFor="title">Name *</Label>
                 <Input id="title" value={form.title} onChange={(e) => update("title", e.target.value)} required />
               </div>
-              {kind === "machinery" ? (
+
+              {kind === "machinery" && (
                 <>
                   <div className="space-y-2">
                     <Label htmlFor="category">Category *</Label>
@@ -152,7 +188,7 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
                         update("brand", "");
                         update("model", "");
                       }}
-                      className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+                      className={selectClass}
                     >
                       <option value="">Select category…</option>
                       {CATEGORY_OPTIONS.map((c) => (
@@ -170,7 +206,7 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
                         update("model", "");
                       }}
                       disabled={brandOptions.length === 0}
-                      className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm disabled:opacity-50"
+                      className={selectClass}
                     >
                       <option value="">
                         {brandOptions.length ? "Select brand…" : "Select a category first"}
@@ -196,32 +232,64 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
                     </datalist>
                   </div>
                 </>
-              ) : (
+              )}
+
+              {kind === "car" && (
                 <>
                   <div className="space-y-2">
                     <Label htmlFor="brand">Brand</Label>
-                    <Input id="brand" value={form.brand ?? ""} onChange={(e) => update("brand", e.target.value)} />
+                    <Input id="brand" value={form.brand ?? ""} onChange={(e) => update("brand", e.target.value)} placeholder="e.g. Range Rover" />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="model">Model</Label>
-                    <Input id="model" value={form.model ?? ""} onChange={(e) => update("model", e.target.value)} />
+                    <Input id="model" value={form.model ?? ""} onChange={(e) => update("model", e.target.value)} placeholder="e.g. Velar P250" />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="category">Category</Label>
-                    <Input id="category" value={form.category ?? ""} onChange={(e) => update("category", e.target.value)} />
+                    <Input id="category" value={form.category ?? ""} onChange={(e) => update("category", e.target.value)} placeholder="e.g. Luxury 4x4" />
                   </div>
                 </>
               )}
 
-              <div className="space-y-2">
-                <Label htmlFor="color">Color</Label>
-                <Input id="color" value={form.color ?? ""} onChange={(e) => update("color", e.target.value)} />
-              </div>
+              {kind === "part" && (
+                <>
+                  <div className="space-y-2">
+                    <Label htmlFor="category">Component type *</Label>
+                    <select
+                      id="category"
+                      value={form.category ?? ""}
+                      onChange={(e) => update("category", e.target.value)}
+                      className={selectClass}
+                    >
+                      <option value="">Select component type…</option>
+                      {PART_CATEGORY_OPTIONS.map((c) => (
+                        <option key={c} value={c}>{c}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="brand">Brand compatibility</Label>
+                    <Input id="brand" value={form.brand ?? ""} onChange={(e) => update("brand", e.target.value)} placeholder="e.g. JCB" />
+                  </div>
+                  <div className="space-y-2 sm:col-span-2">
+                    <Label htmlFor="model">Fits models</Label>
+                    <Input id="model" value={form.model ?? ""} onChange={(e) => update("model", e.target.value)} placeholder="e.g. 3DX, 4DX" />
+                  </div>
+                </>
+              )}
+
+              {kind !== "part" && (
+                <div className="space-y-2">
+                  <Label htmlFor="color">Color</Label>
+                  <Input id="color" value={form.color ?? ""} onChange={(e) => update("color", e.target.value)} />
+                </div>
+              )}
               <div className="space-y-2">
                 <Label htmlFor="price">Price (OMR)</Label>
                 <Input
                   id="price"
                   type="number"
+                  inputMode="decimal"
                   step="0.01"
                   value={form.price ?? ""}
                   onChange={(e) => update("price", e.target.value === "" ? null : Number(e.target.value))}
@@ -242,6 +310,105 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
               <Textarea id="long" rows={4} value={form.long_description ?? ""} onChange={(e) => update("long_description", e.target.value)} />
             </div>
 
+            {/* Live specification editor — mirrors the public spec table */}
+            <div className="border rounded-md p-4 space-y-4">
+              <div>
+                <h3 className="text-sm font-semibold">Specifications</h3>
+                <p className="text-xs text-muted-foreground">
+                  These rows render exactly like this in the public specification table. Blank rows
+                  are hidden.
+                </p>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-3">
+                {fieldDefs.map((f) => (
+                  <div key={f.label} className="space-y-1.5">
+                    <Label htmlFor={`spec-${f.label}`} className="text-xs uppercase tracking-wider">
+                      {f.label}
+                    </Label>
+                    {f.options ? (
+                      <select
+                        id={`spec-${f.label}`}
+                        value={specValues[f.label] ?? ""}
+                        onChange={(e) =>
+                          setSpecValues((s) => ({ ...s, [f.label]: e.target.value }))
+                        }
+                        className={selectClass}
+                      >
+                        <option value="">—</option>
+                        {f.options.map((o) => (
+                          <option key={o} value={o}>{o}</option>
+                        ))}
+                      </select>
+                    ) : (
+                      <Input
+                        id={`spec-${f.label}`}
+                        value={specValues[f.label] ?? ""}
+                        placeholder={f.placeholder}
+                        onChange={(e) =>
+                          setSpecValues((s) => ({ ...s, [f.label]: e.target.value }))
+                        }
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {extraSpecs.length > 0 && (
+                <div className="space-y-2">
+                  {extraSpecs.map((row, i) => (
+                    <div key={i} className="flex gap-2">
+                      <Input
+                        value={row.label}
+                        placeholder="Label"
+                        onChange={(e) =>
+                          setExtraSpecs((rows) =>
+                            rows.map((r, idx) => (idx === i ? { ...r, label: e.target.value } : r)),
+                          )
+                        }
+                      />
+                      <Input
+                        value={row.value}
+                        placeholder="Value"
+                        onChange={(e) =>
+                          setExtraSpecs((rows) =>
+                            rows.map((r, idx) => (idx === i ? { ...r, value: e.target.value } : r)),
+                          )
+                        }
+                      />
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        aria-label="Remove specification"
+                        onClick={() => setExtraSpecs((rows) => rows.filter((_, idx) => idx !== i))}
+                      >
+                        <Trash2 className="h-4 w-4 text-destructive" />
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setExtraSpecs((rows) => [...rows, { label: "", value: "" }])}
+              >
+                <Plus className="h-4 w-4" /> Add custom specification
+              </Button>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="features">Key features (comma separated)</Label>
+              <Input
+                id="features"
+                value={csv(form.features)}
+                onChange={(e) => update("features", parseCsv(e.target.value))}
+                placeholder="e.g. AC cabin, Low hours, Service history"
+              />
+            </div>
             <div className="space-y-2">
               <Label htmlFor="variants">Variants (comma separated)</Label>
               <Input
@@ -261,7 +428,11 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
               />
             </div>
 
-            <ImageUploader value={form.images ?? []} onChange={(v) => update("images", v)} />
+            <ImageUploader
+              value={form.images ?? []}
+              onChange={(v) => update("images", v)}
+              label={kind === "part" ? "Part photos" : "Multi-angle gallery"}
+            />
 
             <div className="flex items-center justify-between border rounded-md p-3">
               <div>
@@ -272,7 +443,7 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
             </div>
           </div>
 
-          <div className="sticky bottom-0 flex items-center justify-end gap-2 px-6 py-4 border-t bg-card rounded-b-lg">
+          <div className="sticky bottom-0 flex items-center justify-end gap-2 px-4 sm:px-6 py-4 border-t bg-card rounded-b-lg">
             <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
             <Button type="submit" disabled={busy}>
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
