@@ -5,6 +5,9 @@ import parallaxBg from "@/assets/parallax-machinery.jpg";
 import { MACHINERY_CATEGORIES, type MachineryBrand } from "@/data/machinery";
 import { useScrollParallax } from "@/hooks/useScrollParallax";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { ResponsiveCover } from "@/components/ResponsiveCover";
+import { trackCategoryClick } from "@/lib/categoryClicks";
+import { EnquireButton } from "@/components/adnex/EnquireButton";
 
 export const MachinerySection = () => {
   const { t } = useLanguage();
@@ -84,19 +87,31 @@ export const MachinerySection = () => {
                   i % 2 === 1 ? "lg:order-2" : ""
                 }`}
               >
-                <img
-                  src={cat.image}
-                  alt={cat.name}
-                  loading="lazy"
-                  width={1280}
-                  height={832}
-                  className="machinery-thumb h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
+                <Link
+                  to={`/machinery/${cat.id}`}
+                  onClick={() => trackCategoryClick(cat.id, cat.name)}
+                  aria-label={t(`machinery.cat.${cat.id}`, cat.name)}
+                  className="block h-full w-full"
+                >
+                  <ResponsiveCover
+                    categoryId={cat.id}
+                    fallbackSrc={cat.image}
+                    alt={t(`machinery.cat.${cat.id}`, cat.name)}
+                    priority={i === 0}
+                    className="machinery-thumb transition-transform duration-700 group-hover:scale-105"
+                  />
+                </Link>
                 <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-card/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-card/10 lg:to-card/80" />
               </div>
               <div className="flex flex-col justify-center p-6 sm:p-10">
                 <h3 className="font-display text-2xl sm:text-4xl uppercase tracking-wider text-gradient-fire">
-                  {t(`machinery.cat.${cat.id}`, cat.name)}
+                  <Link
+                    to={`/machinery/${cat.id}`}
+                    onClick={() => trackCategoryClick(cat.id, cat.name)}
+                    className="hover:opacity-90 transition-opacity"
+                  >
+                    {t(`machinery.cat.${cat.id}`, cat.name)}
+                  </Link>
                 </h3>
                 <p className="text-sm sm:text-base text-muted-foreground mt-4 leading-relaxed max-w-xl">
                   {t(`machinery.desc.${cat.id}`, cat.description)}
@@ -118,6 +133,12 @@ export const MachinerySection = () => {
                       <ArrowRight className="h-3 w-3 rtl:rotate-180" />
                     </Link>
                   ))}
+                </div>
+                <div className="mt-6 max-w-xs">
+                  <EnquireButton
+                    subject={t(`machinery.cat.${cat.id}`, cat.name)}
+                    variant="outline"
+                  />
                 </div>
               </div>
             </article>
