@@ -65,6 +65,7 @@ const en: Dict = {
   "machinery.cat.dump-truck": "Dump Trucks",
   "machinery.cat.mobile-crane": "Mobile Crane",
   "machinery.cat.piling-machine": "Piling Machine",
+  "machinery.cat.telehandler": "Telehandler",
 
   // Cars
   "cars.tag": "Premium Imports",
@@ -206,6 +207,7 @@ const en: Dict = {
   "machinery.desc.dump-truck": "Heavy haul tippers for sand, aggregate and bulk transport across the Gulf.",
   "machinery.desc.mobile-crane": "Multi-axle all-terrain mobile cranes for heavy lifting on sites and ports.",
   "machinery.desc.piling-machine": "Tracked rotary drilling rigs for bored piles and deep foundation works.",
+  "machinery.desc.telehandler": "Telescopic handlers for high-reach lifting, block work and steel erection.",
   "brand.backToMachinery": "Back to Machinery",
   "brand.backToCars": "Back to Cars",
   "brand.stock": "Stock",
@@ -269,6 +271,7 @@ const ar: Dict = {
   "machinery.cat.dump-truck": "شاحنات قلابة",
   "machinery.cat.mobile-crane": "رافعة متحركة",
   "machinery.cat.piling-machine": "آلة حفر الركائز",
+  "machinery.cat.telehandler": "رافعة تلسكوبية",
 
   "cars.tag": "استيراد فاخر",
   "cars.title": "السيارات حسب",
@@ -400,6 +403,7 @@ const ar: Dict = {
   "machinery.desc.dump-truck": "قلابات ثقيلة لنقل الرمل والركام والمواد السائبة في دول الخليج.",
   "machinery.desc.mobile-crane": "رافعات متحركة متعددة المحاور لجميع التضاريس للرفع الثقيل في المواقع والموانئ.",
   "machinery.desc.piling-machine": "حفارات دوارة مجنزرة لأعمال الركائز والأساسات العميقة.",
+  "machinery.desc.telehandler": "رافعات تلسكوبية للرفع على ارتفاعات عالية وأعمال البلوك والهياكل المعدنية.",
   "brand.backToMachinery": "العودة إلى المعدات",
   "brand.backToCars": "العودة إلى السيارات",
   "brand.stock": "المخزون",
