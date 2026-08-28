@@ -51,7 +51,7 @@ export const snapshotProduct = async (productId: string, note: string) => {
   if (!data) return;
   const { error } = await supabase.from("product_revisions").insert({
     product_id: productId,
-    snapshot: data as unknown as Record<string, unknown>,
+    snapshot: data as never,
     note: note.slice(0, 200),
   });
   if (error) throw error;
@@ -64,7 +64,7 @@ export const restoreRevision = async (revision: ProductRevision) => {
   delete payload.published; // derived from status by the database
   const { error } = await supabase
     .from("admin_products")
-    .update(payload)
+    .update(payload as never)
     .eq("id", revision.product_id);
   if (error) throw error;
 };
