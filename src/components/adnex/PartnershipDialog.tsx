@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Loader2, MessageCircle, X } from "lucide-react";
+import { Download, Loader2, MessageCircle, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,8 +18,13 @@ import {
 interface Props {
   vertical: string;
   open: boolean;
+  /** "apply" = partnership application, "deck" = gated investment deck download. */
+  mode?: "apply" | "deck";
   onOpenChange: (open: boolean) => void;
 }
+
+export const DECK_URL = "/adnex-investment-deck.pdf";
+
 
 const blank = (vertical: string): PartnerInput => ({
   full_name: "",
@@ -36,19 +41,29 @@ const blank = (vertical: string): PartnerInput => ({
 const fieldClass =
   "h-11 w-full rounded-md border border-neutral-700 bg-neutral-900 px-3 text-sm text-foreground";
 
-export function PartnershipDialog({ vertical, open, onOpenChange }: Props) {
+export function PartnershipDialog({ vertical, open, mode = "apply", onOpenChange }: Props) {
   const [form, setForm] = useState<PartnerInput>(() => blank(vertical));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  /** null = follow the form; a string = the user edited the WhatsApp prefill. */
+  const [waDraft, setWaDraft] = useState<string | null>(null);
 
   if (!open) return null;
+
+  const isDeck = mode === "deck";
+  const autoMessage = partnerWhatsAppMessage({ ...form, vertical });
+  const waMessage = waDraft ?? autoMessage;
 
   const set = <K extends keyof PartnerInput>(k: K, v: PartnerInput[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = partnerSchema.safeParse({ ...form, vertical });
+    const parsed = partnerSchema.safeParse({
+      ...form,
+      vertical,
+      message: isDeck && !form.message ? "Requested the ADNEX investment deck." : form.message,
+    });
     if (!parsed.success) {
       const next: Record<string, string> = {};
       for (const issue of parsed.error.issues) next[String(issue.path[0])] = issue.message;
@@ -59,10 +74,16 @@ export function PartnershipDialog({ vertical, open, onOpenChange }: Props) {
     setBusy(true);
     try {
       await submitPartnerApplication(parsed.data);
-      toast.success("Application received — opening WhatsApp");
-      window.open(waLink(partnerWhatsAppMessage(parsed.data)), "_blank", "noopener,noreferrer");
+      if (isDeck) {
+        toast.success("Deck unlocked — download starting");
+        window.open(DECK_URL, "_blank", "noopener,noreferrer");
+      } else {
+        toast.success("Application received — opening WhatsApp");
+      }
+      window.open(waLink(waMessage), "_blank", "noopener,noreferrer");
       onOpenChange(false);
       setForm(blank(vertical));
+      setWaDraft(null);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not submit — please try again");
     } finally {
@@ -80,15 +101,18 @@ export function PartnershipDialog({ vertical, open, onOpenChange }: Props) {
           onSubmit={submit}
           className="w-full max-w-lg my-6 rounded-2xl border border-neutral-800 bg-neutral-950 shadow-2xl"
         >
+
           <div className="flex items-start justify-between gap-4 border-b border-neutral-800 px-5 py-4">
             <div>
               <h3 className="font-display text-lg uppercase tracking-wider text-orange-400">
-                Apply for Partnership
+                {isDeck ? "Download Investment Deck" : "Apply for Partnership"}
               </h3>
               <p className="mt-1 text-xs text-muted-foreground">
-                Institutional vetting — {vertical}
+                {isDeck ? "Verified access — " : "Institutional vetting — "}
+                {vertical}
               </p>
             </div>
+
             <button
               type="button"
               onClick={() => onOpenChange(false)}
@@ -218,6 +242,32 @@ export function PartnershipDialog({ vertical, open, onOpenChange }: Props) {
                 placeholder="Ticket size, timeline, equipment classes or vehicle segments of interest…"
               />
             </div>
+
+            <div className="space-y-1.5 rounded-lg border border-neutral-800 bg-neutral-900/60 p-4">
+              <div className="flex items-center justify-between gap-3">
+                <Label htmlFor="p-wa-preview">WhatsApp message preview</Label>
+                {waDraft !== null && (
+                  <button
+                    type="button"
+                    onClick={() => setWaDraft(null)}
+                    className="text-[11px] uppercase tracking-wider text-primary hover:underline"
+                  >
+                    Reset
+                  </button>
+                )}
+              </div>
+              <Textarea
+                id="p-wa-preview"
+                rows={5}
+                value={waMessage}
+                onChange={(e) => setWaDraft(e.target.value)}
+                className="text-xs"
+              />
+              <p className="text-[11px] text-muted-foreground">
+                This is exactly what will be sent to the ADNEX desk — edit it freely before
+                submitting.
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 border-t border-neutral-800 px-5 py-4">
@@ -227,12 +277,15 @@ export function PartnershipDialog({ vertical, open, onOpenChange }: Props) {
             <Button type="submit" disabled={busy} className="gap-2">
               {busy ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
+              ) : isDeck ? (
+                <Download className="h-4 w-4" />
               ) : (
                 <MessageCircle className="h-4 w-4" />
               )}
-              Submit &amp; open WhatsApp
+              {isDeck ? "Get the deck" : "Submit & open WhatsApp"}
             </Button>
           </div>
+
         </form>
       </div>
     </div>
