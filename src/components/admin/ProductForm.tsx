@@ -4,12 +4,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Switch } from "@/components/ui/switch";
 import { ImageUploader } from "./ImageUploader";
+import { RevisionHistory } from "./RevisionHistory";
+import { snapshotProduct } from "@/lib/revisions";
 import { toast } from "sonner";
-import { Loader2, Save, X, Plus, Trash2 } from "lucide-react";
+import { Loader2, Save, X, Plus, Trash2, Send, FileEdit } from "lucide-react";
 import { CATEGORY_OPTIONS, PART_CATEGORY_OPTIONS, slugifyValue, toSpecs, type ProductSpec } from "@/lib/catalog";
 import { SPEC_FIELDS, KIND_LABEL, type InventoryKind } from "@/lib/specFields";
+
+export type ProductStatus = "draft" | "in_review" | "published";
 
 export interface ProductRow {
   id?: string;
@@ -29,6 +32,7 @@ export interface ProductRow {
   specs?: unknown;
   images?: string[];
   published?: boolean;
+  status?: ProductStatus;
 }
 
 interface Props {
@@ -60,7 +64,8 @@ const emptyForm = (kind: InventoryKind): ProductRow => ({
   options: [],
   features: [],
   images: [],
-  published: true,
+  published: false,
+  status: "draft",
 });
 
 export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
@@ -105,8 +110,9 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
       .filter((s) => s.label && s.value),
   ];
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent, nextStatus?: ProductStatus) => {
     e.preventDefault();
+    const status: ProductStatus = nextStatus ?? form.status ?? "draft";
     if (!form.title.trim()) return toast.error("Title is required");
     const slug = form.slug?.trim() || slugify(form.title);
     setBusy(true);
@@ -131,14 +137,25 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
         specs: buildSpecs() as unknown as Record<string, string>[],
         images: form.images ?? [],
         cover_image: (form.images ?? [])[0] ?? null,
-        published: !!form.published,
+        status,
       };
+      if (initial?.id) {
+        // Snapshot the stored row first so this change can be undone.
+        await snapshotProduct(initial.id, `Before save (${status})`);
+      }
       const q = initial?.id
         ? supabase.from("admin_products").update(payload).eq("id", initial.id)
         : supabase.from("admin_products").insert(payload);
       const { error } = await q;
       if (error) throw error;
-      toast.success(initial?.id ? "Saved — live on the site" : "Created — live on the site");
+      update("status", status);
+      toast.success(
+        status === "published"
+          ? "Published — live on the site"
+          : status === "in_review"
+            ? "Sent for review — hidden from the public site"
+            : "Draft saved — hidden from the public site",
+      );
       onSaved();
     } catch (err: any) {
       toast.error(err.message ?? "Save failed");
