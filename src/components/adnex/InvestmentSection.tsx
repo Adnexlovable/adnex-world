@@ -25,11 +25,12 @@ interface Tab {
   blocks: Block[];
 }
 
-const TABS: Tab[] = [
+export const TABS: Tab[] = [
   {
     id: "suppliers",
-    label: "Machinery Suppliers (Consignment)",
+    label: "Machinery Suppliers (Consignment Gateway)",
     vertical: "Machinery Consignment",
+
     Icon: Handshake,
     title: "Direct Oman Market Distribution & Zero-Overhead Consignment",
     overview:
