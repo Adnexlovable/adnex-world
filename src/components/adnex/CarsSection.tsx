@@ -19,7 +19,7 @@ export const CarsSection = () => {
   return (
   <section
     id="cars"
-    className="relative py-24 px-6 parallax-fixed"
+    className="relative py-16 sm:py-24 px-3 sm:px-6 parallax-fixed"
     style={{ backgroundImage: `url(${carsBg})` }}
   >
     <div className="absolute inset-0 bg-background/85" />
