@@ -5,6 +5,7 @@ export const VERTICALS = [
   "Machinery Consignment",
   "Vision 2040 Leasing",
   "US 4x4 Auction Sourcing",
+  "Why ADNEX & Trade Mastery",
 ] as const;
 
 export type Vertical = (typeof VERTICALS)[number];

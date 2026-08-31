@@ -10,6 +10,7 @@ import MachineryRoute from "./pages/MachineryRoute.tsx";
 import BrandDetail from "./pages/BrandDetail.tsx";
 import MachineryBrandDetail from "./pages/MachineryBrandDetail.tsx";
 import ShowcaseDetail from "./pages/ShowcaseDetail.tsx";
+import InvestmentPillar from "./pages/InvestmentPillar.tsx";
 import PageLayout from "./components/layout/PageLayout";
 import Auth from "./pages/Auth.tsx";
 import ResetPassword from "./pages/ResetPassword.tsx";
@@ -53,6 +54,7 @@ const App = () => (
                   <PageLayout>
                     <Routes>
                       <Route path="/" element={<Index />} />
+                      <Route path="/investment/:id" element={<InvestmentPillar />} />
                       <Route path="/machinery/:slug" element={<MachineryRoute />} />
                       <Route
                         path="/machinery/:category/:brand"
