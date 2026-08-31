@@ -139,12 +139,14 @@ const MachineryBrandDetail = () => {
       <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 min-h-screen overflow-x-hidden">
         <div className="w-full">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
-            <Link
-              to="/#machinery"
+            <button
+              type="button"
+              onClick={goBack}
               className="inline-flex items-center gap-2 px-4 py-2 border border-border text-sm font-display uppercase tracking-widest text-foreground hover:border-primary hover:text-primary transition-all rounded-sm"
             >
               <ArrowLeft className="h-4 w-4 rtl:rotate-180" /> {t("brand.backToMachinery")}
-            </Link>
+            </button>
+
 
             <nav
               aria-label={t("brand.breadcrumb")}

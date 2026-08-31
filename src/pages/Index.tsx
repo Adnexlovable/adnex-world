@@ -161,7 +161,7 @@ const Index = () => {
       <HeroSection />
 
       {/* ABOUT */}
-      <section id="about" className="section-seamless relative py-28 px-6 overflow-hidden">
+      <section id="about" className="section-seamless relative pt-10 pb-20 px-5 sm:px-6 sm:pt-24 sm:pb-28 overflow-hidden">
         <div className="relative max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-20">
             <div className="lg:col-span-5">

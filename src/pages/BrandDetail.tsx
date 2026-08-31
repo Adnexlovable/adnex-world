@@ -82,12 +82,14 @@ const BrandDetail = () => {
 
       <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-12 min-h-screen overflow-x-hidden">
         <div className="w-full">
-          <Link
-            to="/#cars"
+          <button
+            type="button"
+            onClick={goBack}
             className="inline-flex items-center gap-2 mb-10 px-4 py-2 border border-border text-sm font-display uppercase tracking-widest text-foreground hover:border-primary hover:text-primary transition-all rounded-sm"
           >
             <ArrowLeft className="h-4 w-4 rtl:rotate-180" /> {t("brand.backToCars")}
-          </Link>
+          </button>
+
 
           <div className="text-center mb-14">
             <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-4">

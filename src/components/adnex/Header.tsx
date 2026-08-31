@@ -50,13 +50,22 @@ export const Header = () => {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
+        "fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-md transition-all duration-300",
+        // iOS PWA standalone: keep the bar clear of the status bar / dynamic
+        // island. Safe-area inset is added on top of the normal padding.
+        "pt-[env(safe-area-inset-top,0px)]",
         scrolled
-          ? "bg-background/95 backdrop-blur-lg border-primary/60 py-3"
-          : "bg-transparent border-transparent py-5"
+          ? "bg-neutral-950/95 border-primary/60"
+          : "bg-neutral-950/70 border-neutral-800/60"
       )}
     >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <div
+        className={cn(
+          "max-w-7xl mx-auto px-6 flex items-center justify-between transition-all duration-300",
+          scrolled ? "py-3" : "py-4"
+        )}
+      >
+
         <Link to="/" className="font-display text-3xl tracking-[0.3em] text-gradient-fire">
           ADNEX
         </Link>
