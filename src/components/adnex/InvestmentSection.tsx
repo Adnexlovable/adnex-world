@@ -104,7 +104,7 @@ export const TABS: Tab[] = [
   {
     id: "why-adnex",
     label: "Why ADNEX & Trade Mastery",
-    vertical: "US 4x4 Auction Sourcing",
+    vertical: "Why ADNEX & Trade Mastery",
     Icon: ShieldCheck,
     title: "12+ Years Ground Dominance, Native Trade Fluency & Dual-Sector Mastery",
     overview:
