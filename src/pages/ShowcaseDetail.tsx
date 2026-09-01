@@ -9,6 +9,7 @@ import { EnquireButton } from "@/components/adnex/EnquireButton";
 import { ShowcaseGallery } from "@/components/adnex/ShowcaseGallery";
 import { getShowcaseListing, listingPath, type ShowcaseListing } from "@/data/showcase";
 import { fetchProductBySlug, slugifyValue } from "@/lib/catalog";
+import { useSmartBack } from "@/hooks/useSmartBack";
 import { resolveImageUrls } from "@/lib/productImages";
 import { useLanguage } from "@/contexts/LanguageContext";
 import NotFound from "./NotFound";
@@ -18,6 +19,7 @@ const ShowcaseDetail = () => {
   const { t } = useLanguage();
   const { slug } = useParams<{ slug: string }>();
   const staticListing = slug ? getShowcaseListing(slug) : undefined;
+  const smartBack = useSmartBack("/");
 
   const [dbListing, setDbListing] = useState<ShowcaseListing | null>(null);
   const [loading, setLoading] = useState(!staticListing);
@@ -151,7 +153,7 @@ const ShowcaseDetail = () => {
         <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
           <button
             type="button"
-            onClick={goBack}
+            onClick={() => smartBack(backTo)}
             className="inline-flex items-center gap-2 px-4 py-2 border border-border text-sm font-display uppercase tracking-widest text-foreground hover:border-primary hover:text-primary transition-all rounded-sm"
           >
             <ArrowLeft className="h-4 w-4 rtl:rotate-180" /> {backLabel}

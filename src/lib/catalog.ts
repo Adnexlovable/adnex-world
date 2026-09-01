@@ -172,3 +172,26 @@ export function powerOrHours(product: CatalogProduct): string | null {
   );
   return match ? match.value : null;
 }
+
+/**
+ * Copy-paste spec parser. Admins paste raw multi-line specification text and
+ * every "Label: Value" line becomes a row in the public specification table.
+ * Lines without a separator are kept as key highlights.
+ */
+export function parseSpecText(text: string): { specs: ProductSpec[]; highlights: string[] } {
+  const specs: ProductSpec[] = [];
+  const highlights: string[] = [];
+  for (const raw of (text ?? "").split(/\r?\n/)) {
+    const line = raw.replace(/^[\s•\-*]+/, "").trim();
+    if (!line) continue;
+    const m = line.match(/^(.{1,60}?)\s*[:：]\s*(.+)$/) || line.match(/^(.{1,40}?)\s+[–—]\s+(.+)$/);
+    if (m) specs.push({ label: m[1].trim(), value: m[2].trim() });
+    else highlights.push(line);
+  }
+  return { specs, highlights };
+}
+
+/** Inverse of {@link parseSpecText} — used to refill the editor textarea. */
+export function formatSpecText(specs: ProductSpec[], highlights: string[] = []): string {
+  return [...specs.map((s) => `${s.label}: ${s.value}`), ...highlights].join("\n");
+}
