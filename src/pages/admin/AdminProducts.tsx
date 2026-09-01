@@ -1,10 +1,14 @@
 import { useEffect, useState, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { ProductForm, ProductRow } from "@/components/admin/ProductForm";
+import { StoredImage } from "@/components/admin/StoredImage";
+import { removeStoredImages } from "@/lib/productImages";
 import { toast } from "sonner";
+
 import { Plus, Pencil, Trash2, Loader2, Search, ImageOff } from "lucide-react";
 import {
   AlertDialog,
@@ -17,8 +21,10 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 
+import { KIND_LABEL, type InventoryKind } from "@/lib/specFields";
+
 interface Props {
-  kind: "machinery" | "car";
+  kind: InventoryKind;
 }
 
 export default function AdminProducts({ kind }: Props) {
@@ -28,6 +34,16 @@ export default function AdminProducts({ kind }: Props) {
   const [creating, setCreating] = useState(false);
   const [query, setQuery] = useState("");
   const [delId, setDelId] = useState<string | null>(null);
+  const [params, setParams] = useSearchParams();
+
+  // "Add New Inventory" from the dashboard deep-links straight into the form.
+  useEffect(() => {
+    if (params.get("new") === "1") {
+      setCreating(true);
+      params.delete("new");
+      setParams(params, { replace: true });
+    }
+  }, [params, setParams]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -47,14 +63,18 @@ export default function AdminProducts({ kind }: Props) {
 
   const del = async () => {
     if (!delId) return;
+    const row = rows.find((x) => x.id === delId);
     const { error } = await supabase.from("admin_products").delete().eq("id", delId);
     if (error) toast.error(error.message);
     else {
+      // Physically remove the files so no outstanding URL can keep serving them.
+      await removeStoredImages(row?.images ?? []);
       toast.success("Deleted");
       setRows((r) => r.filter((x) => x.id !== delId));
     }
     setDelId(null);
   };
+
 
   const filtered = rows.filter((r) =>
     [r.title, r.brand, r.model, r.category]
@@ -64,7 +84,7 @@ export default function AdminProducts({ kind }: Props) {
       .includes(query.toLowerCase()),
   );
 
-  const label = kind === "machinery" ? "Machinery" : "Cars";
+  const label = KIND_LABEL[kind];
 
   return (
     <div className="space-y-5">
@@ -76,7 +96,7 @@ export default function AdminProducts({ kind }: Props) {
           </p>
         </div>
         <Button onClick={() => setCreating(true)}>
-          <Plus className="h-4 w-4" /> Add {kind === "machinery" ? "Machine" : "Car"}
+          <Plus className="h-4 w-4" /> Add {label}
         </Button>
       </header>
 
@@ -107,7 +127,8 @@ export default function AdminProducts({ kind }: Props) {
               <CardContent className="p-3 flex gap-3 items-center">
                 <div className="h-16 w-16 rounded-md overflow-hidden bg-muted flex-shrink-0 flex items-center justify-center">
                   {r.images?.[0] ? (
-                    <img src={r.images[0]} alt={r.title} className="w-full h-full object-cover" />
+                    <StoredImage value={r.images[0]} alt={r.title} className="w-full h-full object-cover" />
+
                   ) : (
                     <ImageOff className="h-6 w-6 text-muted-foreground" />
                   )}

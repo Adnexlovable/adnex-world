@@ -8,43 +8,45 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* ADNEX — industrial dark theme with yellow/orange accents */
-    --background: 24 20% 5%;
-    --foreground: 0 0% 98%;
+    /* ADNEX — sunset industrial theme: brownish-red charcoal base, ember + gold accents */
+    --background: 12 28% 6%;
+    --foreground: 30 20% 97%;
 
-    --card: 24 15% 10%;
-    --card-foreground: 0 0% 98%;
+    --card: 12 22% 11%;
+    --card-foreground: 30 20% 97%;
 
-    --popover: 24 18% 7%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 12 26% 8%;
+    --popover-foreground: 30 20% 97%;
 
-    --primary: 38 95% 55%;
-    --primary-foreground: 24 30% 8%;
-    --primary-glow: 45 100% 60%;
+    --primary: 18 95% 58%;
+    --primary-foreground: 14 40% 8%;
+    --primary-glow: 20 100% 62%;
 
-    --secondary: 24 12% 12%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 14 22% 13%;
+    --secondary-foreground: 30 20% 97%;
 
-    --muted: 24 10% 14%;
-    --muted-foreground: 0 0% 65%;
+    --muted: 12 16% 16%;
+    --muted-foreground: 24 12% 68%;
 
-    --accent: 22 100% 55%;
-    --accent-foreground: 24 30% 8%;
+    --accent: 12 92% 54%;
+    --accent-foreground: 14 40% 8%;
 
     --destructive: 0 80% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 24 10% 18%;
-    --input: 24 10% 18%;
-    --ring: 38 95% 55%;
+    --border: 16 22% 20%;
+    --input: 16 22% 20%;
+    --ring: 18 95% 58%;
 
     --radius: 0.25rem;
 
-    --gradient-fire: linear-gradient(135deg, hsl(45 100% 55%), hsl(22 100% 52%));
-    --gradient-overlay: linear-gradient(180deg, hsl(0 0% 0% / 0.55), hsl(0 0% 0% / 0.85));
-    --shadow-fire: 0 0 30px hsl(38 95% 55% / 0.45);
-    --shadow-card: 0 10px 40px -10px hsl(0 0% 0% / 0.8);
+    --gradient-fire: linear-gradient(135deg, hsl(24 100% 62%), hsl(16 95% 56%) 45%, hsl(352 72% 45%));
+    --gradient-sunset: linear-gradient(180deg, hsl(22 95% 58% / 0.28), hsl(350 70% 38% / 0.22) 55%, transparent);
+    --gradient-overlay: linear-gradient(180deg, hsl(10 40% 4% / 0.55), hsl(10 40% 3% / 0.88));
+    --shadow-fire: 0 0 34px hsl(18 95% 56% / 0.55);
+    --shadow-card: 0 10px 40px -10px hsl(10 60% 2% / 0.85);
     --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
 
     --sidebar-background: 0 0% 98%;
 
@@ -63,44 +65,8 @@ All colors MUST be HSL.
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
 }
+
 
 @layer base {
   html {
@@ -140,11 +106,11 @@ All colors MUST be HSL.
   .shadow-fire { box-shadow: var(--shadow-fire); }
   .shadow-card-elevated { box-shadow: var(--shadow-card); }
   .glow-fire {
-    box-shadow: 0 0 25px hsl(45 100% 55% / 0.45), 0 0 60px hsl(22 100% 52% / 0.3);
+    box-shadow: 0 0 28px hsl(20 100% 58% / 0.55), 0 0 70px hsl(16 100% 52% / 0.38);
   }
   .glow-fire-hover { transition: box-shadow 0.4s ease, transform 0.4s ease; }
   .glow-fire-hover:hover {
-    box-shadow: 0 0 40px hsl(45 100% 55% / 0.7), 0 0 90px hsl(22 100% 52% / 0.45);
+    box-shadow: 0 0 46px hsl(20 100% 58% / 0.75), 0 0 100px hsl(14 100% 52% / 0.52);
   }
   .parallax-fixed {
     background-attachment: fixed;
@@ -183,64 +149,43 @@ All colors MUST be HSL.
       radial-gradient(ellipse at top, hsl(28 100% 65% / 0.20), transparent 60%);
   }
   /* === Unified section background themes === */
-  /* Subtle warm industrial backdrop for plain (non-parallax) sections.
-     Combines a deep charcoal base with soft amber/orange radial glows
-     and a faint diagonal grid texture for an industrial feel. */
+  /* Seamless deep charcoal backdrop with soft reddish/amber gradient glows. */
   .section-theme {
     position: relative;
     background-color: hsl(var(--background));
     background-image:
-      radial-gradient(ellipse 60% 40% at 15% 0%, hsl(25 100% 65% / 0.12), transparent 60%),
-      radial-gradient(ellipse 50% 35% at 85% 100%, hsl(340 80% 55% / 0.10), transparent 65%),
-      linear-gradient(180deg, hsl(24 22% 6%), hsl(24 18% 4%));
+      radial-gradient(ellipse 60% 45% at 15% 0%, hsl(22 100% 60% / 0.14), transparent 65%),
+      radial-gradient(ellipse 55% 40% at 85% 100%, hsl(352 72% 45% / 0.12), transparent 70%),
+      linear-gradient(180deg, hsl(15 12% 6%), hsl(12 14% 4.5%));
   }
-  .section-theme::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      linear-gradient(hsl(25 100% 65% / 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(25 100% 65% / 0.04) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-  }
+
   .section-theme > * { position: relative; z-index: 1; }
 
   /* === Global page theme (used by <PageLayout />) ===
      Renders as a fixed full-viewport layer behind all routes so every page
-     inherits the industrial dark backdrop without per-section opt-in. */
+     inherits the seamless charcoal backdrop without per-section opt-in. */
   .page-theme-bg {
     background-color: hsl(var(--background));
     background-image:
-      radial-gradient(ellipse 55% 45% at 12% 8%, hsl(25 100% 65% / 0.12), transparent 65%),
-      radial-gradient(ellipse 50% 40% at 88% 92%, hsl(340 80% 55% / 0.10), transparent 65%),
-      linear-gradient(180deg, hsl(24 22% 6%), hsl(24 18% 4%));
-  }
-  .page-theme-bg::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(hsl(25 100% 65% / 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(25 100% 65% / 0.04) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse at center, black 25%, transparent 80%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 80%);
+      radial-gradient(ellipse 65% 50% at 15% 0%, hsl(22 100% 60% / 0.16), transparent 65%),
+      radial-gradient(ellipse 55% 45% at 85% 25%, hsl(8 90% 48% / 0.12), transparent 68%),
+      radial-gradient(ellipse 70% 50% at 50% 100%, hsl(352 72% 38% / 0.14), transparent 70%),
+      linear-gradient(180deg, hsl(15 12% 6%), hsl(12 14% 5%) 55%, hsl(10 14% 4%));
   }
 
   /* Alternate variant — slightly darker, used to alternate rhythm
      between consecutive plain sections. */
   .section-theme-alt {
     position: relative;
-    background-color: hsl(24 22% 3.5%);
+    background-color: hsl(10 26% 4%);
     background-image:
-      radial-gradient(ellipse 55% 45% at 85% 0%, hsl(25 100% 65% / 0.11), transparent 65%),
-      radial-gradient(ellipse 60% 40% at 10% 100%, hsl(340 80% 55% / 0.09), transparent 65%),
-      linear-gradient(180deg, hsl(24 20% 5%), hsl(24 18% 3%));
+      radial-gradient(ellipse 55% 45% at 85% 0%, hsl(20 100% 60% / 0.12), transparent 65%),
+      radial-gradient(ellipse 60% 40% at 10% 100%, hsl(352 72% 45% / 0.10), transparent 70%),
+      linear-gradient(180deg, hsl(13 13% 5.5%), hsl(11 14% 4%));
   }
+
   .section-theme-alt > * { position: relative; z-index: 1; }
+
 
   /* Smooth fade transitions between sections so the theme reads as one
      continuous industrial environment instead of hard color stops. */
@@ -310,5 +255,56 @@ All colors MUST be HSL.
   [dir="rtl"] .tracking-\[0\.3em\],
   [dir="rtl"] .tracking-\[0\.2em\] {
     letter-spacing: 0.1em;
+  }
+}
+
+@layer components {
+  /* Seamless charcoal-black band with subtle reddish/amber gradient accents. */
+  .section-seamless {
+    background:
+      radial-gradient(70% 50% at 20% 0%, hsl(18 95% 55% / 0.10), transparent 65%),
+      radial-gradient(60% 50% at 85% 100%, hsl(352 72% 42% / 0.10), transparent 68%),
+      linear-gradient(180deg, hsl(15 12% 6%), hsl(12 14% 4.5%));
+  }
+}
+
+/* ---------------------------------------------------------------
+   Arabic / RTL support — premium Cairo typeface + directional fixes
+--------------------------------------------------------------- */
+html.lang-ar body,
+html[dir="rtl"] body {
+  font-family: 'Cairo', 'Rajdhani', system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+html.lang-ar h1,
+html.lang-ar h2,
+html.lang-ar h3,
+html.lang-ar h4,
+html.lang-ar .font-display,
+html[dir="rtl"] .font-display {
+  font-family: 'Cairo', 'Black Ops One', sans-serif;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Arabic reads better without the wide industrial tracking */
+html.lang-ar [class*="tracking-"] {
+  letter-spacing: 0.02em !important;
+}
+
+html.lang-ar .uppercase {
+  text-transform: none;
+}
+
+@layer utilities {
+  /* Horizontal tab rails scroll without a visible scrollbar. */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }

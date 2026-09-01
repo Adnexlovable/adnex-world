@@ -1,11 +1,10 @@
 import backhoeImg from "@/assets/machinery-backhoe.jpg";
 import wheelLoaderImg from "@/assets/machinery-wheel-loader.jpg";
 import excavatorImg from "@/assets/machinery-excavator.jpg";
-import skidSteerImg from "@/assets/machinery-skidsteer.jpg";
-import telehandlerImg from "@/assets/machinery-telehandler.jpg";
-import craneImg from "@/assets/machinery-crane.jpg";
+import mobileCraneImg from "@/assets/machinery-mobile-crane.jpg";
 import dumpTruckImg from "@/assets/machinery-dumptruck.jpg";
-import roadImg from "@/assets/machinery-road.jpg";
+import pilingImg from "@/assets/machinery-piling.jpg";
+
 
 // Brand-specific equipment photos.
 import jcbBackhoe from "@/assets/brand-jcb-backhoe.jpg";
@@ -21,17 +20,20 @@ import hitachiExcavator from "@/assets/brand-hitachi-excavator.jpg";
 import komatsuExcavator from "@/assets/brand-komatsu-excavator.jpg";
 import catExcavator from "@/assets/brand-cat-excavator.jpg";
 import volvoExcavator from "@/assets/brand-volvo-excavator.jpg";
-import catSkidSteer from "@/assets/brand-cat-skidsteer.jpg";
-import jcbSkidSteer from "@/assets/brand-jcb-skidsteer.jpg";
-import bobcatSkidSteer from "@/assets/brand-bobcat-skidsteer.jpg";
-import jcbTelehandler from "@/assets/brand-jcb-telehandler.jpg";
-import manitouTelehandler from "@/assets/brand-manitou-telehandler.jpg";
 import liebherrCrane from "@/assets/brand-liebherr-crane.jpg";
 import terexCrane from "@/assets/brand-terex-crane.jpg";
 import volvoDumpTruck from "@/assets/brand-volvo-dumptruck.jpg";
 import scaniaDumpTruck from "@/assets/brand-scania-dumptruck.jpg";
-import dynapacRoad from "@/assets/brand-dynapac-road.jpg";
-import bomagRoad from "@/assets/brand-bomag-road.jpg";
+import xcmgPiling from "@/assets/brand-xcmg-piling.jpg";
+import soilmecPiling from "@/assets/brand-soilmec-piling.jpg";
+import sanyPiling from "@/assets/brand-sany-piling.jpg";
+import jcbTelehandler from "@/assets/showcase/jcb-540-170-1.jpg";
+import jcbTelehandlerWork from "@/assets/showcase/jcb-540-170-2.jpg";
+import xcmgCrane from "@/assets/showcase/xcmg-crane-1.jpg";
+import xcmgRig from "@/assets/showcase/xcmg-rig-1.jpg";
+
+
+
 
 export interface MachineryModel {
   name: string;
@@ -134,7 +136,7 @@ export const MACHINERY_CATEGORIES: MachineryCategory[] = [
         id: "komatsu",
         name: "Komatsu",
         models: [
-          { name: "Komatsu WA380-8", power: "243 HP", highlight: "Bucket 3.4 m³", desc: "Smooth ECSS hydraulics and great visibility.", img: komatsuWheelLoader },
+          { name: "Komatsu WA380 Wheel Loader", power: "191 HP", highlight: "Bucket 3.4 m³", desc: "Smooth ECSS hydraulics and great visibility.", img: komatsuWheelLoader },
           { name: "Komatsu WA470-8", power: "299 HP", highlight: "Bucket 4.2 m³", desc: "Workhorse loader for heavy applications.", img: komatsuWheelLoader },
           { name: "Komatsu WA500-8", power: "353 HP", highlight: "Bucket 5.4 m³", desc: "Production-class quarry loader.", img: komatsuWheelLoader },
         ],
@@ -195,96 +197,9 @@ export const MACHINERY_CATEGORIES: MachineryCategory[] = [
     ],
   },
   {
-    id: "skid-steer-loader",
-    name: "Skid Steer Loader",
-    description: "Compact, agile loaders for landscaping, demolition and indoor work.",
-    image: skidSteerImg,
-    brands: [
-      {
-        id: "cat",
-        name: "CAT",
-        models: [
-          { name: "CAT 236D3", power: "74 HP", highlight: "Cap. 700 kg", desc: "Reliable mid-size skid steer.", img: catSkidSteer },
-          { name: "CAT 246D3", power: "74 HP", highlight: "Cap. 900 kg", desc: "Vertical-lift for higher reach.", img: catSkidSteer },
-          { name: "CAT 262D3", power: "74 HP", highlight: "Cap. 1,200 kg", desc: "Large-frame, high-capacity skid steer.", img: catSkidSteer },
-        ],
-      },
-      {
-        id: "jcb",
-        name: "JCB",
-        models: [
-          { name: "JCB 155", power: "60 HP", highlight: "Cap. 700 kg", desc: "Single-arm side-entry skid steer.", img: jcbSkidSteer },
-          { name: "JCB 175", power: "75 HP", highlight: "Cap. 800 kg", desc: "Excellent visibility from PowerBoom.", img: jcbSkidSteer },
-          { name: "JCB 270", power: "75 HP", highlight: "Cap. 1,200 kg", desc: "Heavy-class JCB skid steer.", img: jcbSkidSteer },
-        ],
-      },
-      {
-        id: "bobcat",
-        name: "Bobcat",
-        models: [
-          { name: "Bobcat S550", power: "67 HP", highlight: "Cap. 905 kg", desc: "Compact and maneuverable skid steer.", img: bobcatSkidSteer },
-          { name: "Bobcat S650", power: "74 HP", highlight: "Cap. 1,135 kg", desc: "Industry-leading vertical-lift skid steer.", img: bobcatSkidSteer },
-          { name: "Bobcat S770", power: "92 HP", highlight: "Cap. 1,565 kg", desc: "Largest Bobcat for heavy lifting.", img: bobcatSkidSteer },
-        ],
-      },
-    ],
-  },
-  {
-    id: "telehandler",
-    name: "Telehandler",
-    description: "Telescopic handlers for lifting, placing and material handling on site.",
-    image: telehandlerImg,
-    brands: [
-      {
-        id: "jcb",
-        name: "JCB",
-        models: [
-          { name: "JCB 531-70", power: "109 HP", highlight: "Lift 3.1 t / 7 m", desc: "Compact telehandler for tight sites.", img: jcbTelehandler },
-          { name: "JCB 540-170", power: "125 HP", highlight: "Lift 4.0 t / 17 m", desc: "Tallest JCB Loadall for high-rise builds.", img: jcbTelehandler },
-          { name: "JCB 560-80", power: "145 HP", highlight: "Lift 6.0 t / 8 m", desc: "Heavy-lift telehandler for industrial use.", img: jcbTelehandler },
-        ],
-      },
-      {
-        id: "manitou",
-        name: "Manitou",
-        models: [
-          { name: "Manitou MT-X 625", power: "75 HP", highlight: "Lift 2.5 t / 5.9 m", desc: "Compact rough-terrain telehandler.", img: manitouTelehandler },
-          { name: "Manitou MT 1840", power: "100 HP", highlight: "Lift 4.0 t / 18 m", desc: "Tall reach for construction sites.", img: manitouTelehandler },
-          { name: "Manitou MHT 10180", power: "175 HP", highlight: "Lift 10 t / 9.6 m", desc: "Heavy industrial telehandler.", img: manitouTelehandler },
-        ],
-      },
-    ],
-  },
-  {
-    id: "crane",
-    name: "Crane",
-    description: "Mobile and crawler cranes for heavy lifting in construction and ports.",
-    image: craneImg,
-    brands: [
-      {
-        id: "liebherr",
-        name: "Liebherr",
-        models: [
-          { name: "Liebherr LTM 1050-3.1", power: "367 HP", highlight: "Cap. 50 t", desc: "All-terrain mobile crane, 38 m boom.", img: liebherrCrane },
-          { name: "Liebherr LTM 1100-4.2", power: "455 HP", highlight: "Cap. 100 t", desc: "Versatile 4-axle all-terrain crane.", img: liebherrCrane },
-          { name: "Liebherr LTM 1200-5.1", power: "500 HP", highlight: "Cap. 200 t", desc: "Heavy lifting all-terrain crane.", img: liebherrCrane },
-        ],
-      },
-      {
-        id: "terex",
-        name: "Terex",
-        models: [
-          { name: "Terex AC 55-3", power: "350 HP", highlight: "Cap. 55 t", desc: "Compact 3-axle all-terrain crane.", img: terexCrane },
-          { name: "Terex AC 100", power: "455 HP", highlight: "Cap. 100 t", desc: "Versatile 4-axle all-terrain crane.", img: terexCrane },
-          { name: "Terex AC 250-1", power: "510 HP", highlight: "Cap. 250 t", desc: "Heavy-duty 5-axle all-terrain.", img: terexCrane },
-        ],
-      },
-    ],
-  },
-  {
     id: "dump-trucks",
     name: "Dump Trucks",
-    description: "Heavy haul trucks for mining, quarry and bulk transport.",
+    description: "Heavy haul tippers for sand, aggregate and bulk transport across the Gulf.",
     image: dumpTruckImg,
     brands: [
       {
@@ -308,32 +223,95 @@ export const MACHINERY_CATEGORIES: MachineryCategory[] = [
     ],
   },
   {
-    id: "road-equipment",
-    name: "Road Equipment",
-    description: "Compactors and pavers for asphalt, soil and road construction.",
-    image: roadImg,
+    id: "mobile-crane",
+    name: "Mobile Crane",
+    description: "Multi-axle all-terrain mobile cranes for heavy lifting on sites and ports.",
+    image: mobileCraneImg,
+
     brands: [
       {
-        id: "dynapac",
-        name: "Dynapac",
+        id: "liebherr",
+        name: "Liebherr",
         models: [
-          { name: "Dynapac CA2500D", power: "100 HP", highlight: "Op. Wt. 11 t", desc: "Single-drum smooth soil compactor.", img: dynapacRoad },
-          { name: "Dynapac CC2200", power: "55 HP", highlight: "Op. Wt. 7 t", desc: "Tandem asphalt roller.", img: dynapacRoad },
-          { name: "Dynapac F1800W", power: "129 HP", highlight: "Pave Width 6 m", desc: "Wheeled asphalt paver.", img: dynapacRoad },
+          { name: "Liebherr LTM 1050-3.1", power: "367 HP", highlight: "Cap. 50 t", desc: "All-terrain mobile crane, 38 m boom.", img: liebherrCrane },
+          { name: "Liebherr LTM 1100-4.2", power: "455 HP", highlight: "Cap. 100 t", desc: "Versatile 4-axle all-terrain crane.", img: liebherrCrane },
+          { name: "Liebherr LTM 1200-5.1", power: "500 HP", highlight: "Cap. 200 t", desc: "Heavy lifting all-terrain crane.", img: liebherrCrane },
         ],
       },
       {
-        id: "bomag",
-        name: "Bomag",
+        id: "terex",
+        name: "Terex",
         models: [
-          { name: "Bomag BW 211 D-5", power: "155 HP", highlight: "Op. Wt. 11 t", desc: "Single-drum vibratory soil compactor.", img: bomagRoad },
-          { name: "Bomag BW 174 AP", power: "97 HP", highlight: "Op. Wt. 9 t", desc: "Pivot-steered tandem asphalt roller.", img: bomagRoad },
-          { name: "Bomag BF 700 C-2", power: "194 HP", highlight: "Pave Width 9 m", desc: "Tracked asphalt paver.", img: bomagRoad },
+          { name: "Terex AC 55-3", power: "350 HP", highlight: "Cap. 55 t", desc: "Compact 3-axle all-terrain crane.", img: terexCrane },
+          { name: "Terex AC 100", power: "455 HP", highlight: "Cap. 100 t", desc: "Versatile 4-axle all-terrain crane.", img: terexCrane },
+          { name: "Terex AC 250-1", power: "510 HP", highlight: "Cap. 250 t", desc: "Heavy-duty 5-axle all-terrain.", img: terexCrane },
+        ],
+      },
+      {
+        id: "xcmg",
+        name: "XCMG",
+        models: [
+          { name: "XCMG QY50K Mobile Crane", power: "336 HP", highlight: "Cap. 50 t", desc: "Best-selling 50-tonne truck crane with 40 m boom.", img: xcmgCrane },
+          { name: "XCMG QY25K5", power: "276 HP", highlight: "Cap. 25 t", desc: "Compact city crane for plant maintenance.", img: xcmgCrane },
+          { name: "XCMG XCT80", power: "400 HP", highlight: "Cap. 80 t", desc: "Heavy truck crane for infrastructure lifts.", img: xcmgCrane },
+        ],
+      },
+    ],
+  },
+  {
+    id: "piling-machine",
+    name: "Piling Machine",
+    description: "Tracked rotary drilling rigs for bored piles and deep foundation works.",
+    image: pilingImg,
+    brands: [
+      {
+        id: "xcmg",
+        name: "XCMG",
+        models: [
+          { name: "XCMG XR180D", power: "227 HP", highlight: "Pile Dia. 1.5 m", desc: "Compact rotary rig for urban foundation work.", img: xcmgPiling },
+          { name: "XCMG XR260E Rotary Drilling Rig", power: "354 HP", highlight: "Pile Dia. 2.0 m", desc: "Popular mid-class rig for GCC infrastructure piling.", img: xcmgRig },
+          { name: "XCMG XR360E", power: "429 HP", highlight: "Depth 105 m", desc: "Heavy rotary drilling rig for deep bored piles.", img: xcmgPiling },
+        ],
+      },
+      {
+        id: "soilmec",
+        name: "Soilmec",
+        models: [
+          { name: "Soilmec SR-60", power: "231 HP", highlight: "Pile Dia. 1.5 m", desc: "Versatile Italian-built rotary piling rig.", img: soilmecPiling },
+          { name: "Soilmec SR-95", power: "354 HP", highlight: "Pile Dia. 2.0 m", desc: "High-torque rig for CFA and Kelly drilling.", img: soilmecPiling },
+          { name: "Soilmec SR-125", power: "460 HP", highlight: "Depth 92 m", desc: "Large-diameter deep foundation rig.", img: soilmecPiling },
+        ],
+      },
+      {
+        id: "sany",
+        name: "SANY",
+        models: [
+          { name: "SANY SR155", power: "205 HP", highlight: "Pile Dia. 1.3 m", desc: "Compact rig for utility and small pile work.", img: sanyPiling },
+          { name: "SANY SR285R", power: "355 HP", highlight: "Pile Dia. 2.0 m", desc: "Workhorse rotary rig for bridge and tower piling.", img: sanyPiling },
+          { name: "SANY SR445R", power: "496 HP", highlight: "Depth 118 m", desc: "Heavy-duty rig for deep marine and highway piles.", img: sanyPiling },
+        ],
+      },
+    ],
+  },
+  {
+    id: "telehandler",
+    name: "Telehandler",
+    description: "Telescopic handlers for high-reach lifting, block work and steel erection.",
+    image: jcbTelehandler,
+    brands: [
+      {
+        id: "jcb",
+        name: "JCB",
+        models: [
+          { name: "JCB 540-170 Telehandler", power: "109 HP", highlight: "4.0 t @ 17 m", desc: "The highest-demand telehandler on Omani sites.", img: jcbTelehandler },
+          { name: "JCB 540-140", power: "109 HP", highlight: "4.0 t @ 14 m", desc: "Four tonne handler for mid-rise block work.", img: jcbTelehandlerWork },
+          { name: "JCB 531-70", power: "74 HP", highlight: "3.1 t @ 7 m", desc: "Compact handler for tight site access.", img: jcbTelehandler },
         ],
       },
     ],
   },
 ];
+
 
 export const getMachineryCategory = (id: string) =>
   MACHINERY_CATEGORIES.find((c) => c.id === id);
