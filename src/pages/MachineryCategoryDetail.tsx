@@ -9,6 +9,7 @@ import { EnquireButton } from "@/components/adnex/EnquireButton";
 import { ResponsiveCover } from "@/components/ResponsiveCover";
 import { MACHINERY_CATEGORIES } from "@/data/machinery";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useSmartBack } from "@/hooks/useSmartBack";
 import NotFound from "./NotFound";
 
 const SITE = "https://adnex.world";
@@ -21,6 +22,7 @@ const SITE = "https://adnex.world";
 const MachineryCategoryDetail = () => {
   const { t } = useLanguage();
   const { slug } = useParams<{ slug: string }>();
+  const goBack = useSmartBack("/#machinery");
   const category = MACHINERY_CATEGORIES.find((c) => c.id === slug);
 
   useEffect(() => {
@@ -133,7 +135,7 @@ const MachineryCategoryDetail = () => {
             </nav>
           </div>
 
-          <div className="max-w-md mb-14">
+          <div className="mb-14">
             <EnquireButton subject={localName} />
           </div>
 

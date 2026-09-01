@@ -12,18 +12,18 @@ import { useNavigate, useLocation } from "react-router-dom";
  * On a direct link, refresh or external entry there is nothing meaningful to
  * pop, so we navigate to the provided fallback route instead.
  */
-export const useSmartBack = (fallback: string) => {
+export const useSmartBack = (fallback = "/") => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  return useCallback(() => {
+  return useCallback((override?: string) => {
     const cameFromApp =
       location.key !== "default" && window.history.length > 1;
 
     if (cameFromApp) {
       navigate(-1);
     } else {
-      navigate(fallback);
+      navigate(override ?? fallback);
     }
   }, [navigate, location.key, fallback]);
 };

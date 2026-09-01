@@ -10,6 +10,7 @@ import { StoredImage } from "@/components/admin/StoredImage";
 import { getMachineryBrand } from "@/data/machinery";
 import { listingForModel, listingPath } from "@/data/showcase";
 import { fetchBrandProducts, powerOrHours, type CatalogProduct } from "@/lib/catalog";
+import { useSmartBack } from "@/hooks/useSmartBack";
 import NotFound from "./NotFound";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -22,6 +23,7 @@ const MachineryBrandDetail = () => {
   const result =
     categoryId && brandId ? getMachineryBrand(categoryId, brandId) : undefined;
 
+  const goBack = useSmartBack("/#machinery");
   const [products, setProducts] = useState<CatalogProduct[]>([]);
   const [loading, setLoading] = useState(true);
 

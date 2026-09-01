@@ -10,6 +10,7 @@ import { BRANDS } from "@/data/brands";
 import { StoredImage } from "@/components/admin/StoredImage";
 import { fetchCarProducts, type CatalogProduct } from "@/lib/catalog";
 import { listingForModel, listingPath } from "@/data/showcase";
+import { useSmartBack } from "@/hooks/useSmartBack";
 import NotFound from "./NotFound";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -18,6 +19,7 @@ const BrandDetail = () => {
   const { brand: brandId } = useParams<{ brand: string }>();
   const brand = brandId ? BRANDS[brandId] : undefined;
 
+  const goBack = useSmartBack("/#cars");
   const [liveStock, setLiveStock] = useState<CatalogProduct[]>([]);
 
   useEffect(() => {
