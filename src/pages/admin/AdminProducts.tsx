@@ -33,6 +33,10 @@ export default function AdminProducts({ kind }: Props) {
   const [editing, setEditing] = useState<ProductRow | null>(null);
   const [creating, setCreating] = useState(false);
   const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<"all" | "draft" | "in_review" | "published">(
+    "all",
+  );
+
   const [delId, setDelId] = useState<string | null>(null);
   const [params, setParams] = useSearchParams();
 
@@ -76,15 +80,35 @@ export default function AdminProducts({ kind }: Props) {
   };
 
 
-  const filtered = rows.filter((r) =>
-    [r.title, r.brand, r.model, r.category]
-      .filter(Boolean)
-      .join(" ")
-      .toLowerCase()
-      .includes(query.toLowerCase()),
-  );
+  const statusOf = (r: ProductRow): "draft" | "in_review" | "published" =>
+    ((r as any).status as "draft" | "in_review" | "published") ??
+    (r.published ? "published" : "draft");
+
+  const STATUS_META = {
+    published: { label: "Published", cls: "bg-primary/15 text-primary" },
+    in_review: { label: "In review", cls: "bg-amber-500/15 text-amber-500" },
+    draft: { label: "Draft", cls: "bg-muted text-muted-foreground" },
+  } as const;
+
+  const counts = {
+    all: rows.length,
+    draft: rows.filter((r) => statusOf(r) === "draft").length,
+    in_review: rows.filter((r) => statusOf(r) === "in_review").length,
+    published: rows.filter((r) => statusOf(r) === "published").length,
+  };
+
+  const filtered = rows
+    .filter((r) => statusFilter === "all" || statusOf(r) === statusFilter)
+    .filter((r) =>
+      [r.title, r.brand, r.model, r.category]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase()
+        .includes(query.toLowerCase()),
+    );
 
   const label = KIND_LABEL[kind];
+
 
   return (
     <div className="space-y-5">
