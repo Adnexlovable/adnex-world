@@ -86,7 +86,7 @@ const BrandDetail = () => {
         <div className="w-full">
           <button
             type="button"
-            onClick={goBack}
+            onClick={() => goBack()}
             className="inline-flex items-center gap-2 mb-10 px-4 py-2 border border-border text-sm font-display uppercase tracking-widest text-foreground hover:border-primary hover:text-primary transition-all rounded-sm"
           >
             <ArrowLeft className="h-4 w-4 rtl:rotate-180" /> {t("brand.backToCars")}
