@@ -16,7 +16,7 @@ export const downloadSpecPdf = (m: Machine) => {
   doc.setFontSize(28);
   doc.text("ADNEX", M, 42);
   doc.setFontSize(10);
-  doc.text("Heavy Machinery • Luxury 4x4 • Spare Parts", M, 62);
+  doc.text("Heavy Machinery • Luxury 4x4 • Touring Gear", M, 62);
   doc.text("Sultanate of Oman • Est. 2014", M, 78);
 
   // Title

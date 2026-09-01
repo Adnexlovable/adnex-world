@@ -1,14 +1,6 @@
-import { MessageCircle, Phone, Mail, MapPin, Instagram, Facebook, Linkedin, Globe } from "lucide-react";
-import { CONTACT, SOCIALS, waLink } from "@/lib/contact";
+import { MessageCircle, Phone, Mail, MapPin } from "lucide-react";
+import { CONTACT, waLink } from "@/lib/contact";
 import { useLanguage } from "@/contexts/LanguageContext";
-
-const socialIcon = (id: string) => {
-  if (id === "instagram") return Instagram;
-  if (id === "facebook") return Facebook;
-  if (id === "linkedin") return Linkedin;
-  return Globe;
-};
-
 
 export const ContactSection = () => {
   const { t } = useLanguage();
@@ -28,7 +20,7 @@ export const ContactSection = () => {
         <div className="grid lg:grid-cols-2 gap-8">
           <div className="space-y-4">
             <a
-              href={waLink(t("contact.waMessage"))}
+              href={waLink("Hello ADNEX, I would like to inquire about your products.")}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-5 border border-border bg-card p-6 hover:border-primary hover:shadow-fire transition-all"
@@ -41,7 +33,7 @@ export const ContactSection = () => {
                   {t("contact.whatsapp")}
                 </p>
                 <p className="font-display text-xl text-foreground group-hover:text-primary transition-colors truncate">
-                  <span dir="ltr">{CONTACT.whatsappDisplay}</span>
+                  {CONTACT.whatsappDisplay}
                 </p>
               </div>
             </a>
@@ -58,7 +50,7 @@ export const ContactSection = () => {
                   {t("contact.phone")}
                 </p>
                 <p className="font-display text-xl text-foreground group-hover:text-primary transition-colors truncate">
-                  <span dir="ltr">{CONTACT.phone}</span>
+                  {CONTACT.phone}
                 </p>
               </div>
             </a>
@@ -75,7 +67,7 @@ export const ContactSection = () => {
                   {t("contact.email")}
                 </p>
                 <p className="font-display text-base md:text-xl text-foreground group-hover:text-primary transition-colors truncate">
-                  <span dir="ltr">{CONTACT.email}</span>
+                  {CONTACT.email}
                 </p>
               </div>
             </a>
@@ -95,43 +87,14 @@ export const ContactSection = () => {
 
           <div className="border border-primary/40 overflow-hidden glow-fire min-h-[400px] lg:min-h-full">
             <iframe
-              title={t("contact.mapTitle")}
+              title="ADNEX Showroom — Muscat, Oman"
               src={CONTACT.mapEmbed}
               className="w-full h-full min-h-[400px] grayscale-[40%] contrast-110"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
-
-          <div className="lg:col-span-2 flex flex-wrap items-center justify-center gap-3 pt-2">
-            {SOCIALS.map((s) => {
-              const Icon = socialIcon(s.id);
-              return (
-                <a
-                  key={s.id}
-                  href={s.url}
-                  target="_blank"
-                  rel="me noopener noreferrer"
-                  aria-label={`ADNEX on ${s.label}`}
-                  title={s.label}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-muted-foreground hover:border-primary hover:text-primary transition-all"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              );
-            })}
-            <a
-              href={waLink(t("common.whatsappGeneric"))}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat with ADNEX on WhatsApp"
-              className="inline-flex h-11 items-center gap-2 rounded-full border border-primary px-4 text-xs font-display uppercase tracking-widest text-primary hover:bg-primary hover:text-primary-foreground transition-all"
-            >
-              <MessageCircle className="h-4 w-4" /> WhatsApp
-            </a>
-          </div>
         </div>
-
       </div>
     </section>
   );

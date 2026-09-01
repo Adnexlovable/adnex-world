@@ -73,7 +73,6 @@ export type Database = {
           published: boolean
           slug: string
           specs: Json
-          status: string
           title: string
           updated_at: string
           variants: Json
@@ -97,7 +96,6 @@ export type Database = {
           published?: boolean
           slug: string
           specs?: Json
-          status?: string
           title: string
           updated_at?: string
           variants?: Json
@@ -121,152 +119,11 @@ export type Database = {
           published?: boolean
           slug?: string
           specs?: Json
-          status?: string
           title?: string
           updated_at?: string
           variants?: Json
         }
         Relationships: []
-      }
-      category_clicks: {
-        Row: {
-          category_id: string
-          category_name: string
-          created_at: string
-          id: string
-          source_path: string | null
-        }
-        Insert: {
-          category_id: string
-          category_name: string
-          created_at?: string
-          id?: string
-          source_path?: string | null
-        }
-        Update: {
-          category_id?: string
-          category_name?: string
-          created_at?: string
-          id?: string
-          source_path?: string | null
-        }
-        Relationships: []
-      }
-      leads: {
-        Row: {
-          company: string | null
-          created_at: string
-          email: string
-          id: string
-          name: string
-          phone: string
-          source_path: string | null
-          subject: string | null
-          updated_at: string
-        }
-        Insert: {
-          company?: string | null
-          created_at?: string
-          email: string
-          id?: string
-          name: string
-          phone: string
-          source_path?: string | null
-          subject?: string | null
-          updated_at?: string
-        }
-        Update: {
-          company?: string | null
-          created_at?: string
-          email?: string
-          id?: string
-          name?: string
-          phone?: string
-          source_path?: string | null
-          subject?: string | null
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      partner_leads: {
-        Row: {
-          company: string
-          corporate_title: string | null
-          country: string
-          created_at: string
-          email: string
-          full_name: string
-          id: string
-          linkedin_url: string | null
-          message: string | null
-          source_path: string | null
-          vertical: string
-          whatsapp: string
-        }
-        Insert: {
-          company: string
-          corporate_title?: string | null
-          country: string
-          created_at?: string
-          email: string
-          full_name: string
-          id?: string
-          linkedin_url?: string | null
-          message?: string | null
-          source_path?: string | null
-          vertical: string
-          whatsapp: string
-        }
-        Update: {
-          company?: string
-          corporate_title?: string | null
-          country?: string
-          created_at?: string
-          email?: string
-          full_name?: string
-          id?: string
-          linkedin_url?: string | null
-          message?: string | null
-          source_path?: string | null
-          vertical?: string
-          whatsapp?: string
-        }
-        Relationships: []
-      }
-      product_revisions: {
-        Row: {
-          created_at: string
-          created_by: string | null
-          id: string
-          note: string | null
-          product_id: string
-          snapshot: Json
-        }
-        Insert: {
-          created_at?: string
-          created_by?: string | null
-          id?: string
-          note?: string | null
-          product_id: string
-          snapshot: Json
-        }
-        Update: {
-          created_at?: string
-          created_by?: string | null
-          id?: string
-          note?: string | null
-          product_id?: string
-          snapshot?: Json
-        }
-        Relationships: [
-          {
-            foreignKeyName: "product_revisions_product_id_fkey"
-            columns: ["product_id"]
-            isOneToOne: false
-            referencedRelation: "admin_products"
-            referencedColumns: ["id"]
-          },
-        ]
       }
       profiles: {
         Row: {
@@ -286,36 +143,6 @@ export type Database = {
           display_name?: string | null
           email?: string | null
           id?: string
-        }
-        Relationships: []
-      }
-      reviews: {
-        Row: {
-          body: string
-          company: string | null
-          created_at: string
-          id: string
-          name: string
-          published: boolean
-          rating: number
-        }
-        Insert: {
-          body: string
-          company?: string | null
-          created_at?: string
-          id?: string
-          name: string
-          published?: boolean
-          rating: number
-        }
-        Update: {
-          body?: string
-          company?: string | null
-          created_at?: string
-          id?: string
-          name?: string
-          published?: boolean
-          rating?: number
         }
         Relationships: []
       }
@@ -352,7 +179,6 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_published_product_image: { Args: { _path: string }; Returns: boolean }
     }
     Enums: {
       app_role: "super_admin" | "admin" | "user"

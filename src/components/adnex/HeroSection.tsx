@@ -52,7 +52,7 @@ export const HeroSection = () => {
       >
         <img
           src={heroBg}
-          alt={t("hero.imageAlt")}
+          alt="ADNEX premium machinery and automotive display"
           className="h-full w-full object-cover object-center opacity-90"
           loading="eager"
           fetchPriority="high"
@@ -75,10 +75,9 @@ export const HeroSection = () => {
           opacity: prefersReducedMotion ? 1 : 0.95,
           backgroundImage: [
             "radial-gradient(ellipse at center, transparent 35%, hsl(var(--background)/0.40) 95%)",
-            "radial-gradient(circle at 92% 90%, hsl(16 100% 62% / 0.62), transparent 50%)",
-            "radial-gradient(circle at 8% 95%, hsl(350 90% 55% / 0.58), transparent 50%)",
-            "radial-gradient(circle at 50% 115%, hsl(22 100% 64% / 0.78), transparent 62%)",
-            "radial-gradient(circle at 50% 0%, hsl(18 95% 58% / 0.22), transparent 55%)",
+            "radial-gradient(circle at 92% 90%, hsl(18 100% 65% / 0.55), transparent 50%)",
+            "radial-gradient(circle at 8% 95%, hsl(340 85% 58% / 0.55), transparent 50%)",
+            "radial-gradient(circle at 50% 115%, hsl(28 100% 62% / 0.70), transparent 65%)",
           ].join(", "),
         }}
       />
@@ -86,16 +85,16 @@ export const HeroSection = () => {
       {/* Floating sunset sparks */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
         {[
-          { top: "18%", left: "12%", size: 4, delay: 0, color: "hsl(18 100% 64%)" },
-          { top: "62%", left: "8%", size: 5, delay: 1.4, color: "hsl(350 92% 58%)" },
-          { top: "82%", left: "28%", size: 3, delay: 0.7, color: "hsl(24 100% 66%)" },
-          { top: "14%", left: "78%", size: 4, delay: 2.1, color: "hsl(20 100% 65%)" },
-          { top: "70%", left: "84%", size: 5, delay: 0.4, color: "hsl(352 88% 60%)" },
-          { top: "38%", left: "60%", size: 3, delay: 1.8, color: "hsl(30 100% 70%)" },
-          { top: "88%", left: "55%", size: 6, delay: 1.1, color: "hsl(14 100% 56%)" },
-          { top: "8%", left: "48%", size: 3, delay: 2.4, color: "hsl(22 100% 72%)" },
-          { top: "48%", left: "92%", size: 4, delay: 0.9, color: "hsl(16 100% 62%)" },
-          { top: "30%", left: "32%", size: 3, delay: 1.6, color: "hsl(28 100% 66%)" },
+          { top: "18%", left: "12%", size: 4, delay: 0, color: "hsl(20 100% 65%)" },
+          { top: "62%", left: "8%", size: 5, delay: 1.4, color: "hsl(340 90% 60%)" },
+          { top: "82%", left: "28%", size: 3, delay: 0.7, color: "hsl(30 100% 70%)" },
+          { top: "14%", left: "78%", size: 4, delay: 2.1, color: "hsl(25 100% 68%)" },
+          { top: "70%", left: "84%", size: 5, delay: 0.4, color: "hsl(350 85% 62%)" },
+          { top: "38%", left: "60%", size: 3, delay: 1.8, color: "hsl(45 100% 72%)" },
+          { top: "88%", left: "55%", size: 6, delay: 1.1, color: "hsl(15 95% 58%)" },
+          { top: "8%", left: "48%", size: 3, delay: 2.4, color: "hsl(28 100% 75%)" },
+          { top: "48%", left: "92%", size: 4, delay: 0.9, color: "hsl(22 100% 65%)" },
+          { top: "30%", left: "32%", size: 3, delay: 1.6, color: "hsl(35 100% 68%)" },
         ].map((s, i) => (
           <motion.span
             key={i}
@@ -154,13 +153,13 @@ export const HeroSection = () => {
             href="#selection"
             className="bg-gradient-fire px-6 py-3.5 text-xs font-display uppercase tracking-[0.2em] text-primary-foreground shadow-fire transition-all hover:shadow-fire sm:px-8 sm:py-4 sm:text-sm sm:tracking-[0.24em] sm:min-w-60"
           >
-            {t("hero.cta1")}
+            Request a Quote
           </a>
           <a
             href="#machinery"
             className="border-2 border-foreground/35 bg-background/10 px-6 py-3.5 text-xs font-display uppercase tracking-[0.2em] text-foreground backdrop-blur-sm transition-all hover:border-primary hover:text-primary sm:px-8 sm:py-4 sm:text-sm sm:tracking-[0.24em] sm:min-w-60"
           >
-            {t("hero.cta2")}
+            Explore Products
           </a>
         </motion.div>
       </div>
@@ -171,7 +170,7 @@ export const HeroSection = () => {
         animate={prefersReducedMotion ? undefined : { opacity: 1, y: [0, 8, 0] }}
         transition={prefersReducedMotion ? undefined : { opacity: { duration: 0.8, delay: 0.5 }, y: { repeat: Infinity, duration: 1.8 } }}
         className="absolute bottom-5 left-1/2 z-20 -translate-x-1/2 text-primary sm:bottom-8"
-        aria-label={t("hero.scroll")}
+        aria-label="Scroll to about section"
       >
         <ChevronDown className="h-7 w-7 sm:h-8 sm:w-8" />
       </motion.a>

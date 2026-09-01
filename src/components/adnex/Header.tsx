@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react";
-import { Menu, X, MessageCircle } from "lucide-react";
+import { ShoppingBag, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Link } from "react-router-dom";
-import { waLink } from "@/lib/contact";
 
-export const Header = () => {
+interface HeaderProps {
+  cartCount: number;
+  pulse: boolean;
+}
+
+export const Header = ({ cartCount, pulse }: HeaderProps) => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { t, lang, setLang } = useLanguage();
@@ -15,7 +19,7 @@ export const Header = () => {
     { href: "/#about", label: t("nav.about") },
     { href: "/#machinery", label: t("nav.machinery") },
     { href: "/#cars", label: t("nav.cars") },
-    { href: "/#spare-parts", label: t("nav.spareParts") },
+    { href: "/#accessories", label: t("nav.accessories") },
     { href: "/#investment", label: t("nav.investment") },
     { href: "/#testimonials", label: t("nav.testimonials") },
     { href: "/#contact", label: t("nav.contact") },
@@ -50,22 +54,13 @@ export const Header = () => {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-md transition-all duration-300",
-        // iOS PWA standalone: keep the bar clear of the status bar / dynamic
-        // island. Safe-area inset is added on top of the normal padding.
-        "pt-[env(safe-area-inset-top,0px)]",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
         scrolled
-          ? "bg-neutral-950/95 border-primary/60"
-          : "bg-neutral-950/70 border-neutral-800/60"
+          ? "bg-background/95 backdrop-blur-lg border-primary/60 py-3"
+          : "bg-transparent border-transparent py-5"
       )}
     >
-      <div
-        className={cn(
-          "max-w-7xl mx-auto px-6 flex items-center justify-between transition-all duration-300",
-          scrolled ? "py-3" : "py-4"
-        )}
-      >
-
+      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         <Link to="/" className="font-display text-3xl tracking-[0.3em] text-gradient-fire">
           ADNEX
         </Link>
@@ -83,18 +78,19 @@ export const Header = () => {
           <button
             onClick={() => setLang(lang === "en" ? "ar" : "en")}
             className="font-display text-xs uppercase tracking-wider px-2 py-1 border border-primary/60 text-primary hover:bg-primary hover:text-primary-foreground transition-all"
-            aria-label={t("nav.toggleLanguage")}
+            aria-label="Toggle language"
           >
             {lang === "en" ? "العربية" : "EN"}
           </button>
           <a
-            href={waLink(t("common.whatsappGeneric"))}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 border border-primary text-primary font-display text-xs uppercase tracking-wider hover:bg-primary hover:text-primary-foreground transition-all"
+            href="/#selection"
+            className={cn(
+              "flex items-center gap-2 px-4 py-2 border border-primary text-primary font-display text-xs uppercase tracking-wider hover:bg-primary hover:text-primary-foreground transition-all",
+              pulse && "animate-pulse"
+            )}
           >
-            <MessageCircle className="h-4 w-4" />
-            {t("nav.enquire")}
+            <ShoppingBag className="h-4 w-4" />
+            {t("nav.selection")} ({cartCount})
           </a>
         </nav>
 
@@ -102,14 +98,14 @@ export const Header = () => {
           <button
             onClick={() => setLang(lang === "en" ? "ar" : "en")}
             className="font-display text-xs uppercase px-2 py-1 border border-primary/60 text-primary"
-            aria-label={t("nav.toggleLanguage")}
+            aria-label="Toggle language"
           >
             {lang === "en" ? "ع" : "EN"}
           </button>
           <button
             className="text-foreground"
             onClick={() => setOpen(!open)}
-            aria-label={t("nav.toggleMenu")}
+            aria-label="Toggle menu"
           >
             {open ? <X /> : <Menu />}
           </button>
@@ -130,13 +126,11 @@ export const Header = () => {
               </a>
             ))}
             <a
-              href={waLink(t("common.whatsappGeneric"))}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/#selection"
               onClick={() => setOpen(false)}
               className="flex items-center gap-2 font-display text-sm uppercase text-primary"
             >
-              <MessageCircle className="h-4 w-4" /> {t("nav.enquireWhatsApp")}
+              <ShoppingBag className="h-4 w-4" /> {t("nav.selection")} ({cartCount})
             </a>
           </nav>
         </div>
