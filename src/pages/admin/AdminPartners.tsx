@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Loader2, Linkedin, Mail, Phone, RefreshCw, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -35,6 +36,7 @@ export default function AdminPartners() {
   const [rows, setRows] = useState<PartnerLead[]>([]);
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState("");
+  const [filter, setFilter] = useState<string>("all");
 
   const load = async () => {
     setLoading(true);
@@ -56,14 +58,22 @@ export default function AdminPartners() {
     setRows((r) => r.filter((x) => x.id !== id));
   };
 
+  /** Persist a pipeline change immediately, with optimistic UI. */
+  const patch = async (id: string, values: Partial<PartnerLead>) => {
+    setRows((r) => r.map((x) => (x.id === id ? { ...x, ...values } : x)));
+    const { error } = await supabase.from("partner_leads").update(values).eq("id", id);
+    if (error) toast.error("Could not save — please try again");
+  };
+
   const term = q.trim().toLowerCase();
-  const list = term
+  const searched = term
     ? rows.filter((r) =>
         [r.full_name, r.company, r.country, r.email, r.vertical]
           .filter(Boolean)
           .some((v) => String(v).toLowerCase().includes(term)),
       )
     : rows;
+  const list = filter === "all" ? searched : searched.filter((r) => r.follow_up_status === filter);
 
   return (
     <div className="space-y-6">
