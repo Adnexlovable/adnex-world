@@ -195,11 +195,14 @@ export type Database = {
           country: string
           created_at: string
           email: string
+          follow_up_note: string | null
+          follow_up_status: string
           full_name: string
           id: string
           linkedin_url: string | null
           message: string | null
           source_path: string | null
+          updated_at: string
           vertical: string
           whatsapp: string
         }
@@ -209,11 +212,14 @@ export type Database = {
           country: string
           created_at?: string
           email: string
+          follow_up_note?: string | null
+          follow_up_status?: string
           full_name: string
           id?: string
           linkedin_url?: string | null
           message?: string | null
           source_path?: string | null
+          updated_at?: string
           vertical: string
           whatsapp: string
         }
@@ -223,11 +229,14 @@ export type Database = {
           country?: string
           created_at?: string
           email?: string
+          follow_up_note?: string | null
+          follow_up_status?: string
           full_name?: string
           id?: string
           linkedin_url?: string | null
           message?: string | null
           source_path?: string | null
+          updated_at?: string
           vertical?: string
           whatsapp?: string
         }
