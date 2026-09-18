@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Loader2, Linkedin, Mail, Phone, RefreshCw, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,12 +18,25 @@ interface PartnerLead {
   vertical: string;
   message: string | null;
   created_at: string;
+  follow_up_status: string;
+  follow_up_note: string | null;
 }
+
+/** Sales pipeline stages for each institutional application. */
+const STATUSES = [
+  { id: "new", label: "New", tone: "border-orange-500/50 text-orange-400" },
+  { id: "contacted", label: "Contacted", tone: "border-amber-500/50 text-amber-400" },
+  { id: "qualified", label: "Qualified", tone: "border-sky-500/50 text-sky-400" },
+  { id: "negotiating", label: "Negotiating", tone: "border-violet-500/50 text-violet-400" },
+  { id: "won", label: "Won", tone: "border-emerald-500/50 text-emerald-400" },
+  { id: "lost", label: "Lost", tone: "border-neutral-600 text-muted-foreground" },
+] as const;
 
 export default function AdminPartners() {
   const [rows, setRows] = useState<PartnerLead[]>([]);
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState("");
+  const [filter, setFilter] = useState<string>("all");
 
   const load = async () => {
     setLoading(true);
@@ -44,14 +58,22 @@ export default function AdminPartners() {
     setRows((r) => r.filter((x) => x.id !== id));
   };
 
+  /** Persist a pipeline change immediately, with optimistic UI. */
+  const patch = async (id: string, values: Partial<PartnerLead>) => {
+    setRows((r) => r.map((x) => (x.id === id ? { ...x, ...values } : x)));
+    const { error } = await supabase.from("partner_leads").update(values).eq("id", id);
+    if (error) toast.error("Could not save — please try again");
+  };
+
   const term = q.trim().toLowerCase();
-  const list = term
+  const searched = term
     ? rows.filter((r) =>
         [r.full_name, r.company, r.country, r.email, r.vertical]
           .filter(Boolean)
           .some((v) => String(v).toLowerCase().includes(term)),
       )
     : rows;
+  const list = filter === "all" ? searched : searched.filter((r) => r.follow_up_status === filter);
 
   return (
     <div className="space-y-6">
@@ -74,6 +96,27 @@ export default function AdminPartners() {
           </Button>
         </div>
       </header>
+
+      <div className="flex flex-wrap gap-2">
+        {[{ id: "all", label: "All" }, ...STATUSES].map((s) => {
+          const count =
+            s.id === "all" ? searched.length : searched.filter((r) => r.follow_up_status === s.id).length;
+          return (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => setFilter(s.id)}
+              className={`rounded-full border px-3 py-1 text-xs transition ${
+                filter === s.id
+                  ? "border-primary text-primary bg-primary/10"
+                  : "border-border text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {s.label} ({count})
+            </button>
+          );
+        })}
+      </div>
 
       {loading ? (
         <div className="flex justify-center py-16">

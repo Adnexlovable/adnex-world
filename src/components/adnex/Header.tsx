@@ -17,6 +17,7 @@ export const Header = () => {
     { href: "/#cars", label: t("nav.cars") },
     { href: "/#spare-parts", label: t("nav.spareParts") },
     { href: "/#investment", label: t("nav.investment") },
+    { href: "/invest/vision-2040", label: "Vision 2040" },
     { href: "/#testimonials", label: t("nav.testimonials") },
     { href: "/#contact", label: t("nav.contact") },
   ];
