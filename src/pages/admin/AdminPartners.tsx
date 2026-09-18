@@ -17,7 +17,19 @@ interface PartnerLead {
   vertical: string;
   message: string | null;
   created_at: string;
+  follow_up_status: string;
+  follow_up_note: string | null;
 }
+
+/** Sales pipeline stages for each institutional application. */
+const STATUSES = [
+  { id: "new", label: "New", tone: "border-orange-500/50 text-orange-400" },
+  { id: "contacted", label: "Contacted", tone: "border-amber-500/50 text-amber-400" },
+  { id: "qualified", label: "Qualified", tone: "border-sky-500/50 text-sky-400" },
+  { id: "negotiating", label: "Negotiating", tone: "border-violet-500/50 text-violet-400" },
+  { id: "won", label: "Won", tone: "border-emerald-500/50 text-emerald-400" },
+  { id: "lost", label: "Lost", tone: "border-neutral-600 text-muted-foreground" },
+] as const;
 
 export default function AdminPartners() {
   const [rows, setRows] = useState<PartnerLead[]>([]);
