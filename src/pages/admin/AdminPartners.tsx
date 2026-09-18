@@ -97,6 +97,27 @@ export default function AdminPartners() {
         </div>
       </header>
 
+      <div className="flex flex-wrap gap-2">
+        {[{ id: "all", label: "All" }, ...STATUSES].map((s) => {
+          const count =
+            s.id === "all" ? searched.length : searched.filter((r) => r.follow_up_status === s.id).length;
+          return (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => setFilter(s.id)}
+              className={`rounded-full border px-3 py-1 text-xs transition ${
+                filter === s.id
+                  ? "border-primary text-primary bg-primary/10"
+                  : "border-border text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {s.label} ({count})
+            </button>
+          );
+        })}
+      </div>
+
       {loading ? (
         <div className="flex justify-center py-16">
           <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
