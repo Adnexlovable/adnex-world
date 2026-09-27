@@ -9,7 +9,7 @@ import { StoredImage } from "@/components/admin/StoredImage";
 import { removeStoredImages } from "@/lib/productImages";
 import { toast } from "sonner";
 
-import { Plus, Pencil, Trash2, Loader2, Search, ImageOff } from "lucide-react";
+import { Plus, Pencil, Trash2, Loader2, Search, ImageOff, LayoutGrid, List } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -37,6 +37,7 @@ export default function AdminProducts({ kind }: Props) {
     "all",
   );
 
+  const [view, setView] = useState<"site" | "list">("site");
   const [delId, setDelId] = useState<string | null>(null);
   const [params, setParams] = useSearchParams();
 
@@ -134,7 +135,17 @@ export default function AdminProducts({ kind }: Props) {
         />
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="flex rounded-full border border-border p-0.5 mr-1">
+          <button type="button" onClick={() => setView("site")} aria-label="Website view"
+            className={`rounded-full px-3 py-1 text-xs flex items-center gap-1 ${view === "site" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}>
+            <LayoutGrid className="h-3 w-3" /> Website view
+          </button>
+          <button type="button" onClick={() => setView("list")} aria-label="List view"
+            className={`rounded-full px-3 py-1 text-xs flex items-center gap-1 ${view === "list" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}>
+            <List className="h-3 w-3" /> List
+          </button>
+        </div>
         {(["all", "draft", "in_review", "published"] as const).map((s) => (
           <button
             key={s}
@@ -161,6 +172,41 @@ export default function AdminProducts({ kind }: Props) {
             No items yet. Click <strong>Add</strong> to create one.
           </CardContent>
         </Card>
+      ) : view === "site" ? (
+        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {filtered.map((r) => (
+            <article key={r.id} className="group relative overflow-hidden rounded-2xl border border-border bg-card shadow-lg">
+              <div className="relative aspect-[4/3] bg-muted">
+                {r.images?.[0] ? (
+                  <StoredImage value={r.images[0]} alt={r.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center"><ImageOff className="h-10 w-10 text-muted-foreground" /></div>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
+                <span className={`absolute top-3 left-3 rounded-full px-2.5 py-1 text-[11px] font-semibold backdrop-blur ${STATUS_META[statusOf(r)].cls}`}>
+                  {STATUS_META[statusOf(r)].label}
+                </span>
+                <div className="absolute top-3 right-3 flex gap-1">
+                  <Button size="icon" variant="secondary" className="h-8 w-8" onClick={() => setEditing(r)} aria-label="Edit">
+                    <Pencil className="h-4 w-4" />
+                  </Button>
+                  <Button size="icon" variant="secondary" className="h-8 w-8" onClick={() => setDelId(r.id!)} aria-label="Delete">
+                    <Trash2 className="h-4 w-4 text-destructive" />
+                  </Button>
+                </div>
+                <div className="absolute bottom-0 inset-x-0 p-4">
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-primary">{r.category || label}</p>
+                  <h3 className="font-display text-xl uppercase tracking-wide leading-tight line-clamp-2">{r.title}</h3>
+                  <p className="text-xs text-muted-foreground truncate">{[r.brand, r.model].filter(Boolean).join(" · ")}</p>
+                </div>
+              </div>
+              <div className="flex items-center justify-between px-4 py-3 border-t border-border">
+                <span className="text-sm font-semibold text-primary">{r.price != null ? `OMR ${r.price}` : "Price on request"}</span>
+                <span className="text-xs text-muted-foreground">{r.images?.length ?? 0} photos</span>
+              </div>
+            </article>
+          ))}
+        </div>
       ) : (
         <div className="grid gap-3">
           {filtered.map((r) => (
