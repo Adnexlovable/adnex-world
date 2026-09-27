@@ -4,6 +4,7 @@ import { ArrowLeft, ChevronRight, Loader2 } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
 import { Footer } from "@/components/adnex/Footer";
 import { Seo } from "@/components/Seo";
+import { useSeoOverrides } from "@/hooks/useSeoSettings";
 import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
 import { EnquireButton } from "@/components/adnex/EnquireButton";
 import { ShowcaseGallery } from "@/components/adnex/ShowcaseGallery";
@@ -17,6 +18,7 @@ import NotFound from "./NotFound";
 const ShowcaseDetail = () => {
   const { t } = useLanguage();
   const { slug } = useParams<{ slug: string }>();
+  const seoO = useSeoOverrides(slug ? `product:${slug}` : undefined);
   const staticListing = slug ? getShowcaseListing(slug) : undefined;
 
   const [dbListing, setDbListing] = useState<ShowcaseListing | null>(null);
@@ -101,10 +103,12 @@ const ShowcaseDetail = () => {
   return (
     <div className="min-h-screen text-foreground overflow-x-hidden">
       <Seo
-        title={`${listing.title} | ADNEX Oman`.slice(0, 60)}
-        description={(listing.description || listing.title).slice(0, 155)}
+        title={seoO.title || `${listing.title} | ADNEX Oman`.slice(0, 60)}
+        description={seoO.description || (listing.description || listing.title).slice(0, 155)}
+        ogTitle={seoO.og_title}
+        ogDescription={seoO.og_description}
         path={listingPath(listing)}
-        image={listing.gallery[0]?.src}
+        image={seoO.image_url || listing.gallery[0]?.src}
         jsonLd={[
           {
             "@context": "https://schema.org",

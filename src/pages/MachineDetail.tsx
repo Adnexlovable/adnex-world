@@ -6,6 +6,7 @@ import { waLink } from "@/lib/contact";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Header } from "@/components/adnex/Header";
 import { Seo } from "@/components/Seo";
+import { useSeoOverrides } from "@/hooks/useSeoSettings";
 import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
 import { Footer } from "@/components/adnex/Footer";
 import { EnquireButton } from "@/components/adnex/EnquireButton";
@@ -14,6 +15,7 @@ export const MachineDetail = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
   const { t } = useLanguage();
+  const seoO = useSeoOverrides(slug ? `product:${slug}` : undefined);
   const machine = slug ? getMachine(slug) : undefined;
 
   if (!machine) {
@@ -33,8 +35,11 @@ export const MachineDetail = () => {
   return (
     <div className="min-h-screen text-foreground">
       <Seo
-        title={`${machine.title} | ADNEX Oman`.slice(0, 60)}
-        description={machine.description.slice(0, 155)}
+        title={seoO.title || `${machine.title} | ADNEX Oman`.slice(0, 60)}
+        description={seoO.description || machine.description.slice(0, 155)}
+        ogTitle={seoO.og_title}
+        ogDescription={seoO.og_description}
+        image={seoO.image_url || undefined}
         path={`/machinery/${machine.slug}`}
         jsonLd={{
           "@context": "https://schema.org",
