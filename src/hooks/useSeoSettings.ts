@@ -42,3 +42,27 @@ export function useSeoSettings(id: string, fallback: SeoSettings) {
 
   return settings;
 }
+
+/** Raw admin overrides for a page key (empty strings mean "use page default"). */
+export function useSeoOverrides(id: string | undefined) {
+  const [o, setO] = useState<Partial<SeoSettings>>({});
+  useEffect(() => {
+    if (!id) return;
+    let active = true;
+    supabase
+      .from("seo_settings")
+      .select("title, description, og_title, og_description, image_url")
+      .eq("id", id)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (!active) return;
+        const clean: Partial<SeoSettings> = {};
+        if (data) for (const [k, v] of Object.entries(data)) if (v) (clean as any)[k] = v;
+        setO(clean);
+      });
+    return () => {
+      active = false;
+    };
+  }, [id]);
+  return o;
+}

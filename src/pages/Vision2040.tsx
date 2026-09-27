@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Calculator, Landmark, LineChart, ShieldCheck, TrendingUp } from "lucide-react";
 import { Seo } from "@/components/Seo";
+import { useSeoOverrides } from "@/hooks/useSeoSettings";
 import { Button } from "@/components/ui/button";
 import { PartnershipDialog } from "@/components/adnex/PartnershipDialog";
 
@@ -60,6 +61,7 @@ interface Projection {
 }
 
 const Vision2040 = () => {
+  const seoO = useSeoOverrides("vision-2040");
   const [assetId, setAssetId] = useState<string>(ASSETS[0].id);
   const [units, setUnits] = useState(2);
   const [termMonths, setTermMonths] = useState<number>(24);
@@ -126,10 +128,12 @@ const Vision2040 = () => {
   return (
     <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-10 min-h-screen overflow-x-hidden">
       <Seo
-        title="Vision 2040 Machinery Investment Oman | ROI Calculator | ADNEX"
-        description="Model asset-backed returns on Oman Vision 2040 heavy machinery leasing. Compare 12, 24 and 36-month lease terms, net monthly income, payback and residual value with the ADNEX ROI calculator."
+        ogTitle={seoO.og_title}
+        ogDescription={seoO.og_description}
+        title={seoO.title || "Vision 2040 Machinery Investment Oman | ROI Calculator | ADNEX"}
+        description={seoO.description || "Model asset-backed returns on Oman Vision 2040 heavy machinery leasing. Compare 12, 24 and 36-month lease terms, net monthly income, payback and residual value with the ADNEX ROI calculator."}
         path="/invest/vision-2040"
-        image="/og-investment.jpg"
+        image={seoO.image_url || "/og-investment.jpg"}
         jsonLd={jsonLd}
       />
 
