@@ -15,10 +15,14 @@ import {
   type PartnerInput,
 } from "@/lib/partnerLeads";
 
+export const DECK_URL = "/adnex-investment-deck.pdf";
+
 interface Props {
   vertical: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** "deck" gates the investment deck download behind the same vetted application. */
+  mode?: "apply" | "deck";
 }
 
 const blank = (vertical: string): PartnerInput => ({
@@ -36,7 +40,7 @@ const blank = (vertical: string): PartnerInput => ({
 const fieldClass =
   "h-11 w-full rounded-md border border-neutral-700 bg-neutral-900 px-3 text-sm text-foreground";
 
-export function PartnershipDialog({ vertical, open, onOpenChange }: Props) {
+export function PartnershipDialog({ vertical, open, onOpenChange, mode = "apply" }: Props) {
   const [form, setForm] = useState<PartnerInput>(() => blank(vertical));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -59,7 +63,8 @@ export function PartnershipDialog({ vertical, open, onOpenChange }: Props) {
     setBusy(true);
     try {
       await submitPartnerApplication(parsed.data);
-      toast.success("Application received — opening WhatsApp");
+      toast.success(mode === "deck" ? "Application received — your deck is downloading" : "Application received — opening WhatsApp");
+      if (mode === "deck") window.open(DECK_URL, "_blank", "noopener,noreferrer");
       window.open(waLink(partnerWhatsAppMessage(parsed.data)), "_blank", "noopener,noreferrer");
       onOpenChange(false);
       setForm(blank(vertical));
@@ -83,10 +88,12 @@ export function PartnershipDialog({ vertical, open, onOpenChange }: Props) {
           <div className="flex items-start justify-between gap-4 border-b border-neutral-800 px-5 py-4">
             <div>
               <h3 className="font-display text-lg uppercase tracking-wider text-orange-400">
-                Apply for Partnership
+                {mode === "deck" ? "Download Investment Deck" : "Apply for Partnership"}
               </h3>
               <p className="mt-1 text-xs text-muted-foreground">
-                Institutional vetting — {vertical}
+                {mode === "deck"
+                  ? "Register once — the deck opens immediately after submission"
+                  : `Institutional vetting — ${vertical}`}
               </p>
             </div>
             <button
@@ -230,7 +237,7 @@ export function PartnershipDialog({ vertical, open, onOpenChange }: Props) {
               ) : (
                 <MessageCircle className="h-4 w-4" />
               )}
-              Submit &amp; open WhatsApp
+              {mode === "deck" ? "Submit & download deck" : "Submit & open WhatsApp"}
             </Button>
           </div>
         </form>

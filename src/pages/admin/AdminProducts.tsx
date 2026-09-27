@@ -134,6 +134,23 @@ export default function AdminProducts({ kind }: Props) {
         />
       </div>
 
+      <div className="flex flex-wrap gap-2">
+        {(["all", "draft", "in_review", "published"] as const).map((s) => (
+          <button
+            key={s}
+            type="button"
+            onClick={() => setStatusFilter(s)}
+            className={`rounded-full border px-3 py-1 text-xs transition ${
+              statusFilter === s
+                ? "border-primary text-primary bg-primary/10"
+                : "border-border text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {s === "all" ? "All" : STATUS_META[s].label} ({counts[s]})
+          </button>
+        ))}
+      </div>
+
       {loading ? (
         <div className="py-12 flex justify-center">
           <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
@@ -162,9 +179,11 @@ export default function AdminProducts({ kind }: Props) {
                   <div className="text-xs text-muted-foreground truncate">
                     {[r.brand, r.model, r.category].filter(Boolean).join(" · ")}
                   </div>
-                  <div className="text-xs mt-0.5">
+                  <div className="text-xs mt-0.5 flex items-center gap-2">
                     {r.price != null && <span className="text-primary font-medium">OMR {r.price}</span>}
-                    {!r.published && <span className="ml-2 text-amber-500">Draft</span>}
+                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${STATUS_META[statusOf(r)].cls}`}>
+                      {STATUS_META[statusOf(r)].label}
+                    </span>
                   </div>
                 </div>
                 <div className="flex gap-1">
