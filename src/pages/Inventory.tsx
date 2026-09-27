@@ -80,6 +80,7 @@ const Inventory = () => {
       <Seo
         title="Inventory | ADNEX — Heavy Machinery, 4x4 & Spare Parts"
         description="Browse ADNEX's live inventory of published heavy machinery, GCC-spec 4x4 vehicles and genuine spare parts, with photos, specifications and direct WhatsApp enquiry."
+        path="/inventory"
       />
       <Header />
 
