@@ -97,6 +97,27 @@ export default function AdminPartners() {
         </div>
       </header>
 
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        {STATUSES.map((s) => {
+          const n = rows.filter((r) => r.follow_up_status === s.id).length;
+          const pct = rows.length ? Math.round((n / rows.length) * 100) : 0;
+          return (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => setFilter(s.id)}
+              className={`rounded-lg border p-3 text-left transition hover:bg-muted/40 ${s.tone}`}
+            >
+              <div className="text-xs uppercase tracking-wider">{s.label}</div>
+              <div className="text-2xl font-bold text-foreground">{n}</div>
+              <div className="mt-2 h-1 rounded bg-muted">
+                <div className="h-1 rounded bg-primary" style={{ width: `${pct}%` }} />
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
       <div className="flex flex-wrap gap-2">
         {[{ id: "all", label: "All" }, ...STATUSES].map((s) => {
           const count =
@@ -182,6 +203,41 @@ export default function AdminPartners() {
                 {r.message && (
                   <p className="text-sm text-muted-foreground border-t pt-2">{r.message}</p>
                 )}
+                <div className="grid gap-2 border-t pt-3 sm:grid-cols-[180px_1fr_auto] sm:items-start">
+                  <select
+                    aria-label="Follow-up stage"
+                    value={r.follow_up_status}
+                    onChange={(e) => patch(r.id, { follow_up_status: e.target.value })}
+                    className="h-9 rounded-md border border-input bg-background px-2 text-sm"
+                  >
+                    {STATUSES.map((s) => (
+                      <option key={s.id} value={s.id}>{s.label}</option>
+                    ))}
+                  </select>
+                  <textarea
+                    aria-label="Follow-up note"
+                    defaultValue={r.follow_up_note ?? ""}
+                    placeholder="Add a follow-up note…"
+                    maxLength={1000}
+                    rows={2}
+                    onBlur={(e) => {
+                      const v = e.target.value.trim() || null;
+                      if (v !== r.follow_up_note) patch(r.id, { follow_up_note: v }).then(() => toast.success("Note saved"));
+                    }}
+                    className="rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  />
+                  <Button asChild size="sm">
+                    <a
+                      href={`https://wa.me/${r.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+                        `Hello ${r.full_name}, thank you for your ${r.vertical} application with ADNEX.`,
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Reply on WhatsApp
+                    </a>
+                  </Button>
+                </div>
                 <p className="text-xs text-muted-foreground">
                   {new Date(r.created_at).toLocaleString()}
                 </p>
