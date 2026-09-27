@@ -1,0 +1,1 @@
+UPDATE public.seo_settings SET og_title = 'ADNEX Oman — Strategic Vision 2040 Machinery Investment & US 4x4 Sourcing Gateway' WHERE id = 'home';
