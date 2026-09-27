@@ -16,14 +16,26 @@ import { Footer } from "@/components/adnex/Footer";
 import { COMPANY, CONTACT, SOCIAL_URLS } from "@/lib/contact";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useMobileParallax } from "@/hooks/useMobileParallax";
+import { useSeoSettings } from "@/hooks/useSeoSettings";
 
+const SEO_FALLBACK = {
+  title: "ADNEX Oman — Vision 2040 Machinery Investment & US 4x4 Sourcing",
+  description:
+    "Deploy capital into asset-backed Oman Vision 2040 heavy equipment leasing and US auction 4x4 vehicle imports. 12+ years GCC trade dominance.",
+  og_title: "ADNEX Oman — Vision 2040 Machinery Investment & US 4x4 Sourcing",
+  og_description:
+    "Deploy capital into asset-backed Oman Vision 2040 heavy equipment leasing and US auction 4x4 vehicle imports. 12+ years GCC trade dominance.",
+  image_url: "/og-investment.jpg",
+};
 
 const Index = () => {
   const { t } = useLanguage();
   const location = useLocation();
+  const seo = useSeoSettings("home", SEO_FALLBACK);
 
   // Smooth, JS-driven parallax on mobile (iOS ignores background-attachment: fixed).
   useMobileParallax();
+
 
   useEffect(() => {
     if (location.hash) {
@@ -36,10 +48,13 @@ const Index = () => {
   return (
     <div className="min-h-screen text-foreground">
       <Seo
-        title="ADNEX Oman — Vision 2040 Machinery Investment & US 4x4 Sourcing"
-        description="Deploy capital into asset-backed Oman Vision 2040 heavy equipment leasing and US auction 4x4 vehicle imports. 12+ years GCC trade dominance."
+        title={seo.title}
+        description={seo.description}
+        ogTitle={seo.og_title}
+        ogDescription={seo.og_description}
         path="/"
-        image="/og-investment.jpg"
+        image={seo.image_url}
+
         jsonLd={[
           {
             "@context": "https://schema.org",
