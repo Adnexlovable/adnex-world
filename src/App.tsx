@@ -11,6 +11,7 @@ import BrandDetail from "./pages/BrandDetail.tsx";
 import MachineryBrandDetail from "./pages/MachineryBrandDetail.tsx";
 import ShowcaseDetail from "./pages/ShowcaseDetail.tsx";
 import Vision2040 from "./pages/Vision2040.tsx";
+import Inventory from "./pages/Inventory.tsx";
 import PageLayout from "./components/layout/PageLayout";
 import Auth from "./pages/Auth.tsx";
 import ResetPassword from "./pages/ResetPassword.tsx";
