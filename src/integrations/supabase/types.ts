@@ -328,6 +328,36 @@ export type Database = {
         }
         Relationships: []
       }
+      seo_settings: {
+        Row: {
+          description: string
+          id: string
+          image_url: string
+          og_description: string
+          og_title: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          description?: string
+          id: string
+          image_url?: string
+          og_description?: string
+          og_title?: string
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          description?: string
+          id?: string
+          image_url?: string
+          og_description?: string
+          og_title?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
