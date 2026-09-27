@@ -131,6 +131,7 @@ export const InvestmentSection = () => {
   const { t } = useLanguage();
   const [activeId, setActiveId] = useState(TABS[0].id);
   const [applyFor, setApplyFor] = useState<string | null>(null);
+  const [deckFor, setDeckFor] = useState<string | null>(null);
 
   const active = TABS.find((tab) => tab.id === activeId) ?? TABS[0];
 
@@ -212,13 +213,22 @@ export const InvestmentSection = () => {
               ))}
             </div>
 
-            <button
-              type="button"
-              onClick={() => setApplyFor(active.vertical)}
-              className="mt-10 w-full flex items-center justify-center gap-2 bg-gradient-fire text-primary-foreground py-4 rounded-lg font-display text-xs md:text-sm uppercase tracking-[0.2em] hover:shadow-fire transition-all"
-            >
-              Apply for Partnership
-            </button>
+            <div className="mt-10 grid gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={() => setApplyFor(active.vertical)}
+                className="flex items-center justify-center gap-2 bg-gradient-fire text-primary-foreground py-4 rounded-lg font-display text-xs md:text-sm uppercase tracking-[0.2em] hover:shadow-fire transition-all"
+              >
+                Apply for Partnership
+              </button>
+              <button
+                type="button"
+                onClick={() => setDeckFor(active.vertical)}
+                className="flex items-center justify-center gap-2 border border-orange-500/50 text-orange-400 py-4 rounded-lg font-display text-xs md:text-sm uppercase tracking-[0.2em] hover:bg-orange-500/10 transition-all"
+              >
+                Download Investment Deck
+              </button>
+            </div>
             <p className="mt-3 text-center text-[11px] text-muted-foreground">
               Applications are reviewed by the ADNEX partnerships desk in Muscat, typically within
               one business day.
@@ -231,6 +241,12 @@ export const InvestmentSection = () => {
         vertical={applyFor ?? TABS[0].vertical}
         open={!!applyFor}
         onOpenChange={(o) => !o && setApplyFor(null)}
+      />
+      <PartnershipDialog
+        mode="deck"
+        vertical={deckFor ?? TABS[0].vertical}
+        open={!!deckFor}
+        onOpenChange={(o) => !o && setDeckFor(null)}
       />
     </section>
   );
