@@ -15,10 +15,14 @@ import {
   type PartnerInput,
 } from "@/lib/partnerLeads";
 
+export const DECK_URL = "/adnex-investment-deck.pdf";
+
 interface Props {
   vertical: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** "deck" gates the investment deck download behind the same vetted application. */
+  mode?: "apply" | "deck";
 }
 
 const blank = (vertical: string): PartnerInput => ({
@@ -36,7 +40,7 @@ const blank = (vertical: string): PartnerInput => ({
 const fieldClass =
   "h-11 w-full rounded-md border border-neutral-700 bg-neutral-900 px-3 text-sm text-foreground";
 
-export function PartnershipDialog({ vertical, open, onOpenChange }: Props) {
+export function PartnershipDialog({ vertical, open, onOpenChange, mode = "apply" }: Props) {
   const [form, setForm] = useState<PartnerInput>(() => blank(vertical));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
