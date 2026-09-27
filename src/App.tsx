@@ -21,6 +21,8 @@ import AdminProducts from "./pages/admin/AdminProducts.tsx";
 import AdminBrands from "./pages/admin/AdminBrands.tsx";
 import AdminLeads from "./pages/admin/AdminLeads.tsx";
 import AdminPartners from "./pages/admin/AdminPartners.tsx";
+import AdminSeo from "./pages/admin/AdminSeo.tsx";
+
 import { AuthProvider } from "./hooks/useAuth";
 
 const queryClient = new QueryClient();
@@ -46,6 +48,8 @@ const App = () => (
                 <Route path="brands" element={<AdminBrands />} />
                 <Route path="leads" element={<AdminLeads />} />
                 <Route path="partners" element={<AdminPartners />} />
+                <Route path="seo" element={<AdminSeo />} />
+
 
               </Route>
               <Route
