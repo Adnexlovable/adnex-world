@@ -63,7 +63,8 @@ export function PartnershipDialog({ vertical, open, onOpenChange, mode = "apply"
     setBusy(true);
     try {
       await submitPartnerApplication(parsed.data);
-      toast.success("Application received — opening WhatsApp");
+      toast.success(mode === "deck" ? "Application received — your deck is downloading" : "Application received — opening WhatsApp");
+      if (mode === "deck") window.open(DECK_URL, "_blank", "noopener,noreferrer");
       window.open(waLink(partnerWhatsAppMessage(parsed.data)), "_blank", "noopener,noreferrer");
       onOpenChange(false);
       setForm(blank(vertical));
@@ -87,10 +88,12 @@ export function PartnershipDialog({ vertical, open, onOpenChange, mode = "apply"
           <div className="flex items-start justify-between gap-4 border-b border-neutral-800 px-5 py-4">
             <div>
               <h3 className="font-display text-lg uppercase tracking-wider text-orange-400">
-                Apply for Partnership
+                {mode === "deck" ? "Download Investment Deck" : "Apply for Partnership"}
               </h3>
               <p className="mt-1 text-xs text-muted-foreground">
-                Institutional vetting — {vertical}
+                {mode === "deck"
+                  ? "Register once — the deck opens immediately after submission"
+                  : `Institutional vetting — ${vertical}`}
               </p>
             </div>
             <button
@@ -234,7 +237,7 @@ export function PartnershipDialog({ vertical, open, onOpenChange, mode = "apply"
               ) : (
                 <MessageCircle className="h-4 w-4" />
               )}
-              Submit &amp; open WhatsApp
+              {mode === "deck" ? "Submit & download deck" : "Submit & open WhatsApp"}
             </Button>
           </div>
         </form>
