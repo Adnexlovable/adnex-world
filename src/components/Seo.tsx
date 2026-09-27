@@ -27,6 +27,11 @@ interface SeoProps {
   path: string;
   /** Absolute or root-relative social preview image for this page. */
   image?: string;
+  /** Optional social-share headline (defaults to `title`). */
+  ogTitle?: string;
+  /** Optional social-share text (defaults to `description`). */
+  ogDescription?: string;
+
   /** Set for pages that should not be indexed (404, admin, auth). */
   noindex?: boolean;
   /** Optional JSON-LD structured data for this page (object or array). */
@@ -37,8 +42,11 @@ interface SeoProps {
  * Per-route head metadata. Renders a unique <title>, description,
  * self-referencing canonical and matching Open Graph / Twitter tags.
  */
-export const Seo = ({ title, description, path, image, noindex, jsonLd }: SeoProps) => {
+export const Seo = ({ title, description, path, image, ogTitle, ogDescription, noindex, jsonLd }: SeoProps) => {
   const url = `${SITE_URL}${path}`;
+  const shareTitle = ogTitle || title;
+  const shareDescription = ogDescription || description;
+
   const imageUrl = !image
     ? DEFAULT_IMAGE
     : image.startsWith("http")
@@ -61,16 +69,17 @@ export const Seo = ({ title, description, path, image, noindex, jsonLd }: SeoPro
       {noindex && <meta name="robots" content="noindex, nofollow" />}
 
       <meta property="og:site_name" content="ADNEX" />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
+      <meta property="og:title" content={shareTitle} />
+      <meta property="og:description" content={shareDescription} />
       <meta property="og:url" content={url} />
       <meta property="og:type" content="website" />
       <meta property="og:image" content={imageUrl} />
 
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:title" content={shareTitle} />
+      <meta name="twitter:description" content={shareDescription} />
       <meta name="twitter:image" content={imageUrl} />
+
 
       {jsonLd && (
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>

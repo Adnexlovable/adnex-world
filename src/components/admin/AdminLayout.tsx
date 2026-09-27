@@ -14,6 +14,8 @@ import {
   Wrench,
   Briefcase,
   ShieldAlert,
+  Search,
+
   Loader2,
 } from "lucide-react";
 
@@ -25,7 +27,9 @@ const nav = [
   { to: "/admin/brands", label: "Brands", icon: Tag },
   { to: "/admin/leads", label: "Leads", icon: Users },
   { to: "/admin/partners", label: "Institutional Leads", icon: Briefcase },
+  { to: "/admin/seo", label: "Search & Social", icon: Search },
 ];
+
 
 export default function AdminLayout() {
   const { user, loading, isAdmin, isSuperAdmin, signOut } = useAuth();
