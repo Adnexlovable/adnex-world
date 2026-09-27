@@ -1,0 +1,44 @@
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+
+export interface SeoSettings {
+  title: string;
+  description: string;
+  og_title: string;
+  og_description: string;
+  image_url: string;
+}
+
+/**
+ * Reads editable search / social-preview settings for a page key (e.g. "home").
+ * Falls back to the passed defaults until the record loads or if it is missing.
+ */
+export function useSeoSettings(id: string, fallback: SeoSettings) {
+  const [settings, setSettings] = useState<SeoSettings>(fallback);
+
+  useEffect(() => {
+    let active = true;
+    supabase
+      .from("seo_settings")
+      .select("title, description, og_title, og_description, image_url")
+      .eq("id", id)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (!active || !data) return;
+        setSettings({
+          title: data.title || fallback.title,
+          description: data.description || fallback.description,
+          og_title: data.og_title || data.title || fallback.og_title,
+          og_description:
+            data.og_description || data.description || fallback.og_description,
+          image_url: data.image_url || fallback.image_url,
+        });
+      });
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
+
+  return settings;
+}
