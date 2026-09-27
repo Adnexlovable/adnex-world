@@ -100,7 +100,7 @@ const mapRow = (row: any): CatalogProduct => ({
   features: toStringList(row.features),
 });
 
-async function fetchPublished(): Promise<CatalogProduct[]> {
+export async function fetchPublished(): Promise<CatalogProduct[]> {
   const { data, error } = await supabase
     .from("admin_products")
     .select(SELECT_COLUMNS)
