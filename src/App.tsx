@@ -23,6 +23,8 @@ import AdminBrands from "./pages/admin/AdminBrands.tsx";
 import AdminLeads from "./pages/admin/AdminLeads.tsx";
 import AdminPartners from "./pages/admin/AdminPartners.tsx";
 import AdminSeo from "./pages/admin/AdminSeo.tsx";
+import AdminLeases from "./pages/admin/AdminLeases.tsx";
+import InvestorPortal from "./pages/InvestorPortal.tsx";
 
 import { AuthProvider } from "./hooks/useAuth";
 
@@ -49,6 +51,7 @@ const App = () => (
                 <Route path="brands" element={<AdminBrands />} />
                 <Route path="leads" element={<AdminLeads />} />
                 <Route path="partners" element={<AdminPartners />} />
+                <Route path="leases" element={<AdminLeases />} />
                 <Route path="seo" element={<AdminSeo />} />
 
 
@@ -61,6 +64,7 @@ const App = () => (
                       <Route path="/" element={<Index />} />
                       <Route path="/invest/vision-2040" element={<Vision2040 />} />
                       <Route path="/inventory" element={<Inventory />} />
+                      <Route path="/investor" element={<InvestorPortal />} />
                       <Route path="/machinery/:slug" element={<MachineryRoute />} />
                       <Route
                         path="/machinery/:category/:brand"

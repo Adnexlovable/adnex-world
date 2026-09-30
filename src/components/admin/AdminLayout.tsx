@@ -27,6 +27,7 @@ const nav = [
   { to: "/admin/brands", label: "Brands", icon: Tag },
   { to: "/admin/leads", label: "Leads", icon: Users },
   { to: "/admin/partners", label: "Institutional Leads", icon: Briefcase },
+  { to: "/admin/leases", label: "Lease Applications", icon: Briefcase },
   { to: "/admin/seo", label: "Search & Social", icon: Search },
 ];
 
