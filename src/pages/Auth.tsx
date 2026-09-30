@@ -65,10 +65,10 @@ export default function Auth() {
         const { error } = await supabase.auth.signUp({
           email: parsed.data.email,
           password: parsed.data.password,
-          options: { emailRedirectTo: `${window.location.origin}/admin` },
+          options: { emailRedirectTo: `${window.location.origin}${nextPath}` },
         });
         if (error) throw error;
-        toast.success("Account created. Signing you in...");
+        toast.success("Account created. Check your email to confirm, then sign in.");
       } else {
         const { error } = await supabase.auth.signInWithPassword({
           email: parsed.data.email,
