@@ -188,6 +188,51 @@ export type Database = {
         }
         Relationships: []
       }
+      lease_applications: {
+        Row: {
+          admin_note: string | null
+          amount_omr: number
+          asset_class: string
+          asset_description: string | null
+          company: string
+          created_at: string
+          id: string
+          notes: string | null
+          status: string
+          term_months: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_note?: string | null
+          amount_omr: number
+          asset_class: string
+          asset_description?: string | null
+          company: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          status?: string
+          term_months: number
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          admin_note?: string | null
+          amount_omr?: number
+          asset_class?: string
+          asset_description?: string | null
+          company?: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          status?: string
+          term_months?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       partner_leads: {
         Row: {
           company: string
