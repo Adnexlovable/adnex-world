@@ -1,7 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
-import heroBg from "@/assets/hero-backhoe-3dx.jpg";
+import heroBg from "@/assets/hero-bg.jpg";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useScrollParallax } from "@/hooks/useScrollParallax";
 
