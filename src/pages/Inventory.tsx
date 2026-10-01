@@ -8,6 +8,7 @@ import { Seo } from "@/components/Seo";
 import { fetchPublished, slugifyValue, type CatalogProduct } from "@/lib/catalog";
 import { resolveImageUrl } from "@/lib/productImages";
 import { cn } from "@/lib/utils";
+import { useSeoOverrides } from "@/hooks/useSeoSettings";
 
 type KindFilter = "all" | "machinery" | "car" | "part";
 
@@ -37,6 +38,7 @@ const Inventory = () => {
   const [items, setItems] = useState<InventoryItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<KindFilter>("all");
+  const seoO = useSeoOverrides("inventory");
 
   useEffect(() => {
     let alive = true;
@@ -91,7 +93,7 @@ const Inventory = () => {
           "@context": "https://schema.org",
           "@type": "ItemList",
           name: "ADNEX Inventory",
-          itemListElement: shown.slice(0, 50).map((p, i) => ({
+          itemListElement: items.slice(0, 50).map((p, i) => ({
             "@type": "ListItem",
             position: i + 1,
             name: p.title,
