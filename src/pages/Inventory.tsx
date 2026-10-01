@@ -8,6 +8,7 @@ import { Seo } from "@/components/Seo";
 import { fetchPublished, slugifyValue, type CatalogProduct } from "@/lib/catalog";
 import { resolveImageUrl } from "@/lib/productImages";
 import { cn } from "@/lib/utils";
+import { useSeoOverrides } from "@/hooks/useSeoSettings";
 
 type KindFilter = "all" | "machinery" | "car" | "part";
 
@@ -37,6 +38,7 @@ const Inventory = () => {
   const [items, setItems] = useState<InventoryItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<KindFilter>("all");
+  const seoO = useSeoOverrides("inventory");
 
   useEffect(() => {
     let alive = true;
@@ -78,9 +80,26 @@ const Inventory = () => {
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        title="Inventory | ADNEX — Heavy Machinery, 4x4 & Spare Parts"
-        description="Browse ADNEX's live inventory of published heavy machinery, GCC-spec 4x4 vehicles and genuine spare parts, with photos, specifications and direct WhatsApp enquiry."
+        title={seoO.title || "Inventory | ADNEX — Heavy Machinery, 4x4 & Spare Parts"}
+        description={
+          seoO.description ||
+          "Browse ADNEX's live inventory of published heavy machinery, GCC-spec 4x4 vehicles and genuine spare parts, with photos, specifications and direct WhatsApp enquiry."
+        }
+        ogTitle={seoO.og_title}
+        ogDescription={seoO.og_description}
+        image={seoO.image_url}
         path="/inventory"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "ADNEX Inventory",
+          itemListElement: items.slice(0, 50).map((p, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: p.title,
+            url: `https://adnex.world${detailPath(p)}`,
+          })),
+        }}
       />
       <Header />
 

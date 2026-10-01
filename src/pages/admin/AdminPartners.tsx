@@ -50,6 +50,29 @@ export default function AdminPartners() {
 
   useEffect(() => {
     load();
+    const channel = supabase
+      .channel("partner-leads-live")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "partner_leads" },
+        (payload) => {
+          if (payload.eventType === "INSERT") {
+            const row = payload.new as PartnerLead;
+            setRows((r) => (r.some((x) => x.id === row.id) ? r : [row, ...r]));
+            toast.success(`New lead: ${row.full_name} (${row.company})`);
+          } else if (payload.eventType === "UPDATE") {
+            const row = payload.new as PartnerLead;
+            setRows((r) => r.map((x) => (x.id === row.id ? { ...x, ...row } : x)));
+          } else if (payload.eventType === "DELETE") {
+            const id = (payload.old as { id: string }).id;
+            setRows((r) => r.filter((x) => x.id !== id));
+          }
+        },
+      )
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, []);
 
   const remove = async (id: string) => {
