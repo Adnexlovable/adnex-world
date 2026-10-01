@@ -86,6 +86,13 @@ export default function AdminSeo() {
     () => [
       { id: "home", label: "Homepage", group: "Pages", content: "" },
       {
+        id: "inventory",
+        label: "Inventory page",
+        group: "Pages",
+        content:
+          "Live inventory of heavy machinery (excavators, backhoe loaders, mobile cranes, piling rigs, telehandlers), GCC-spec luxury 4x4 vehicles and genuine spare parts in Oman and the GCC, with photos, specs and WhatsApp enquiry.",
+      },
+      {
         id: "vision-2040",
         label: "Vision 2040 investment page",
         group: "Pages",
