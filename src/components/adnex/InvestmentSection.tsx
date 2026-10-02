@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Handshake, Landmark, ShieldCheck } from "lucide-react";
+import { Download, Handshake, Landmark, ShieldCheck } from "lucide-react";
 import parallaxBg from "@/assets/parallax-investment.jpg";
-import { PartnershipDialog } from "./PartnershipDialog";
+import { PartnershipDialog, DECK_URL } from "./PartnershipDialog";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 interface Pillar {
@@ -225,13 +225,14 @@ export const InvestmentSection = () => {
               >
                 Apply for Partnership
               </button>
-              <button
-                type="button"
-                onClick={() => setDeckFor(active.vertical)}
+              <a
+                href={DECK_URL}
+                download="ADNEX-Investment-Deck.pdf"
                 className="flex items-center justify-center gap-2 border border-orange-500/50 text-orange-400 py-4 rounded-lg font-display text-xs md:text-sm uppercase tracking-[0.2em] hover:bg-orange-500/10 transition-all"
               >
+                <Download className="h-4 w-4" />
                 Download Investment Deck
-              </button>
+              </a>
             </div>
             <p className="mt-3 text-center text-[11px] text-muted-foreground">
               Applications are reviewed by the ADNEX partnerships desk in Muscat, typically within
@@ -245,12 +246,6 @@ export const InvestmentSection = () => {
         vertical={applyFor ?? TABS[0].vertical}
         open={!!applyFor}
         onOpenChange={(o) => !o && setApplyFor(null)}
-      />
-      <PartnershipDialog
-        mode="deck"
-        vertical={deckFor ?? TABS[0].vertical}
-        open={!!deckFor}
-        onOpenChange={(o) => !o && setDeckFor(null)}
       />
     </section>
   );
