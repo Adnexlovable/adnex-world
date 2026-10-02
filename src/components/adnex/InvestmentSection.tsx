@@ -177,8 +177,8 @@ export const InvestmentSection = () => {
                       : "border-b-2 border-transparent text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {tab.shortLabel}
-                  <span className="hidden sm:inline">{` — ${tab.label.replace(/^[^(]*\(?/, "").replace(")", "")}`}</span>
+                  <span className="sm:hidden">{tab.shortLabel}</span>
+                  <span className="hidden sm:inline">{tab.label}</span>
                 </button>
               );
             })}
