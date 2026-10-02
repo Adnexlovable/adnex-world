@@ -18,6 +18,7 @@ interface Block {
 interface Tab {
   id: string;
   label: string;
+  shortLabel: string;
   vertical: string;
   Icon: typeof Handshake;
   title: string;
@@ -29,6 +30,7 @@ const TABS: Tab[] = [
   {
     id: "suppliers",
     label: "Machinery Suppliers (Consignment)",
+    shortLabel: "Suppliers",
     vertical: "Machinery Consignment",
     Icon: Handshake,
     title: "Direct Oman Market Distribution & Zero-Overhead Consignment",
@@ -56,6 +58,7 @@ const TABS: Tab[] = [
   {
     id: "investors",
     label: "Capital Investors (Machinery & 4x4 Fleet)",
+    shortLabel: "Investors",
     vertical: "Vision 2040 Leasing",
     Icon: Landmark,
     title: "Asset-Backed Vision 2040 Machinery Leasing & High-Margin 4x4 Vehicle Monetization",
@@ -101,6 +104,7 @@ const TABS: Tab[] = [
   {
     id: "why-adnex",
     label: "Why ADNEX & Trade Mastery",
+    shortLabel: "Why ADNEX",
     vertical: "US 4x4 Auction Sourcing",
     Icon: ShieldCheck,
     title: "12+ Years Ground Dominance, Native Trade Fluency & Dual-Sector Mastery",
@@ -167,13 +171,14 @@ export const InvestmentSection = () => {
                   type="button"
                   onClick={() => setActiveId(tab.id)}
                   aria-pressed={isActive}
-                  className={`flex-1 whitespace-nowrap px-3 py-3 font-display text-[10px] sm:text-xs uppercase tracking-[0.16em] transition-all duration-300 ${
+                  className={`flex-1 whitespace-nowrap px-2 sm:px-3 py-3 font-display text-[10px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.16em] transition-all duration-300 ${
                     isActive
                       ? "border-b-2 border-orange-500 text-orange-400 shadow-[0_4px_15px_rgba(249,115,22,0.4)]"
                       : "border-b-2 border-transparent text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {tab.label}
+                  <span className="sm:hidden">{tab.shortLabel}</span>
+                  <span className="hidden sm:inline">{tab.label}</span>
                 </button>
               );
             })}
