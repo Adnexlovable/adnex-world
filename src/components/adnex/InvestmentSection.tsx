@@ -135,7 +135,6 @@ export const InvestmentSection = () => {
   const { t } = useLanguage();
   const [activeId, setActiveId] = useState(TABS[0].id);
   const [applyFor, setApplyFor] = useState<string | null>(null);
-  const [deckFor, setDeckFor] = useState<string | null>(null);
 
   const active = TABS.find((tab) => tab.id === activeId) ?? TABS[0];
 
