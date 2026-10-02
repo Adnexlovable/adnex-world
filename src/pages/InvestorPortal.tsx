@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 import { z } from "zod";
 import { toast } from "sonner";
-import { Loader2, LogOut } from "lucide-react";
+import { Loader2, LogOut, FileDown } from "lucide-react";
+import deck from "@/assets/investor-deck.pdf.asset.json";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -73,7 +74,10 @@ export default function InvestorPortal() {
           <h1 className="font-display text-2xl sm:text-3xl uppercase tracking-wider">Investor Portal</h1>
           <p className="text-sm text-muted-foreground">{user.email}</p>
         </div>
-        <Button variant="outline" size="sm" onClick={signOut}><LogOut className="h-4 w-4" /> Sign out</Button>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild size="sm"><a href={deck.url} target="_blank" rel="noopener noreferrer" download="Adnex_World_Industrial_Pipeline_Deck.pdf"><FileDown className="h-4 w-4" /> Investor deck</a></Button>
+          <Button variant="outline" size="sm" onClick={signOut}><LogOut className="h-4 w-4" /> Sign out</Button>
+        </div>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10">
