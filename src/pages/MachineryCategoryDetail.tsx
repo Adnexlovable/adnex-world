@@ -1,6 +1,5 @@
-import { useEffect } from "react";
+import { PageNavigation } from "@/components/adnex/PageNavigation";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ChevronRight } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
 import { Footer } from "@/components/adnex/Footer";
 import { Seo } from "@/components/Seo";
@@ -23,9 +22,6 @@ const MachineryCategoryDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const category = MACHINERY_CATEGORIES.find((c) => c.id === slug);
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-  }, [slug]);
 
   if (!category) return <NotFound />;
 
@@ -107,29 +103,11 @@ const MachineryCategoryDetail = () => {
 
       <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 min-h-screen overflow-x-hidden">
         <div className="w-full">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
-            <Link
-              to="/#machinery"
-              className="inline-flex items-center gap-2 px-4 py-2 border border-border text-sm font-display uppercase tracking-widest text-foreground hover:border-primary hover:text-primary transition-all rounded-sm"
-            >
-              <ArrowLeft className="h-4 w-4 rtl:rotate-180" /> {t("brand.backToMachinery")}
-            </Link>
-            <nav
-              aria-label={t("brand.breadcrumb")}
-              className="flex items-center gap-2 text-[11px] font-display uppercase tracking-[0.25em] px-3 py-2 border border-border/60 rounded-sm bg-card/40 backdrop-blur-sm"
-            >
-              <Link to="/#machinery" className="text-muted-foreground hover:text-primary transition-all">
-                {t("brand.machinery")}
-              </Link>
-              <ChevronRight className="h-3 w-3 text-primary/50 rtl:rotate-180" />
-              <span
-                aria-current="page"
-                className="px-2 py-1 -my-1 rounded-sm bg-gradient-fire text-primary-foreground shadow-fire"
-              >
-                {localName}
-              </span>
-            </nav>
-          </div>
+          <PageNavigation fallbackTo="/#machinery" items={[
+            { label: t("nav.home"), to: "/#home" },
+            { label: t("brand.machinery"), to: "/#machinery" },
+            { label: localName },
+          ]} />
 
           <div className="max-w-md mb-14">
             <EnquireButton subject={localName} />

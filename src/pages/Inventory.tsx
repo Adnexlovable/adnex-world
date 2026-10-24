@@ -1,5 +1,6 @@
+import { PageNavigation } from "@/components/adnex/PageNavigation";
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
 import { Footer } from "@/components/adnex/Footer";
@@ -20,11 +21,11 @@ const FILTERS: { id: KindFilter; label: string }[] = [
 ];
 
 const detailPath = (p: CatalogProduct): string => {
-  if (p.kind === "car") return `/cars/${slugifyValue(p.brand) || "vehicle"}/${p.slug}`;
-  if (p.kind === "part") return `/spare-parts/${p.slug}`;
+  if (p.kind === "car") return `/cars/${slugifyValue(p.brand) || "vehicle"}/${encodeURIComponent(p.slug)}`;
+  if (p.kind === "part") return `/spare-parts/${encodeURIComponent(p.slug)}`;
   const cat = slugifyValue(p.category) || "machinery";
   const brand = slugifyValue(p.brand) || "brand";
-  return `/machinery/${cat}/${brand}/${p.slug}`;
+  return `/machinery/${cat}/${brand}/${encodeURIComponent(p.slug)}`;
 };
 
 const formatPrice = (price?: number | null) =>
@@ -37,7 +38,15 @@ interface InventoryItem extends CatalogProduct {
 const Inventory = () => {
   const [items, setItems] = useState<InventoryItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState<KindFilter>("all");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const kind = searchParams.get("kind");
+  const filter: KindFilter = kind === "machinery" || kind === "car" || kind === "part" ? kind : "all";
+  const setFilter = (next: KindFilter) => {
+    const params = new URLSearchParams(searchParams);
+    if (next === "all") params.delete("kind");
+    else params.set("kind", next);
+    setSearchParams(params, { replace: true });
+  };
   const seoO = useSeoOverrides("inventory");
 
   useEffect(() => {
@@ -104,6 +113,7 @@ const Inventory = () => {
       <Header />
 
       <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-16 min-h-screen overflow-x-hidden">
+        <PageNavigation fallbackTo="/#home" items={[{ label: "Home", to: "/#home" }, { label: "Inventory" }]} />
         <p className="font-display text-xs uppercase tracking-[0.3em] text-primary mb-2">
           Live Stock
         </p>

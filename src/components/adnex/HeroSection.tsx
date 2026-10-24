@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
@@ -150,31 +151,29 @@ export const HeroSection = () => {
           transition={{ duration: 0.8, delay: 0.35 }}
           className="mt-10 flex w-full flex-col justify-center gap-3 sm:mt-12 sm:w-auto sm:flex-row sm:gap-4"
         >
-          <a
-            href="#contact"
+          <Link
+            to="/#contact"
             className="bg-gradient-fire px-6 py-3.5 text-xs font-display uppercase tracking-[0.2em] text-primary-foreground shadow-fire transition-all hover:shadow-fire sm:px-8 sm:py-4 sm:text-sm sm:tracking-[0.24em] sm:min-w-60"
           >
             {t("hero.cta1")}
-          </a>
-          <a
-            href="#machinery"
+          </Link>
+          <Link
+            to="/#machinery"
             className="border-2 border-foreground/35 bg-background/10 px-6 py-3.5 text-xs font-display uppercase tracking-[0.2em] text-foreground backdrop-blur-sm transition-all hover:border-primary hover:text-primary sm:px-8 sm:py-4 sm:text-sm sm:tracking-[0.24em] sm:min-w-60"
           >
             {t("hero.cta2")}
-          </a>
+          </Link>
         </motion.div>
       </div>
 
-      <motion.a
-        href="#about"
+      <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0 }}
         animate={prefersReducedMotion ? undefined : { opacity: 1, y: [0, 8, 0] }}
         transition={prefersReducedMotion ? undefined : { opacity: { duration: 0.8, delay: 0.5 }, y: { repeat: Infinity, duration: 1.8 } }}
         className="absolute bottom-5 left-1/2 z-20 -translate-x-1/2 text-primary sm:bottom-8"
-        aria-label={t("hero.scroll")}
       >
-        <ChevronDown className="h-7 w-7 sm:h-8 sm:w-8" />
-      </motion.a>
+        <Link to="/#about" aria-label={t("hero.scroll")}><ChevronDown className="h-7 w-7 sm:h-8 sm:w-8" /></Link>
+      </motion.div>
     </section>
   );
 };

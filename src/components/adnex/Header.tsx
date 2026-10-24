@@ -66,13 +66,13 @@ export const Header = () => {
 
         <nav className="hidden lg:flex items-center gap-6">
           {links.map((l) => (
-            <a
+            <Link
               key={l.href}
-              href={l.href}
+              to={l.href}
               className="font-display text-xs uppercase tracking-wider text-muted-foreground hover:text-primary transition-colors"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
           <button
             onClick={() => setLang(lang === "en" ? "ar" : "en")}
@@ -114,14 +114,14 @@ export const Header = () => {
         <div className="lg:hidden bg-background/98 border-t border-primary/40 mt-3">
           <nav className="flex flex-col p-6 gap-4">
             {links.map((l) => (
-              <a
+              <Link
                 key={l.href}
-                href={l.href}
+                to={l.href}
                 onClick={() => setOpen(false)}
                 className="font-display text-sm uppercase tracking-wider text-muted-foreground hover:text-primary"
               >
                 {l.label}
-              </a>
+              </Link>
             ))}
             <a
               href={waLink(t("common.whatsappGeneric"))}

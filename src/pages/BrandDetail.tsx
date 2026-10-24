@@ -1,6 +1,7 @@
+import { PageNavigation } from "@/components/adnex/PageNavigation";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
 import { Seo } from "@/components/Seo";
 import { Footer } from "@/components/adnex/Footer";
@@ -20,9 +21,6 @@ const BrandDetail = () => {
 
   const [liveStock, setLiveStock] = useState<CatalogProduct[]>([]);
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-  }, [brandId]);
 
   // Live inventory added from the admin panel, rendered alongside the catalogue.
   useEffect(() => {
@@ -82,12 +80,11 @@ const BrandDetail = () => {
 
       <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-12 min-h-screen overflow-x-hidden">
         <div className="w-full">
-          <Link
-            to="/#cars"
-            className="inline-flex items-center gap-2 mb-10 px-4 py-2 border border-border text-sm font-display uppercase tracking-widest text-foreground hover:border-primary hover:text-primary transition-all rounded-sm"
-          >
-            <ArrowLeft className="h-4 w-4 rtl:rotate-180" /> {t("brand.backToCars")}
-          </Link>
+          <PageNavigation fallbackTo="/#cars" items={[
+            { label: t("nav.home"), to: "/#home" },
+            { label: t("nav.cars"), to: "/#cars" },
+            { label: brand.name },
+          ]} />
 
           <div className="text-center mb-14">
             <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-4">
@@ -126,7 +123,7 @@ const BrandDetail = () => {
                       )}
                       <div className="grid gap-3">
                         <Link
-                          to={`/cars/${brand.id}/${p.slug}`}
+                          to={`/cars/${brand.id}/${encodeURIComponent(p.slug)}`}
                           className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-sm bg-gradient-fire text-primary-foreground font-display text-xs uppercase tracking-[0.18em] hover:shadow-fire transition-all"
                         >
                           {t("listing.viewDetails")}

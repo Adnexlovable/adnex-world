@@ -1,3 +1,4 @@
+import { PageNavigation } from "@/components/adnex/PageNavigation";
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { Seo } from "@/components/Seo";
@@ -17,7 +18,8 @@ const NotFound = () => {
         path={location.pathname}
         noindex
       />
-      <div className="text-center">
+      <div className="w-full max-w-2xl px-5 text-center">
+        <PageNavigation fallbackTo="/#home" items={[{ label: "Home", to: "/#home" }, { label: "Page not found" }]} />
         <h1 className="mb-4 text-4xl font-bold">404</h1>
         <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
         <a href="/" className="text-primary underline hover:text-primary/90">

@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
 import { Truck, Award, Globe } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
 import { Seo } from "@/components/Seo";
@@ -30,20 +28,12 @@ const SEO_FALLBACK = {
 
 const Index = () => {
   const { t } = useLanguage();
-  const location = useLocation();
   const seo = useSeoSettings("home", SEO_FALLBACK);
 
   // Smooth, JS-driven parallax on mobile (iOS ignores background-attachment: fixed).
   useMobileParallax();
 
 
-  useEffect(() => {
-    if (location.hash) {
-      const id = location.hash.replace("#", "");
-      const el = document.getElementById(id);
-      if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 50);
-    }
-  }, [location]);
 
   return (
     <div className="min-h-screen text-foreground">

@@ -1,3 +1,4 @@
+import { PageNavigation } from "@/components/adnex/PageNavigation";
 import { useMemo, useState } from "react";
 import { Calculator, Landmark, LineChart, ShieldCheck, TrendingUp } from "lucide-react";
 import { Seo } from "@/components/Seo";
@@ -137,6 +138,11 @@ const Vision2040 = () => {
         jsonLd={jsonLd}
       />
 
+      <PageNavigation fallbackTo="/#investment" items={[
+        { label: "Home", to: "/#home" },
+        { label: "Investment", to: "/#investment" },
+        { label: "Vision 2040" },
+      ]} />
       <header className="max-w-3xl">
         <p className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-3 py-1 text-xs uppercase tracking-[0.2em] text-primary">
           <Landmark className="h-3.5 w-3.5" /> Oman Vision 2040

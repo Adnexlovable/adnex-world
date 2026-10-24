@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { RouteHistoryProvider } from "./RouteHistory";
 
 interface PageLayoutProps {
   children: ReactNode;
@@ -17,6 +18,7 @@ interface PageLayoutProps {
  */
 export const PageLayout = ({ children, className }: PageLayoutProps) => {
   return (
+    <RouteHistoryProvider>
     <div
       className={`relative min-h-screen text-foreground ${className ?? ""}`.trim()}
     >
@@ -28,6 +30,7 @@ export const PageLayout = ({ children, className }: PageLayoutProps) => {
       />
       {children}
     </div>
+    </RouteHistoryProvider>
   );
 };
 

@@ -1,6 +1,7 @@
+import { PageNavigation } from "@/components/adnex/PageNavigation";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ChevronRight, Loader2 } from "lucide-react";
+import { ChevronRight, Loader2 } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
 import { Seo } from "@/components/Seo";
 import { Footer } from "@/components/adnex/Footer";
@@ -25,9 +26,6 @@ const MachineryBrandDetail = () => {
   const [products, setProducts] = useState<CatalogProduct[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-  }, [categoryId, brandId]);
 
   const categoryName = result?.category.name;
   const brandName = result?.brand.name;
@@ -55,11 +53,11 @@ const MachineryBrandDetail = () => {
   const cards = products.length
     ? products.map((p) => ({
         key: p.id,
-        title: p.model?.trim() || p.title,
+        title: p.title,
         spec: powerOrHours(p),
         storagePath: p.cover_image ?? p.images[0] ?? null,
         staticImg: null as string | null,
-        href: `/machinery/${category.id}/${brand.id}/${p.slug}` as string | null,
+        href: `/machinery/${category.id}/${brand.id}/${encodeURIComponent(p.slug)}` as string | null,
       }))
     : brand.models.map((m) => {
         const listing = listingForModel("machinery", brand.id, m.name);
@@ -138,32 +136,12 @@ const MachineryBrandDetail = () => {
 
       <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 min-h-screen overflow-x-hidden">
         <div className="w-full">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
-            <Link
-              to="/#machinery"
-              className="inline-flex items-center gap-2 px-4 py-2 border border-border text-sm font-display uppercase tracking-widest text-foreground hover:border-primary hover:text-primary transition-all rounded-sm"
-            >
-              <ArrowLeft className="h-4 w-4 rtl:rotate-180" /> {t("brand.backToMachinery")}
-            </Link>
-
-            <nav
-              aria-label={t("brand.breadcrumb")}
-              className="flex items-center gap-2 text-[11px] font-display uppercase tracking-[0.25em] px-3 py-2 border border-border/60 rounded-sm bg-card/40 backdrop-blur-sm"
-            >
-              <Link to="/#machinery" className="text-muted-foreground hover:text-primary transition-all">
-                {t("brand.machinery")}
-              </Link>
-              <ChevronRight className="h-3 w-3 text-primary/50 rtl:rotate-180" />
-              <span className="text-muted-foreground">{t(`machinery.cat.${category.id}`, category.name)}</span>
-              <ChevronRight className="h-3 w-3 text-primary/50 rtl:rotate-180" />
-              <span
-                aria-current="page"
-                className="px-2 py-1 -my-1 rounded-sm bg-gradient-fire text-primary-foreground shadow-fire"
-              >
-                {brand.name}
-              </span>
-            </nav>
-          </div>
+          <PageNavigation fallbackTo={`/machinery/${category.id}`} items={[
+            { label: t("nav.home"), to: "/#home" },
+            { label: t("brand.machinery"), to: "/#machinery" },
+            { label: t(`machinery.cat.${category.id}`, category.name), to: `/machinery/${category.id}` },
+            { label: brand.name },
+          ]} />
 
           {category.brands.length > 1 && (
             <div className="mb-12 flex flex-wrap justify-center gap-2">

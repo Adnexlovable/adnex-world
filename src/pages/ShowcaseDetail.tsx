@@ -1,6 +1,10 @@
+import { PageNavigation, type PageCrumb } from "@/components/adnex/PageNavigation";
+import { useRouteHistory } from "@/components/layout/RouteHistory";
+import { getMachineryCategory } from "@/data/machinery";
+import { BRANDS } from "@/data/brands";
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ChevronRight, Loader2 } from "lucide-react";
+import { useLocation, useParams } from "react-router-dom";
+import { Loader2 } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
 import { Footer } from "@/components/adnex/Footer";
 import { Seo } from "@/components/Seo";
@@ -8,7 +12,7 @@ import { useSeoOverrides } from "@/hooks/useSeoSettings";
 import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
 import { EnquireButton } from "@/components/adnex/EnquireButton";
 import { ShowcaseGallery } from "@/components/adnex/ShowcaseGallery";
-import { getShowcaseListing, listingPath, type ShowcaseListing } from "@/data/showcase";
+import { getShowcaseListing, type ShowcaseListing } from "@/data/showcase";
 import { fetchProductBySlug, slugifyValue } from "@/lib/catalog";
 import { resolveImageUrls } from "@/lib/productImages";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -17,6 +21,8 @@ import NotFound from "./NotFound";
 /** Tier 3 deep detail page for machinery, vehicles and spare parts. */
 const ShowcaseDetail = () => {
   const { t } = useLanguage();
+  const location = useLocation();
+  const { previousUrl } = useRouteHistory();
   const { slug } = useParams<{ slug: string }>();
   const seoO = useSeoOverrides(slug ? `product:${slug}` : undefined);
   const staticListing = slug ? getShowcaseListing(slug) : undefined;
@@ -24,9 +30,6 @@ const ShowcaseDetail = () => {
   const [dbListing, setDbListing] = useState<ShowcaseListing | null>(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-  }, [slug]);
 
   // Admin-created inventory renders through the same Tier-3 template.
   useEffect(() => {
@@ -84,21 +87,30 @@ const ShowcaseDetail = () => {
   const listing = dbListing ?? staticListing;
   if (!listing) return <NotFound />;
 
-  const backTo =
-    listing.kind === "machinery" && listing.brand
-      ? `/machinery/${listing.category}/${listing.brand}`
-      : listing.kind === "car" && listing.brand
-        ? `/cars/${listing.brand}`
-        : "/#spare-parts";
+  const crumbs: PageCrumb[] = [{ label: t("nav.home"), to: "/#home" }];
+  const fromInventory = previousUrl?.split(/[?#]/)[0] === "/inventory";
+  const category = listing.kind === "machinery" ? getMachineryCategory(listing.category) : undefined;
+  const machineryBrand = category?.brands.find((brand) => brand.id === listing.brand);
+  const carBrand = listing.kind === "car" && listing.brand ? BRANDS[listing.brand] : undefined;
 
-  const backLabel =
-    listing.kind === "car"
-      ? t("brand.backToCars")
-      : listing.kind === "machinery"
-        ? listing.brandName ?? t("brand.backToMachinery")
-        : t("spare.title");
-
-  const url = `https://adnex.world${listingPath(listing)}`;
+  if (fromInventory) {
+    crumbs.push({ label: "Inventory", to: previousUrl! });
+  } else if (category) {
+    crumbs.push(
+      { label: t("brand.machinery"), to: "/#machinery" },
+      { label: t(`machinery.cat.${category.id}`, category.name), to: `/machinery/${category.id}` },
+    );
+    if (machineryBrand) crumbs.push({ label: machineryBrand.name, to: `/machinery/${category.id}/${machineryBrand.id}` });
+  } else if (carBrand) {
+    crumbs.push({ label: t("nav.cars"), to: "/#cars" }, { label: carBrand.name, to: `/cars/${carBrand.id}` });
+  } else if (listing.kind === "part") {
+    crumbs.push({ label: t("nav.spareParts"), to: "/#spare-parts" });
+  } else {
+    crumbs.push({ label: "Inventory", to: "/inventory" });
+  }
+  const backTo = crumbs[crumbs.length - 1].to || "/inventory";
+  crumbs.push({ label: listing.title });
+  const url = `https://adnex.world${location.pathname}`;
 
   return (
     <div className="min-h-screen text-foreground overflow-x-hidden">
@@ -107,7 +119,7 @@ const ShowcaseDetail = () => {
         description={seoO.description || (listing.description || listing.title).slice(0, 155)}
         ogTitle={seoO.og_title}
         ogDescription={seoO.og_description}
-        path={listingPath(listing)}
+        path={location.pathname}
         image={seoO.image_url || listing.gallery[0]?.src}
         jsonLd={[
           {
@@ -136,15 +148,12 @@ const ShowcaseDetail = () => {
           {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
-            itemListElement: [
-              {
-                "@type": "ListItem",
-                position: 1,
-                name: listing.categoryName,
-                item: `https://adnex.world${backTo}`,
-              },
-              { "@type": "ListItem", position: 2, name: listing.title, item: url },
-            ],
+            itemListElement: crumbs.map((crumb, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: crumb.label,
+              item: crumb.to ? `https://adnex.world${crumb.to}` : url,
+            })),
           },
         ]}
       />
@@ -152,24 +161,7 @@ const ShowcaseDetail = () => {
       <Header />
 
       <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-12 min-h-screen overflow-x-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
-          <Link
-            to={backTo}
-            className="inline-flex items-center gap-2 px-4 py-2 border border-border text-sm font-display uppercase tracking-widest text-foreground hover:border-primary hover:text-primary transition-all rounded-sm"
-          >
-            <ArrowLeft className="h-4 w-4 rtl:rotate-180" /> {backLabel}
-          </Link>
-          <nav
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-2 text-[11px] font-display uppercase tracking-[0.25em] px-3 py-2 border border-border/60 rounded-sm bg-card/40"
-          >
-            <span className="text-muted-foreground">{listing.categoryName}</span>
-            <ChevronRight className="h-3 w-3 text-primary/50 rtl:rotate-180" />
-            <span aria-current="page" className="text-primary">
-              {listing.brandName ?? listing.tagline}
-            </span>
-          </nav>
-        </div>
+        <PageNavigation items={crumbs} fallbackTo={backTo} />
 
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-start">
           {listing.gallery.length > 0 && (

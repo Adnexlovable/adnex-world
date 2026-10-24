@@ -1,5 +1,6 @@
-import { useParams, Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, Download, MessageCircle } from "lucide-react";
+import { PageNavigation } from "@/components/adnex/PageNavigation";
+import { useParams, useNavigate } from "react-router-dom";
+import { Download, MessageCircle } from "lucide-react";
 import { getMachine } from "@/data/machines";
 import { downloadSpecPdf } from "@/lib/spec-pdf";
 import { waLink } from "@/lib/contact";
@@ -63,12 +64,11 @@ export const MachineDetail = () => {
 
       <div className="pt-28 pb-16 px-6">
         <div className="max-w-6xl mx-auto">
-          <Link
-            to="/#machinery"
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary mb-8 font-display text-xs uppercase tracking-widest"
-          >
-            <ArrowLeft className="h-4 w-4" /> {t("machine.back")}
-          </Link>
+          <PageNavigation fallbackTo="/#machinery" items={[
+            { label: t("nav.home"), to: "/#home" },
+            { label: t("brand.machinery"), to: "/#machinery" },
+            { label: machine.title },
+          ]} />
 
           <div className="grid lg:grid-cols-2 gap-10 mb-16">
             <div className="border border-primary/40 overflow-hidden glow-fire">

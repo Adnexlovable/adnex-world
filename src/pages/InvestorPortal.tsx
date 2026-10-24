@@ -1,3 +1,4 @@
+import { PageNavigation } from "@/components/adnex/PageNavigation";
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 import { z } from "zod";
@@ -69,6 +70,11 @@ export default function InvestorPortal() {
   return (
     <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-24 min-h-screen">
       <Seo title="Investor Portal | ADNEX" description="Submit and track machinery and 4x4 lease applications with ADNEX." path="/investor" />
+      <PageNavigation fallbackTo="/#investment" items={[
+        { label: "Home", to: "/#home" },
+        { label: "Investment", to: "/#investment" },
+        { label: "Investor Portal" },
+      ]} />
       <div className="flex items-center justify-between gap-4 mb-8">
         <div>
           <h1 className="font-display text-2xl sm:text-3xl uppercase tracking-wider">Investor Portal</h1>
