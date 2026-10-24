@@ -46,7 +46,7 @@ const Index = () => {
   }, [location]);
 
   return (
-    <div className="min-h-screen text-foreground">
+    <div id="home" className="min-h-screen text-foreground">
       <Seo
         title={seo.title}
         description={seo.description}
