@@ -3,7 +3,6 @@ import { useLocation } from "react-router-dom";
 import { Truck, Award, Globe } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
 import { Seo } from "@/components/Seo";
-import { HeroSection } from "@/components/adnex/HeroSection";
 import { LatestProducts } from "@/components/adnex/LatestProducts";
 
 import { MachinerySection } from "@/components/adnex/MachinerySection";
@@ -174,8 +173,10 @@ const Index = () => {
       />
       <Header />
 
-      <HeroSection />
       <LatestProducts />
+      <MachinerySection />
+      <SparePartsSection />
+      <CarsSection />
 
       {/* ABOUT */}
       <section id="about" className="section-seamless relative py-28 px-6 overflow-hidden">
@@ -238,17 +239,11 @@ const Index = () => {
       </section>
 
 
-      {/* MACHINERY */}
-      <MachinerySection />
 
       {/* INVESTMENT — Step-by-step */}
       <InvestmentSection />
 
-      {/* CARS — Categories */}
-      <CarsSection />
 
-      {/* MACHINERY SPARE PARTS */}
-      <SparePartsSection />
 
       {/* TESTIMONIALS */}
       <TestimonialsSection />
