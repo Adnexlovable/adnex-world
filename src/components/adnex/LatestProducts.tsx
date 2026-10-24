@@ -51,7 +51,7 @@ export function LatestProducts() {
           const image = p.cover_image || p.images[0];
           const stock = p.specs.find((s) => s.label.toLowerCase() === "stock status")?.value;
           return <article key={p.id} className="flex flex-col overflow-hidden rounded-xl border border-border bg-card">
-            <Link to={path(p)} className="block aspect-[4/3] bg-muted">{image ? <StoredImage value={image} alt={p.title} className="h-full w-full object-cover" /> : <span className="flex h-full items-center justify-center text-sm text-muted-foreground">{ar ? "الصورة قريباً" : "Photo coming soon"}</span>}</Link>
+            <Link to={path(p)} className="relative block h-60 shrink-0 overflow-hidden bg-muted">{image ? <StoredImage value={image} alt={p.title} className="h-full w-full object-cover" /> : <span className="flex h-full items-center justify-center text-sm text-muted-foreground">{ar ? "الصورة قريباً" : "Photo coming soon"}</span>}</Link>
             <div className="flex flex-1 flex-col p-5">
               <p className="mb-3 text-xs text-primary">{stock || (ar ? "التوفر عند الاستفسار" : "Availability on request")}</p>
               <Link to={path(p)}><h3 className="mb-2 text-xl font-semibold break-words">{p.title}</h3></Link>
