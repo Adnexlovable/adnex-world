@@ -22,7 +22,7 @@ const ShowcaseDetail = () => {
   const staticListing = slug ? getShowcaseListing(slug) : undefined;
 
   const [dbListing, setDbListing] = useState<ShowcaseListing | null>(null);
-  const [loading, setLoading] = useState(!staticListing);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
@@ -30,7 +30,7 @@ const ShowcaseDetail = () => {
 
   // Admin-created inventory renders through the same Tier-3 template.
   useEffect(() => {
-    if (staticListing || !slug) return;
+    if (!slug) return;
     let active = true;
     setLoading(true);
     (async () => {
@@ -73,7 +73,7 @@ const ShowcaseDetail = () => {
     };
   }, [slug, staticListing]);
 
-  if (!staticListing && loading) {
+  if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center text-primary">
         <Loader2 className="h-6 w-6 animate-spin" />
@@ -81,7 +81,7 @@ const ShowcaseDetail = () => {
     );
   }
 
-  const listing = staticListing ?? dbListing;
+  const listing = dbListing ?? staticListing;
   if (!listing) return <NotFound />;
 
   const backTo =
@@ -127,7 +127,7 @@ const ShowcaseDetail = () => {
             })),
             offers: {
               "@type": "Offer",
-              availability: "https://schema.org/InStock",
+              // Availability must be confirmed for the actual unit.
               priceCurrency: "OMR",
               url,
               seller: { "@type": "Organization", name: "ADNEX" },

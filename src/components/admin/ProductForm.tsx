@@ -73,7 +73,10 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
   const [form, setForm] = useState<ProductRow>({ ...emptyForm(kind), ...initial, kind });
 
   /** Known spec fields keyed by their public label + free-form extra rows. */
-  const fieldDefs = SPEC_FIELDS[kind];
+  const fieldDefs = [
+    ...SPEC_FIELDS[kind],
+    ...(!SPEC_FIELDS[kind].some((f) => f.label === "Stock Status") ? [{ label: "Stock Status", options: ["Availability on request", "In Stock", "Low Stock", "Made to Order", "Out of Stock"] }] : []),
+  ];
   const initialSpecs = toSpecs(initial?.specs);
   const [specValues, setSpecValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(initialSpecs.map((s) => [s.label, s.value])),
@@ -86,7 +89,7 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
     const rows = toSpecs(initial?.specs);
     setForm({ ...emptyForm(kind), ...initial, kind });
     setSpecValues(Object.fromEntries(rows.map((s) => [s.label, s.value])));
-    setExtraSpecs(rows.filter((s) => !SPEC_FIELDS[kind].some((f) => f.label === s.label)));
+    setExtraSpecs(rows.filter((s) => s.label !== "Stock Status" && !SPEC_FIELDS[kind].some((f) => f.label === s.label)));
   }, [initial, kind]);
 
   const selectedCategory = CATEGORY_OPTIONS.find(
@@ -107,13 +110,14 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
       .filter((s) => s.value),
     ...extraSpecs
       .map((s) => ({ label: s.label.trim(), value: s.value.trim() }))
-      .filter((s) => s.label && s.value),
+      .filter((s) => s.label && s.value && s.label !== "Stock Status"),
   ];
 
   const submit = async (e: React.FormEvent, nextStatus?: ProductStatus) => {
     e.preventDefault();
     const status: ProductStatus = nextStatus ?? form.status ?? "draft";
     if (!form.title.trim()) return toast.error("Title is required");
+    if (form.price != null && (!Number.isFinite(form.price) || form.price < 0)) return toast.error("Enter a valid positive price, or leave it blank");
     const slug = form.slug?.trim() || slugify(form.title);
     setBusy(true);
     try {
@@ -138,6 +142,7 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
         images: form.images ?? [],
         cover_image: (form.images ?? [])[0] ?? null,
         status,
+        published: status === "published",
       };
       if (initial?.id) {
         // Snapshot the stored row first so this change can be undone.
@@ -146,12 +151,12 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
       const q = initial?.id
         ? supabase.from("admin_products").update(payload).eq("id", initial.id)
         : supabase.from("admin_products").insert(payload);
-      const { error } = await q;
+      const { error } = await q.select("id").single();
       if (error) throw error;
       update("status", status);
       toast.success(
         status === "published"
-          ? "Published — live on the site"
+          ? "Published — visible in Home → Latest products and Inventory"
           : status === "in_review"
             ? "Sent for review — hidden from the public site"
             : "Draft saved — hidden from the public site",
@@ -171,340 +176,46 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
     "h-10 w-full rounded-md border border-input bg-background px-3 text-sm disabled:opacity-50";
 
   return (
-    <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur overflow-y-auto overflow-x-hidden">
-      <div className="min-h-screen flex items-start justify-center p-3 sm:p-4">
-        <form
-          onSubmit={(e) => submit(e, "published")}
-          className="w-full max-w-2xl bg-card border rounded-lg shadow-lg my-4 sm:my-6"
-        >
-          <div className="sticky top-0 z-10 flex items-center justify-between px-4 sm:px-6 py-4 border-b bg-card rounded-t-lg">
-            <h2 className="text-lg font-semibold">
-              {initial?.id ? "Edit" : "New"} {KIND_LABEL[kind]}
-            </h2>
-            <button type="button" onClick={onClose} aria-label="Close" className="p-2 hover:bg-accent rounded">
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-
-          <div className="p-4 sm:p-6 space-y-5">
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="title">Name *</Label>
-                <Input id="title" value={form.title} onChange={(e) => update("title", e.target.value)} required />
+    <div className="fixed inset-0 z-50 bg-background/90 backdrop-blur overflow-y-auto p-3 sm:p-6">
+      <form onSubmit={(e) => submit(e, form.status ?? "draft")} className="mx-auto my-4 w-full max-w-2xl rounded-xl border bg-card shadow-xl">
+        <div className="sticky top-0 z-10 flex justify-between items-center gap-4 border-b bg-card p-5 rounded-t-xl">
+          <div><h2 className="text-xl font-semibold">{initial?.id ? "Edit product" : "Add product"}</h2><p className="text-xs text-muted-foreground mt-1">Name → Photos → Price / availability → Publish</p></div>
+          <button type="button" disabled={busy} onClick={onClose} aria-label="Close product editor" className="p-2"><X className="h-5 w-5" /></button>
+        </div>
+        <fieldset disabled={busy} className="p-5 sm:p-6 space-y-6">
+          <div className="space-y-2"><Label htmlFor="title">1. Product name *</Label><Input id="title" required value={form.title} onChange={(e) => update("title", e.target.value)} placeholder="e.g. JCB 3DX Backhoe Loader — 2018" /></div>
+          <div className="space-y-2"><Label>2. Product photos</Label><p className="text-xs text-muted-foreground">The first photo is the main image shown to customers.</p><ImageUploader value={form.images ?? []} onChange={(images) => update("images", images)} label="Add photos" /></div>
+          <div className="rounded-lg border p-4 space-y-4"><h3 className="text-sm font-semibold">3. Price & availability</h3><div className="grid sm:grid-cols-2 gap-4">
+            <div className="space-y-2"><Label htmlFor="price">Price (OMR)</Label><Input id="price" type="number" min="0" step="0.001" inputMode="decimal" value={form.price ?? ""} onChange={(e) => update("price", e.target.value === "" ? null : Number(e.target.value))} placeholder="Blank = price on request" /></div>
+            <div className="space-y-2"><Label htmlFor="stock">Availability</Label><select id="stock" value={specValues["Stock Status"] ?? "Availability on request"} onChange={(e) => setSpecValues((s) => ({ ...s, "Stock Status": e.target.value }))} className={selectClass}>{["Availability on request", "In Stock", "Low Stock", "Made to Order", "Out of Stock"].map((value) => <option key={value} value={value}>{value}</option>)}</select></div>
+          </div><p className="text-xs text-muted-foreground">Publishing does not automatically mean the product is in stock.</p></div>
+          <div className="space-y-2"><Label htmlFor="desc">Short description (optional)</Label><Textarea id="desc" rows={3} value={form.description ?? ""} onChange={(e) => update("description", e.target.value)} /></div>
+          <details className="rounded-lg border p-4">
+            <summary className="cursor-pointer text-sm font-semibold">More details & specifications (optional)</summary>
+            <div className="space-y-5 mt-5">
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="space-y-2"><Label htmlFor="category">Category</Label><Input id="category" list="product-categories" value={form.category ?? ""} onChange={(e) => update("category", e.target.value)} placeholder="Choose or type a category" /><datalist id="product-categories">{(kind === "part" ? PART_CATEGORY_OPTIONS : [...CATEGORY_OPTIONS.map((c) => c.name), "Forklifts & Material Handling", "Industrial Equipment"]).map((c) => <option key={c} value={c} />)}</datalist></div>
+                <div className="space-y-2"><Label htmlFor="brand">Brand</Label><Input id="brand" value={form.brand ?? ""} onChange={(e) => update("brand", e.target.value)} /></div>
+                <div className="space-y-2"><Label htmlFor="model">Model</Label><Input id="model" value={form.model ?? ""} onChange={(e) => update("model", e.target.value)} /></div>
+                <div className="space-y-2"><Label htmlFor="color">Colour</Label><Input id="color" value={form.color ?? ""} onChange={(e) => update("color", e.target.value)} /></div>
               </div>
-
-              {kind === "machinery" && (
-                <>
-                  <div className="space-y-2">
-                    <Label htmlFor="category">Category *</Label>
-                    <select
-                      id="category"
-                      value={form.category ?? ""}
-                      onChange={(e) => {
-                        update("category", e.target.value);
-                        update("brand", "");
-                        update("model", "");
-                      }}
-                      className={selectClass}
-                    >
-                      <option value="">Select category…</option>
-                      {CATEGORY_OPTIONS.map((c) => (
-                        <option key={c.id} value={c.name}>{c.name}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="brand">Brand</Label>
-                    <select
-                      id="brand"
-                      value={form.brand ?? ""}
-                      onChange={(e) => {
-                        update("brand", e.target.value);
-                        update("model", "");
-                      }}
-                      disabled={brandOptions.length === 0}
-                      className={selectClass}
-                    >
-                      <option value="">
-                        {brandOptions.length ? "Select brand…" : "Select a category first"}
-                      </option>
-                      {brandOptions.map((b) => (
-                        <option key={b.id} value={b.name}>{b.name}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="space-y-2 sm:col-span-2">
-                    <Label htmlFor="model">Model</Label>
-                    <Input
-                      id="model"
-                      list="model-options"
-                      value={form.model ?? ""}
-                      onChange={(e) => update("model", e.target.value)}
-                      placeholder={modelOptions[0] ? `e.g. ${modelOptions[0]}` : "Model name"}
-                    />
-                    <datalist id="model-options">
-                      {modelOptions.map((m) => (
-                        <option key={m} value={m} />
-                      ))}
-                    </datalist>
-                  </div>
-                </>
-              )}
-
-              {kind === "car" && (
-                <>
-                  <div className="space-y-2">
-                    <Label htmlFor="brand">Brand</Label>
-                    <Input id="brand" value={form.brand ?? ""} onChange={(e) => update("brand", e.target.value)} placeholder="e.g. Range Rover" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="model">Model</Label>
-                    <Input id="model" value={form.model ?? ""} onChange={(e) => update("model", e.target.value)} placeholder="e.g. Velar P250" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="category">Category</Label>
-                    <Input id="category" value={form.category ?? ""} onChange={(e) => update("category", e.target.value)} placeholder="e.g. Luxury 4x4" />
-                  </div>
-                </>
-              )}
-
-              {kind === "part" && (
-                <>
-                  <div className="space-y-2">
-                    <Label htmlFor="category">Component type *</Label>
-                    <select
-                      id="category"
-                      value={form.category ?? ""}
-                      onChange={(e) => update("category", e.target.value)}
-                      className={selectClass}
-                    >
-                      <option value="">Select component type…</option>
-                      {PART_CATEGORY_OPTIONS.map((c) => (
-                        <option key={c} value={c}>{c}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="brand">Brand compatibility</Label>
-                    <Input id="brand" value={form.brand ?? ""} onChange={(e) => update("brand", e.target.value)} placeholder="e.g. JCB" />
-                  </div>
-                  <div className="space-y-2 sm:col-span-2">
-                    <Label htmlFor="model">Fits models</Label>
-                    <Input id="model" value={form.model ?? ""} onChange={(e) => update("model", e.target.value)} placeholder="e.g. 3DX, 4DX" />
-                  </div>
-                </>
-              )}
-
-              {kind !== "part" && (
-                <div className="space-y-2">
-                  <Label htmlFor="color">Color</Label>
-                  <Input id="color" value={form.color ?? ""} onChange={(e) => update("color", e.target.value)} />
-                </div>
-              )}
-              <div className="space-y-2">
-                <Label htmlFor="price">Price (OMR)</Label>
-                <Input
-                  id="price"
-                  type="number"
-                  inputMode="decimal"
-                  step="0.01"
-                  value={form.price ?? ""}
-                  onChange={(e) => update("price", e.target.value === "" ? null : Number(e.target.value))}
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="slug">URL Slug (auto)</Label>
-                <Input id="slug" value={form.slug ?? ""} placeholder={slugify(form.title)} onChange={(e) => update("slug", e.target.value)} />
-              </div>
+              <div className="space-y-2"><Label htmlFor="long">Full description</Label><Textarea id="long" rows={4} value={form.long_description ?? ""} onChange={(e) => update("long_description", e.target.value)} /></div>
+              <div className="grid sm:grid-cols-2 gap-4">{fieldDefs.filter((f) => f.label !== "Stock Status").map((f) => <div key={f.label} className="space-y-2"><Label htmlFor={`spec-${f.label}`}>{f.label}</Label>{f.options ? <select id={`spec-${f.label}`} value={specValues[f.label] ?? ""} onChange={(e) => setSpecValues((s) => ({ ...s, [f.label]: e.target.value }))} className={selectClass}><option value="">Not specified</option>{f.options.map((o) => <option key={o} value={o}>{o}</option>)}</select> : <Input id={`spec-${f.label}`} value={specValues[f.label] ?? ""} onChange={(e) => setSpecValues((s) => ({ ...s, [f.label]: e.target.value }))} />}</div>)}</div>
+              {extraSpecs.filter((s) => s.label !== "Stock Status").map((row, i) => <div key={i} className="flex gap-2"><Input aria-label="Specification label" value={row.label} onChange={(e) => setExtraSpecs((rows) => rows.map((r) => r === row ? { ...r, label: e.target.value } : r))} /><Input aria-label="Specification value" value={row.value} onChange={(e) => setExtraSpecs((rows) => rows.map((r) => r === row ? { ...r, value: e.target.value } : r))} /><Button type="button" variant="ghost" size="icon" aria-label="Remove specification" onClick={() => setExtraSpecs((rows) => rows.filter((r) => r !== row))}><Trash2 className="h-4 w-4" /></Button></div>)}
+              <Button type="button" variant="outline" size="sm" onClick={() => setExtraSpecs((rows) => [...rows, { label: "", value: "" }])}><Plus className="h-4 w-4" /> Add specification</Button>
+              {(["features", "variants", "options"] as const).map((key) => <div key={key} className="space-y-2"><Label htmlFor={key} className="capitalize">{key} (comma separated)</Label><Input id={key} value={csv(form[key])} onChange={(e) => update(key, parseCsv(e.target.value))} /></div>)}
+              <div className="space-y-2"><Label htmlFor="slug">URL name (automatic)</Label><Input id="slug" value={form.slug ?? ""} placeholder={slugify(form.title)} onChange={(e) => update("slug", e.target.value)} /></div>
+              {initial?.id && <RevisionHistory productId={initial.id} onRestored={() => { onSaved(); onClose(); }} />}
             </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="desc">Short description</Label>
-              <Textarea id="desc" rows={2} value={form.description ?? ""} onChange={(e) => update("description", e.target.value)} />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="long">Full description</Label>
-              <Textarea id="long" rows={4} value={form.long_description ?? ""} onChange={(e) => update("long_description", e.target.value)} />
-            </div>
-
-            {/* Live specification editor — mirrors the public spec table */}
-            <div className="border rounded-md p-4 space-y-4">
-              <div>
-                <h3 className="text-sm font-semibold">Specifications</h3>
-                <p className="text-xs text-muted-foreground">
-                  These rows render exactly like this in the public specification table. Blank rows
-                  are hidden.
-                </p>
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-3">
-                {fieldDefs.map((f) => (
-                  <div key={f.label} className="space-y-1.5">
-                    <Label htmlFor={`spec-${f.label}`} className="text-xs uppercase tracking-wider">
-                      {f.label}
-                    </Label>
-                    {f.options ? (
-                      <select
-                        id={`spec-${f.label}`}
-                        value={specValues[f.label] ?? ""}
-                        onChange={(e) =>
-                          setSpecValues((s) => ({ ...s, [f.label]: e.target.value }))
-                        }
-                        className={selectClass}
-                      >
-                        <option value="">—</option>
-                        {f.options.map((o) => (
-                          <option key={o} value={o}>{o}</option>
-                        ))}
-                      </select>
-                    ) : (
-                      <Input
-                        id={`spec-${f.label}`}
-                        value={specValues[f.label] ?? ""}
-                        placeholder={f.placeholder}
-                        onChange={(e) =>
-                          setSpecValues((s) => ({ ...s, [f.label]: e.target.value }))
-                        }
-                      />
-                    )}
-                  </div>
-                ))}
-              </div>
-
-              {extraSpecs.length > 0 && (
-                <div className="space-y-2">
-                  {extraSpecs.map((row, i) => (
-                    <div key={i} className="flex gap-2">
-                      <Input
-                        value={row.label}
-                        placeholder="Label"
-                        onChange={(e) =>
-                          setExtraSpecs((rows) =>
-                            rows.map((r, idx) => (idx === i ? { ...r, label: e.target.value } : r)),
-                          )
-                        }
-                      />
-                      <Input
-                        value={row.value}
-                        placeholder="Value"
-                        onChange={(e) =>
-                          setExtraSpecs((rows) =>
-                            rows.map((r, idx) => (idx === i ? { ...r, value: e.target.value } : r)),
-                          )
-                        }
-                      />
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        aria-label="Remove specification"
-                        onClick={() => setExtraSpecs((rows) => rows.filter((_, idx) => idx !== i))}
-                      >
-                        <Trash2 className="h-4 w-4 text-destructive" />
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => setExtraSpecs((rows) => [...rows, { label: "", value: "" }])}
-              >
-                <Plus className="h-4 w-4" /> Add custom specification
-              </Button>
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="features">Key features (comma separated)</Label>
-              <Input
-                id="features"
-                value={csv(form.features)}
-                onChange={(e) => update("features", parseCsv(e.target.value))}
-                placeholder="e.g. AC cabin, Low hours, Service history"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="variants">Variants (comma separated)</Label>
-              <Input
-                id="variants"
-                value={csv(form.variants)}
-                onChange={(e) => update("variants", parseCsv(e.target.value))}
-                placeholder="e.g. Standard, Long Reach, Heavy Duty"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="options">Options (comma separated)</Label>
-              <Input
-                id="options"
-                value={csv(form.options)}
-                onChange={(e) => update("options", parseCsv(e.target.value))}
-                placeholder="e.g. AC Cabin, GPS, Auxiliary Hydraulics"
-              />
-            </div>
-
-            <ImageUploader
-              value={form.images ?? []}
-              onChange={(v) => update("images", v)}
-              label={kind === "part" ? "Part photos" : "Multi-angle gallery"}
-            />
-
-            <div className="border rounded-md p-3 space-y-1">
-              <div className="font-medium text-sm">
-                Workflow status:{" "}
-                <span className={form.status === "published" ? "text-primary" : "text-amber-500"}>
-                  {form.status === "published"
-                    ? "Published"
-                    : form.status === "in_review"
-                      ? "In review"
-                      : "Draft"}
-                </span>
-              </div>
-              <div className="text-xs text-muted-foreground">
-                Drafts and items in review are saved but stay hidden from the public site until you
-                publish them.
-              </div>
-            </div>
-
-            {initial?.id && (
-              <RevisionHistory
-                productId={initial.id}
-                onRestored={() => {
-                  onSaved();
-                  onClose();
-                }}
-              />
-            )}
-          </div>
-
-          <div className="sticky bottom-0 flex flex-wrap items-center justify-end gap-2 px-4 sm:px-6 py-4 border-t bg-card rounded-b-lg">
-            <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
-            <Button
-              type="button"
-              variant="secondary"
-              disabled={busy}
-              onClick={(e) => submit(e as unknown as React.FormEvent, "draft")}
-            >
-              <FileEdit className="h-4 w-4" /> Save draft
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              disabled={busy}
-              onClick={(e) => submit(e as unknown as React.FormEvent, "in_review")}
-            >
-              <Save className="h-4 w-4" /> Send for review
-            </Button>
-            <Button type="submit" disabled={busy}>
-              {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-              Publish
-            </Button>
-          </div>
-
-        </form>
-      </div>
+          </details>
+          <p className="rounded-lg bg-muted p-3 text-xs text-muted-foreground">Publish shows this item in Home → Latest products and Inventory. Drafts remain hidden.</p>
+        </fieldset>
+        <div className="sticky bottom-0 flex flex-wrap justify-end gap-2 border-t bg-card p-4 rounded-b-xl">
+          <Button type="button" variant="ghost" disabled={busy} onClick={onClose}>Cancel</Button>
+          <Button type="button" variant="outline" disabled={busy} onClick={(e) => submit(e as unknown as React.FormEvent, "draft")}><FileEdit className="h-4 w-4" /> Save draft</Button>
+          <Button type="button" disabled={busy} onClick={(e) => submit(e as unknown as React.FormEvent, "published")}>{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} Publish product</Button>
+        </div>
+      </form>
     </div>
   );
 }

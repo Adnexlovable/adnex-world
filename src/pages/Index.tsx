@@ -4,6 +4,7 @@ import { Truck, Award, Globe } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
 import { Seo } from "@/components/Seo";
 import { HeroSection } from "@/components/adnex/HeroSection";
+import { LatestProducts } from "@/components/adnex/LatestProducts";
 
 import { MachinerySection } from "@/components/adnex/MachinerySection";
 import { CarsSection } from "@/components/adnex/CarsSection";
@@ -174,6 +175,7 @@ const Index = () => {
       <Header />
 
       <HeroSection />
+      <LatestProducts />
 
       {/* ABOUT */}
       <section id="about" className="section-seamless relative py-28 px-6 overflow-hidden">

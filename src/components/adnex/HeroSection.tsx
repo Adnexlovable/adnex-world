@@ -151,7 +151,7 @@ export const HeroSection = () => {
           className="mt-10 flex w-full flex-col justify-center gap-3 sm:mt-12 sm:w-auto sm:flex-row sm:gap-4"
         >
           <a
-            href="#selection"
+            href="#latest-products"
             className="bg-gradient-fire px-6 py-3.5 text-xs font-display uppercase tracking-[0.2em] text-primary-foreground shadow-fire transition-all hover:shadow-fire sm:px-8 sm:py-4 sm:text-sm sm:tracking-[0.24em] sm:min-w-60"
           >
             {t("hero.cta1")}
