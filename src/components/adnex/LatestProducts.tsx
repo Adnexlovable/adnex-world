@@ -38,10 +38,10 @@ export function LatestProducts() {
     if (p.kind === "part") return `/spare-parts/${slug}`;
     return `/machinery/${slugifyValue(p.category) || "equipment"}/${slugifyValue(p.brand) || "brand"}/${slug}`;
   };
-  return <section id="latest-products" className="scroll-mt-24 border-b border-border px-5 pb-16 pt-28 sm:px-6">
+  return <section id="inventory" className="scroll-mt-24 border-b border-border px-5 py-16 sm:px-6">
     <div className="mx-auto max-w-7xl">
       <div className="mb-8 flex flex-wrap justify-between items-end gap-5">
-        <div><p className="text-xs uppercase tracking-widest text-primary mb-3">ADNEX · B2B</p><h2 className="text-3xl font-semibold">{ar ? "أحدث المنتجات" : "Latest products"}</h2><p className="mt-3 text-sm text-muted-foreground">{ar ? "صور ومواصفات المنتجات المنشورة. يرجى تأكيد المخزون ومدة التوريد قبل الطلب." : "Published products with photos and specifications. Confirm stock and delivery before ordering."}</p></div>
+        <div><p className="text-xs uppercase tracking-widest text-primary mb-3">ADNEX · B2B</p><h2 className="text-3xl font-semibold">{ar ? "المخزون" : "Inventory"}</h2><p className="mt-3 text-sm text-muted-foreground">{ar ? "صور ومواصفات المنتجات المنشورة. يرجى تأكيد المخزون ومدة التوريد قبل الطلب." : "Published products with photos and specifications. Confirm stock and delivery before ordering."}</p></div>
         <Link to="/inventory" className="inline-flex items-center gap-2 text-sm text-primary">{ar ? "جميع المنتجات" : "View all products"}<ArrowRight className="h-4 w-4 rtl:rotate-180" /></Link>
       </div>
       {loading ? <div role="status" className="flex gap-2 py-10"><Loader2 className="h-5 w-5 animate-spin" />{ar ? "جارٍ التحميل…" : "Loading products…"}</div>
