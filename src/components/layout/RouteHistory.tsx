@@ -54,7 +54,9 @@ export function RouteHistoryProvider({ children }: { children: ReactNode }) {
     } else {
       const samePageReplacement = action === "REPLACE" && old?.url.split(/[?#]/)[0] === location.pathname;
       target = { key: location.key, url, y: samePageReplacement ? old.y : 0 };
-      restorePosition = samePageReplacement;
+      // Re-tapping the same #section link should jump to that section again.
+      const sameHashTap = samePageReplacement && !!location.hash && old?.url === url;
+      restorePosition = samePageReplacement && !sameHashTap;
       if (action === "REPLACE" && history.cursor >= 0) {
         history.entries[history.cursor] = target;
       } else if (action === "PUSH" && history.cursor >= 0) {

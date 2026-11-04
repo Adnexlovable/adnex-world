@@ -65,7 +65,7 @@ export function PartnershipDialog({ vertical, open, onOpenChange, mode = "apply"
       await submitPartnerApplication(parsed.data);
       toast.success(mode === "deck" ? "Application received — your deck is downloading" : "Application received — opening WhatsApp");
       if (mode === "deck") window.open(DECK_URL, "_blank", "noopener,noreferrer");
-      window.open(waLink(partnerWhatsAppMessage(parsed.data)), "_blank", "noopener,noreferrer");
+      else window.open(waLink(partnerWhatsAppMessage(parsed.data)), "_blank", "noopener,noreferrer");
       onOpenChange(false);
       setForm(blank(vertical));
     } catch (err) {
