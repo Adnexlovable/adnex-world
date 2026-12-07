@@ -25,6 +25,7 @@ import AdminPartners from "./pages/admin/AdminPartners.tsx";
 import AdminSeo from "./pages/admin/AdminSeo.tsx";
 import AdminLeases from "./pages/admin/AdminLeases.tsx";
 import InvestorPortal from "./pages/InvestorPortal.tsx";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 import { AuthProvider } from "./hooks/useAuth";
 
@@ -85,6 +86,7 @@ const App = () => (
             </Routes>
           </AuthProvider>
         </BrowserRouter>
+        <SpeedInsights />
       </TooltipProvider>
     </LanguageProvider>
   </QueryClientProvider>
