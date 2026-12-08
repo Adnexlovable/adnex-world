@@ -68,7 +68,7 @@ export const Seo = ({ title, description, path, image, ogTitle, ogDescription, n
       <link rel="canonical" href={url} />
       {noindex && <meta name="robots" content="noindex, nofollow" />}
 
-      <meta property="og:site_name" content="ADNEX" />
+      <meta property="og:site_name" content="ADNEX World — ADNEX Solution" />
       <meta property="og:title" content={shareTitle} />
       <meta property="og:description" content={shareDescription} />
       <meta property="og:url" content={url} />

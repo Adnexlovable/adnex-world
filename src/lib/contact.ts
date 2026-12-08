@@ -1,20 +1,27 @@
+import { CORPORATE } from "@/lib/corporate";
+
 export const CONTACT = {
   whatsapp: "96898675132",
-  whatsappDisplay: "+968 9867 5132",
-  phone: "+968 9867 5132",
-  email: "contactadnex@gmail.com",
-  address: "Muscat, Sultanate of Oman",
+  whatsappDisplay: CORPORATE.phone,
+  phone: CORPORATE.phone,
+  businessPhone: CORPORATE.businessPhone,
+  email: CORPORATE.email,
+  supportEmail: CORPORATE.supportEmail,
+  address: CORPORATE.headquarters,
   mapEmbed:
-    "https://www.google.com/maps?q=Muscat,Oman&hl=en&z=11&output=embed",
+    "https://www.google.com/maps?q=Ghala+Industrial+Area,Muscat,Oman&hl=en&z=13&output=embed",
 };
 
-/** Legally registered entity behind the ADNEX brand. */
+/** Legally registered entity behind the ADNEX brands. */
 export const COMPANY = {
-  legalName: "Adnan Trading Services LLC",
-  crNumber: "1634293",
+  brandName: CORPORATE.brandName,
+  legalName: CORPORATE.legalName,
+  crNumber: CORPORATE.crNumber,
+  taxID: CORPORATE.taxID,
+  mociipLicense: CORPORATE.mociipLicense,
+  importCode: CORPORATE.importCode,
   city: "Muscat, Sultanate of Oman",
-  legalLine:
-    "Adnan Trading Services LLC | CR No. 1634293 | Muscat, Sultanate of Oman",
+  legalLine: `${CORPORATE.legalName} | CR No. ${CORPORATE.crNumber} | Muscat, Sultanate of Oman`,
 };
 
 export const SOCIALS = [
