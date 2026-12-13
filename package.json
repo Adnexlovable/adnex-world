@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && SSR_ASSET_MANIFEST=dist/.vite/manifest.json vite build --ssr src/entry-server.tsx --outDir dist-server && tsx scripts/prerender-html.ts",
+    "build": "vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",

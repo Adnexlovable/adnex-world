@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import fs from "fs";
@@ -26,6 +27,29 @@ function clientAssetUrls(): Plugin {
   };
 }
 
+/** Vercel runs `vite build`. Prerender in that same build so each route's HTML is in dist. */
+function prerenderAfterClientBuild(mode: string): Plugin {
+  return {
+    name: "adnex-prerender",
+    apply: "build",
+    closeBundle() {
+      if (mode !== "production" || process.env.ADNEX_SSR_BUILD === "1") return;
+      const shared = { ...process.env, ADNEX_SSR_BUILD: "1", SSR_ASSET_MANIFEST: "dist/.vite/manifest.json" };
+      const ssr = spawnSync(
+        process.execPath,
+        [path.resolve("node_modules/vite/bin/vite.js"), "build", "--ssr", "src/entry-server.tsx", "--outDir", "dist-server"],
+        { stdio: "inherit", env: shared },
+      );
+      if (ssr.status !== 0) throw new Error("SSR build failed");
+      const html = spawnSync(process.execPath, [path.resolve("node_modules/tsx/dist/cli.mjs"), "scripts/prerender-html.ts"], {
+        stdio: "inherit",
+        env: process.env,
+      });
+      if (html.status !== 0) throw new Error("HTML prerender failed");
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode, isSsrBuild }) => ({
   server: {
@@ -40,6 +64,7 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
     isSsrBuild && clientAssetUrls(),
     !isSsrBuild && mcpPlugin(),
     mode === "development" && componentTagger(),
+    !isSsrBuild && prerenderAfterClientBuild(mode),
   ].filter(Boolean),
   build: {
     manifest: true,
