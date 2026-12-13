@@ -1,5 +1,5 @@
 import { useRef, useCallback } from "react";
-import { Link } from "react-router-dom";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import parallaxBg from "@/assets/parallax-machinery.jpg";
 import { MACHINERY_CATEGORIES, type MachineryBrand } from "@/data/machinery";

@@ -1,6 +1,7 @@
 import { PageNavigation } from "@/components/adnex/PageNavigation";
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 import { ChevronRight } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
 import { Seo } from "@/components/Seo";
@@ -13,6 +14,7 @@ import { fetchCarProducts, type CatalogProduct } from "@/lib/catalog";
 import { listingForModel, listingPath } from "@/data/showcase";
 import NotFound from "./NotFound";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { forSaleTitle, SITE_URL } from "@/lib/site";
 
 const BrandDetail = () => {
   const { t } = useLanguage();
@@ -39,16 +41,16 @@ const BrandDetail = () => {
   return (
     <div className="min-h-screen text-foreground overflow-x-hidden">
       <Seo
-        title={`${brand.name} ${t(`cars.cat.${brand.category}`, brand.category)} in Oman | ADNEX`.slice(0, 60)}
-        description={`Explore ${brand.models.length} ${brand.name} ${brand.category.toLowerCase()} available for import and delivery in Oman through ADNEX.`}
+        title={forSaleTitle(brand.name)}
+        description={`Buy ${brand.name} vehicles in Muscat, Oman. ADNEX supplies ${brand.models.length} ${brand.category.toLowerCase()} models with delivery from Ghala Industrial Area.`}
         path={`/cars/${brand.id}`}
         jsonLd={[
           {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Vehicles", item: "https://adnex.world/#cars" },
-              { "@type": "ListItem", position: 2, name: brand.name, item: `https://adnex.world/cars/${brand.id}` },
+              { "@type": "ListItem", position: 1, name: "Vehicles", item: `${SITE_URL}/#cars` },
+              { "@type": "ListItem", position: 2, name: brand.name, item: `${SITE_URL}/cars/${brand.id}` },
             ],
           },
           {
@@ -68,7 +70,7 @@ const BrandDetail = () => {
                   "@type": "Offer",
                   availability: "https://schema.org/InStock",
                   priceCurrency: "OMR",
-                  url: `https://adnex.world/cars/${brand.id}`,
+                  url: `${SITE_URL}/cars/${brand.id}`,
                 },
               },
             })),

@@ -90,6 +90,11 @@ export const Footer = () => {
             {CORPORATE.legalName} · CR {CORPORATE.crNumber} · TIN {CORPORATE.taxID} · MoCIIP {CORPORATE.mociipLicense} · Import Code {CORPORATE.importCode}
           </p>
           <p className="text-[11px] leading-relaxed text-muted-foreground/80">{CORPORATE.headquarters}</p>
+          <p className="text-[11px] leading-relaxed text-muted-foreground/80">
+            <a className="hover:text-primary" href={`tel:${CONTACT.phone.replace(/\s/g, "")}`} dir="ltr">{CONTACT.phone}</a>
+            {" · "}
+            <a className="hover:text-primary" href={waLink()} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </p>
           <p className="pt-2 text-[11px] leading-relaxed text-muted-foreground/70" dir="ltr">
             {CORPORATE.copyright}
           </p>

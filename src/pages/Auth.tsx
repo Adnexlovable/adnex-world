@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { Loader2, ShieldCheck } from "lucide-react";
+import { Seo } from "@/components/Seo";
 
 const schema = z.object({
   email: z.string().trim().email().max(255),
@@ -98,6 +99,12 @@ export default function Auth() {
         }}
       />
 
+      <Seo
+        title="Admin Sign In | ADNEX"
+        description="Private sign-in for the ADNEX admin and investor tools."
+        path="/auth"
+        noindex
+      />
       <div className="relative w-full max-w-sm">
         <div className="text-center mb-8">
           <Link to="/" className="font-display text-3xl tracking-[0.35em] text-gradient-fire">

@@ -1,10 +1,16 @@
-import { Link } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 import { motion, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
-import heroBg from "@/assets/hero-bg.jpg";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useScrollParallax } from "@/hooks/useScrollParallax";
+
+const HERO_SRCSET = {
+  avif: "/hero/hero-640.avif 640w, /hero/hero-960.avif 960w, /hero/hero-1280.avif 1280w",
+  webp: "/hero/hero-640.webp 640w, /hero/hero-960.webp 960w, /hero/hero-1280.webp 1280w",
+  jpg: "/hero/hero-640.jpg 640w, /hero/hero-960.jpg 960w, /hero/hero-1280.jpg 1280w",
+};
 
 export const HeroSection = () => {
   const { t } = useLanguage();
@@ -51,14 +57,33 @@ export const HeroSection = () => {
         className="absolute -inset-y-[12%] inset-x-0 z-0 will-change-transform"
         style={{ transform: "translate3d(0, 0, 0)" }}
       >
-        <img
-          src={heroBg}
-          alt={t("hero.imageAlt")}
-          className="h-full w-full object-cover object-center opacity-90"
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-        />
+        <Helmet>
+          <link
+            rel="preload"
+            as="image"
+            href="/hero/hero-640.avif"
+            imageSrcSet={HERO_SRCSET.avif}
+            imageSizes="100vw"
+            type="image/avif"
+            fetchPriority="high"
+          />
+        </Helmet>
+        <picture>
+          <source type="image/avif" srcSet={HERO_SRCSET.avif} sizes="100vw" />
+          <source type="image/webp" srcSet={HERO_SRCSET.webp} sizes="100vw" />
+          <img
+            src="/hero/hero-1280.jpg"
+            srcSet={HERO_SRCSET.jpg}
+            sizes="100vw"
+            alt={t("hero.imageAlt")}
+            width={1280}
+            height={720}
+            className="h-full w-full object-cover object-center opacity-90"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
       </div>
 
       <div
@@ -127,13 +152,19 @@ export const HeroSection = () => {
           {t("hero.tag")}
         </motion.p>
 
+        <p
+          aria-hidden="true"
+          className="hero-title mt-5 font-display text-[3.25rem] leading-none tracking-[0.1em] text-gradient-fire xs:text-6xl sm:mt-6 sm:text-7xl md:text-8xl lg:text-[9rem]"
+        >
+          ADNEX
+        </p>
         <motion.h1
           initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
           animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="hero-title mt-5 font-display text-[3.25rem] leading-none tracking-[0.1em] text-gradient-fire xs:text-6xl sm:mt-6 sm:text-7xl md:text-8xl lg:text-[9rem]"
+          className="mt-4 max-w-4xl text-balance font-display text-xl uppercase leading-tight tracking-[0.12em] text-foreground sm:text-2xl md:text-4xl"
         >
-          ADNEX
+          {t("hero.h1")}
         </motion.h1>
 
         <motion.p

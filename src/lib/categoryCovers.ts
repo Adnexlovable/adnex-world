@@ -37,6 +37,7 @@ export interface CoverSources {
   webp: string;
   jpeg: string;
   src: string;
+  preload: string;
 }
 
 /** Returns the `<picture>` sources for a category, or null when unmapped. */
@@ -48,5 +49,6 @@ export const getCategoryCover = (categoryId: string): CoverSources | null => {
     webp: srcSet(base, "webp"),
     jpeg: srcSet(base, "jpg"),
     src: url(base, 800, "jpg"),
+    preload: url(base, 480, "avif") || url(base, 480, "webp") || url(base, 800, "jpg"),
   };
 };

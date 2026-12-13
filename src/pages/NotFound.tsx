@@ -1,5 +1,6 @@
 import { PageNavigation } from "@/components/adnex/PageNavigation";
 import { useLocation } from "react-router-dom";
+import { LocaleLink } from "@/components/LocaleLink";
 import { useEffect } from "react";
 import { Seo } from "@/components/Seo";
 
@@ -14,7 +15,7 @@ const NotFound = () => {
     <div className="flex min-h-screen items-center justify-center bg-muted">
       <Seo
         title="Page Not Found | ADNEX Oman"
-        description="The page you are looking for does not exist. Browse ADNEX heavy machinery, premium 4x4 vehicles and outdoor equipment in Oman."
+        description="This page does not exist. Browse heavy machinery, spare parts and 4x4 vehicles for sale in Muscat, Oman."
         path={location.pathname}
         noindex
       />
@@ -22,9 +23,9 @@ const NotFound = () => {
         <PageNavigation fallbackTo="/#home" items={[{ label: "Home", to: "/#home" }, { label: "Page not found" }]} />
         <h1 className="mb-4 text-4xl font-bold">404</h1>
         <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
+        <LocaleLink to="/" className="text-primary underline hover:text-primary/90">
           Return to Home
-        </a>
+        </LocaleLink>
       </div>
     </div>
   );

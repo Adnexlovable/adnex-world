@@ -1,5 +1,6 @@
 import { ReactNode, useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import {
@@ -37,9 +38,17 @@ export default function AdminLayout() {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 
+  const robots = (
+    <Helmet>
+      <title>Admin | ADNEX</title>
+      <meta name="robots" content="noindex, nofollow" />
+    </Helmet>
+  );
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
+        {robots}
         <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
       </div>
     );
@@ -53,6 +62,7 @@ export default function AdminLayout() {
   if (!isAdmin && !isSuperAdmin) {
     return (
       <div className="min-h-screen flex items-center justify-center p-6">
+        {robots}
         <div className="max-w-md text-center space-y-4">
           <ShieldAlert className="h-12 w-12 mx-auto text-destructive" />
           <h1 className="text-2xl font-semibold">Not Authorized</h1>
@@ -71,6 +81,7 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-screen flex bg-background">
+      {robots}
       {/* Mobile top bar */}
       <header className="md:hidden fixed top-0 inset-x-0 z-40 h-14 flex items-center justify-between px-4 border-b bg-background/95 backdrop-blur">
         <button onClick={() => setOpen(!open)} aria-label="Toggle menu" className="p-2">

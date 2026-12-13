@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Menu, X, MessageCircle, Building2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Link } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 import { waLink } from "@/lib/contact";
 import { EcosystemLinks } from "@/components/adnex/EcosystemLinks";
 import { CorporateDialog, type CorporateDialogView } from "@/components/adnex/CorporateDialog";
@@ -12,13 +13,13 @@ export const Header = () => {
   const [open, setOpen] = useState(false);
   const [corporateDialog, setCorporateDialog] = useState<CorporateDialogView>(null);
   const { t, lang, setLang } = useLanguage();
+  const location = useLocation();
 
   const links = [
     { href: "/#home", label: t("nav.home") },
     { href: "/#about", label: t("nav.about") },
     { href: "/#machinery", label: t("nav.machinery") },
-    { href: "/inventory", label: "Inventory" },
-    { href: "/investor", label: "Investor Portal" },
+    { href: "/inventory", label: lang === "ar" ? "المخزون" : "Inventory" },
     { href: "/#cars", label: t("nav.cars") },
     { href: "/#spare-parts", label: t("nav.spareParts") },
     { href: "/#investment", label: t("nav.investment") },
@@ -52,6 +53,10 @@ export const Header = () => {
       if (frame) cancelAnimationFrame(frame);
     };
   }, []);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname]);
 
   return (
     <>

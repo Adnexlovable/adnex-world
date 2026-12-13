@@ -1,6 +1,7 @@
 import { PageNavigation } from "@/components/adnex/PageNavigation";
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 import { ChevronRight, Loader2 } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
 import { Seo } from "@/components/Seo";
@@ -13,6 +14,7 @@ import { listingForModel, listingPath } from "@/data/showcase";
 import { fetchBrandProducts, powerOrHours, type CatalogProduct } from "@/lib/catalog";
 import NotFound from "./NotFound";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { forSaleTitle, SITE_URL } from "@/lib/site";
 
 const MachineryBrandDetail = () => {
   const { t } = useLanguage();
@@ -74,17 +76,17 @@ const MachineryBrandDetail = () => {
   return (
     <div className="min-h-screen text-foreground overflow-x-hidden">
       <Seo
-        title={`${brand.name} ${t(`machinery.cat.${category.id}`, category.name)} | ADNEX Oman`.slice(0, 60)}
-        description={`${brand.name} ${category.name.toLowerCase()} stock supplied by ADNEX in Oman — live availability, specifications and WhatsApp enquiry.`}
+        title={forSaleTitle(`${brand.name} ${category.name}`)}
+        description={`${brand.name} ${category.name.toLowerCase()} for sale in Muscat, Oman. Live availability, specifications and WhatsApp enquiry from Ghala Industrial Area.`}
         path={`/machinery/${category.id}/${brand.id}`}
         jsonLd={[
           {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Machinery", item: "https://adnex.world/#machinery" },
-              { "@type": "ListItem", position: 2, name: category.name, item: `https://adnex.world/machinery/${category.id}` },
-              { "@type": "ListItem", position: 3, name: brand.name, item: `https://adnex.world/machinery/${category.id}/${brand.id}` },
+              { "@type": "ListItem", position: 1, name: "Machinery", item: `${SITE_URL}/#machinery` },
+              { "@type": "ListItem", position: 2, name: category.name, item: `${SITE_URL}/machinery/${category.id}` },
+              { "@type": "ListItem", position: 3, name: brand.name, item: `${SITE_URL}/machinery/${category.id}/${brand.id}` },
             ],
           },
           {
@@ -104,7 +106,7 @@ const MachineryBrandDetail = () => {
                   "@type": "Offer",
                   availability: "https://schema.org/InStock",
                   priceCurrency: "OMR",
-                  url: `https://adnex.world/machinery/${category.id}/${brand.id}`,
+                  url: `${SITE_URL}/machinery/${category.id}/${brand.id}`,
                 },
               },
             })),
@@ -129,6 +131,7 @@ const MachineryBrandDetail = () => {
             </p>
             <h1 className="font-display text-2xl sm:text-4xl md:text-6xl uppercase tracking-wider break-words">
               {brand.name} <span className="text-gradient-fire">{t("brand.stock")}</span>
+              <span className="mt-2 block text-base tracking-[0.16em] text-foreground sm:text-lg md:text-2xl">{t("local.forSale")}</span>
             </h1>
           </div>
         </div>

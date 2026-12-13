@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
+import { Seo } from "@/components/Seo";
 
 export default function ResetPassword() {
   const nav = useNavigate();
@@ -44,6 +45,7 @@ export default function ResetPassword() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
+      <Seo title="Reset Password | ADNEX" description="Private password reset for ADNEX admin accounts." path="/reset-password" noindex />
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle>Set a new password</CardTitle>

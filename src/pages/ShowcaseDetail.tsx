@@ -13,29 +13,30 @@ import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
 import { EnquireButton } from "@/components/adnex/EnquireButton";
 import { ShowcaseGallery } from "@/components/adnex/ShowcaseGallery";
 import { getShowcaseListing, type ShowcaseListing } from "@/data/showcase";
-import { fetchProductBySlug, slugifyValue } from "@/lib/catalog";
+import { fetchProductBySlug } from "@/lib/catalog";
 import { resolveImageUrls } from "@/lib/productImages";
+import { listingFromProduct, usePrefetchListing } from "@/lib/prefetch";
+import { absoluteUrl, forSaleTitle, localizePath, SITE_URL, stripLocale } from "@/lib/site";
 import { useLanguage } from "@/contexts/LanguageContext";
 import NotFound from "./NotFound";
 
 /** Tier 3 deep detail page for machinery, vehicles and spare parts. */
 const ShowcaseDetail = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const location = useLocation();
   const { previousUrl } = useRouteHistory();
   const { slug } = useParams<{ slug: string }>();
   const seoO = useSeoOverrides(slug ? `product:${slug}` : undefined);
   const staticListing = slug ? getShowcaseListing(slug) : undefined;
+  const prefetched = usePrefetchListing(slug);
 
-  const [dbListing, setDbListing] = useState<ShowcaseListing | null>(null);
-  const [loading, setLoading] = useState(true);
-
+  const [dbListing, setDbListing] = useState<ShowcaseListing | null>(prefetched);
+  const [loading, setLoading] = useState(!staticListing && !prefetched);
 
   // Admin-created inventory renders through the same Tier-3 template.
   useEffect(() => {
     if (!slug) return;
     let active = true;
-    setLoading(true);
     (async () => {
       const product = await fetchProductBySlug(slug);
       if (!active) return;
@@ -51,34 +52,31 @@ const ShowcaseDetail = () => {
           : [];
       const urls = (await resolveImageUrls(paths)).filter(Boolean);
       if (!active) return;
-      setDbListing({
-        kind: product.kind === "car" ? "car" : product.kind === "part" ? "part" : "machinery",
-        slug: product.slug,
-        category: slugifyValue(product.category) || "spare-parts",
-        categoryName: product.category ?? "Inventory",
-        brand: product.brand ? slugifyValue(product.brand) : undefined,
-        brandName: product.brand ?? undefined,
-        title: product.title,
-        tagline: product.model ?? product.brand ?? product.category ?? "",
-        description: product.long_description || product.description || "",
-        gallery: urls.map((src, i) => ({
-          src,
-          caption: i === 0 ? product.title : `${product.title} — view ${i + 1}`,
-        })),
-        headline: product.specs[0]?.value ?? "",
-        specs: product.specs,
-        features: product.features ?? [],
-      });
+      setDbListing(
+        listingFromProduct(
+          product,
+          urls.map((src, i) => ({
+            src,
+            caption: i === 0 ? product.title : `${product.title} — view ${i + 1}`,
+          })),
+        ),
+      );
       setLoading(false);
     })();
     return () => {
       active = false;
     };
-  }, [slug, staticListing]);
+  }, [slug]);
 
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center text-primary">
+        <Seo
+          title={forSaleTitle(slug || "Machinery")}
+          description="Heavy machinery, spare parts and 4x4 vehicles for sale in Muscat, Oman."
+          path={location.pathname}
+        />
+        <h1 className="sr-only">{slug}</h1>
         <Loader2 className="h-6 w-6 animate-spin" />
       </div>
     );
@@ -88,7 +86,7 @@ const ShowcaseDetail = () => {
   if (!listing) return <NotFound />;
 
   const crumbs: PageCrumb[] = [{ label: t("nav.home"), to: "/#home" }];
-  const fromInventory = previousUrl?.split(/[?#]/)[0] === "/inventory";
+  const fromInventory = stripLocale(previousUrl?.split(/[?#]/)[0] || "") === "/inventory";
   const category = listing.kind === "machinery" ? getMachineryCategory(listing.category) : undefined;
   const machineryBrand = category?.brands.find((brand) => brand.id === listing.brand);
   const carBrand = listing.kind === "car" && listing.brand ? BRANDS[listing.brand] : undefined;
@@ -110,17 +108,20 @@ const ShowcaseDetail = () => {
   }
   const backTo = crumbs[crumbs.length - 1].to || "/inventory";
   crumbs.push({ label: listing.title });
-  const url = `https://adnex.world${location.pathname}`;
+  const url = absoluteUrl(localizePath(stripLocale(location.pathname), lang));
 
   return (
     <div className="min-h-screen text-foreground overflow-x-hidden">
       <Seo
-        title={seoO.title || `${listing.title} | ADNEX Oman`.slice(0, 60)}
-        description={seoO.description || (listing.description || listing.title).slice(0, 155)}
+        title={seoO.title || forSaleTitle(listing.title)}
+        description={seoO.description || `${listing.description || listing.title} For sale in Muscat, Oman.`.slice(0, 160)}
         ogTitle={seoO.og_title}
         ogDescription={seoO.og_description}
         path={location.pathname}
-        image={seoO.image_url || listing.gallery[0]?.src}
+        image={
+          seoO.image_url ||
+          (listing.gallery[0]?.src && !/supabase\.co/i.test(listing.gallery[0].src) ? listing.gallery[0].src : undefined)
+        }
         jsonLd={[
           {
             "@context": "https://schema.org",
@@ -152,7 +153,7 @@ const ShowcaseDetail = () => {
               "@type": "ListItem",
               position: index + 1,
               name: crumb.label,
-              item: crumb.to ? `https://adnex.world${crumb.to}` : url,
+              item: crumb.to ? `${SITE_URL}${stripLocale(crumb.to.split("#")[0])}${crumb.to.includes("#") ? `#${crumb.to.split("#")[1]}` : ""}` : url,
             })),
           },
         ]}
@@ -175,6 +176,7 @@ const ShowcaseDetail = () => {
             <h1 className="font-display text-3xl md:text-5xl uppercase tracking-wider mb-3 break-words">
               {listing.title}
             </h1>
+            <p className="mb-4 text-sm uppercase tracking-[0.18em] text-primary">{t("local.forSale")}</p>
             {listing.tagline && (
               <p className="font-display text-sm uppercase tracking-[0.25em] text-gradient-fire mb-6">
                 {listing.tagline}

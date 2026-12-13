@@ -18,7 +18,7 @@ import { toast } from "sonner";
 import { Loader2, Save, Sparkles, Check } from "lucide-react";
 import { SHOWCASE_LISTINGS } from "@/data/showcase";
 
-const SITE_URL = "https://adnex.world";
+const SITE_URL = "https://www.adnex.world";
 
 const IMAGE_PRESETS = [
   { label: "Investment banner", value: "/og-investment.jpg" },
@@ -265,7 +265,7 @@ export default function AdminSeo() {
                 <p className="text-xs text-muted-foreground">{form.description.length} characters — aim for 50–160.</p>
               </div>
               <div className="rounded-md border p-4 bg-card/50">
-                <div className="text-xs text-muted-foreground">adnex.world</div>
+                <div className="text-xs text-muted-foreground">www.adnex.world</div>
                 <div className="text-primary text-lg leading-snug line-clamp-2">{form.title || "Page title"}</div>
                 <div className="text-sm text-muted-foreground line-clamp-2">{form.description || "Description"}</div>
               </div>
@@ -300,7 +300,7 @@ export default function AdminSeo() {
                   <img src={absolute(form.image_url)} alt="Share preview" className="w-full aspect-[1200/630] object-cover" />
                 )}
                 <div className="p-4">
-                  <div className="text-xs uppercase text-muted-foreground">adnex.world</div>
+                  <div className="text-xs uppercase text-muted-foreground">www.adnex.world</div>
                   <div className="font-semibold line-clamp-2">{shareTitle || "Share headline"}</div>
                   <div className="text-sm text-muted-foreground line-clamp-2">{shareDescription || "Share text"}</div>
                 </div>

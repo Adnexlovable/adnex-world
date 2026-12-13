@@ -1,5 +1,6 @@
 import { MessageCircle, Phone, Mail, MapPin, Instagram, Facebook, Linkedin, Globe } from "lucide-react";
-import { CONTACT, SOCIALS, waLink } from "@/lib/contact";
+import { COMPANY, CONTACT, SOCIALS, waLink } from "@/lib/contact";
+import { MAPS_URL } from "@/lib/site";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const socialIcon = (id: string) => {
@@ -23,6 +24,7 @@ export const ContactSection = () => {
             {t("contact.title")} <span className="text-gradient-fire">{t("contact.us")}</span>
           </h2>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">{t("contact.intro")}</p>
+          <p className="mt-3 text-sm text-foreground">{COMPANY.legalName}</p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-8">
@@ -89,6 +91,16 @@ export const ContactSection = () => {
                   {t("contact.location")}
                 </p>
                 <p className="font-display text-xl text-foreground">{CONTACT.address}</p>
+                <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-sm text-primary underline-offset-4 hover:underline">
+                  {t("contact.openMaps")}
+                </a>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-5 border border-border bg-card p-6">
+              <div className="min-w-0">
+                <p className="font-display text-xs uppercase tracking-[0.3em] text-muted-foreground">{t("contact.hours")}</p>
+                <p className="font-display text-xl text-foreground">{t("contact.hoursValue")}</p>
               </div>
             </div>
           </div>

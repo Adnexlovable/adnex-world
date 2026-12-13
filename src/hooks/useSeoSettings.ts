@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { isStaleSeoCopy } from "@/lib/site";
 
 export interface SeoSettings {
   title: string;
@@ -25,12 +26,15 @@ export function useSeoSettings(id: string, fallback: SeoSettings) {
       .maybeSingle()
       .then(({ data }) => {
         if (!active || !data) return;
+        const title = !data.title || isStaleSeoCopy(data.title) ? fallback.title : data.title;
+        const description =
+          !data.description || isStaleSeoCopy(data.description) ? fallback.description : data.description;
         setSettings({
-          title: data.title || fallback.title,
-          description: data.description || fallback.description,
-          og_title: data.og_title || data.title || fallback.og_title,
+          title,
+          description,
+          og_title: !data.og_title || isStaleSeoCopy(data.og_title) ? title : data.og_title,
           og_description:
-            data.og_description || data.description || fallback.og_description,
+            !data.og_description || isStaleSeoCopy(data.og_description) ? description : data.og_description,
           image_url: data.image_url || fallback.image_url,
         });
       });

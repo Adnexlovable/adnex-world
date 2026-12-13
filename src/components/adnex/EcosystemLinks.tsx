@@ -24,20 +24,7 @@ export const EcosystemLinks = ({ className, onNavigate }: EcosystemLinksProps) =
           <span className="min-w-0 break-words">{division.name}</span>
           <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
         </a>
-        <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
-          <span>{division.description}</span>
-          {"secondaryUrl" in division && (
-            <a
-              href={division.secondaryUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={onNavigate}
-              className="text-primary/80 underline-offset-4 hover:text-primary hover:underline"
-            >
-              adnexpos.shop
-            </a>
-          )}
-        </div>
+        <div className="mt-1 text-[11px] text-muted-foreground">{division.description}</div>
       </div>
     ))}
   </div>

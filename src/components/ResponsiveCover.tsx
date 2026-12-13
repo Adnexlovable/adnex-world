@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { getCategoryCover } from "@/lib/categoryCovers";
 import { cn } from "@/lib/utils";
 
@@ -42,6 +43,11 @@ export const ResponsiveCover = ({
 
   return (
     <picture>
+      {priority && cover.preload && (
+        <Helmet>
+          <link rel="preload" as="image" href={cover.preload} imageSrcSet={cover.avif} imageSizes={sizes} type="image/avif" fetchPriority="high" />
+        </Helmet>
+      )}
       <source type="image/avif" srcSet={cover.avif} sizes={sizes} />
       <source type="image/webp" srcSet={cover.webp} sizes={sizes} />
       <img src={cover.src} srcSet={cover.jpeg} {...imgProps} />

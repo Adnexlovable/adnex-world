@@ -1,6 +1,8 @@
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, ReactNode } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { languageFromPath, localizeHref, type Lang } from "@/lib/site";
 
-export type Language = "en" | "ar";
+export type Language = Lang;
 
 type Dict = Record<string, string>;
 
@@ -22,12 +24,13 @@ const en: Dict = {
   "nav.enquireWhatsApp": "Enquire on WhatsApp",
 
   // Hero
-  "hero.tag": "Est. 2014 — Sultanate of Oman",
-  "hero.subtitle": "Heavy Machinery • Luxury 4×4 • Spare Parts",
+  "hero.tag": "Est. 2014 — Ghala Industrial Area, Muscat",
+  "hero.h1": "Heavy Machinery, Spare Parts and 4x4 for Sale in Muscat",
+  "hero.subtitle": "Heavy Machinery • Spare Parts • 4×4 Vehicles in Oman",
+  "hero.imageAlt": "Heavy machinery and 4x4 vehicles at ADNEX, Ghala Industrial Area, Muscat",
   "hero.cta1": "Request a Quote",
   "hero.cta2": "Explore Products",
   "hero.scroll": "Scroll to about section",
-  "hero.imageAlt": "ADNEX premium machinery and automotive display",
 
   // About
   "about.tag": "Who We Are",
@@ -35,7 +38,7 @@ const en: Dict = {
   "about.titleAccent": "Toughest",
   "about.title2": "Terrain",
   "about.p1":
-    "ADNEX has led the heavy equipment and premium automotive import sector in the Sultanate of Oman for over a decade. We source, verify and deliver machinery and vehicles that perform under the region's harshest operating conditions.",
+    "ADNEX has led the heavy equipment and premium automotive trade in Muscat for over a decade. From our yard in Ghala Industrial Area we source, verify and deliver machinery, JCB spare parts and 4x4 vehicles across Oman.",
   "about.p2":
     "From JCB and CAT construction fleets to luxury 4×4 platforms and expedition-grade touring equipment, every unit is inspected, documented and supported by a full logistics chain — import, customs clearance and on-site delivery.",
   "about.stat.years": "Years in Operation",
@@ -56,7 +59,7 @@ const en: Dict = {
   "machinery.title": "Machinery",
   "machinery.titleAccent": "Section",
   "machinery.intro":
-    "GCC-focused equipment categories. Top global brands. Pick a brand to open its dedicated stock page.",
+    "Heavy machinery for sale in Muscat, Oman. Top global brands — pick a brand to open its stock page.",
   "machinery.explore": "Explore Equipment",
   "machinery.selectBrand": "Select Brand → View Stock",
   "machinery.cat.backhoe-loader": "Backhoe Loader",
@@ -81,7 +84,7 @@ const en: Dict = {
   "spare.title": "Machinery",
   "spare.titleAccent": "Spare Parts",
   "spare.intro":
-    "Engines, hydraulics, undercarriage and wear parts sourced for construction fleets across Oman.",
+    "JCB spare parts in Oman, plus engines, hydraulics, undercarriage and wear parts for construction fleets in Muscat.",
   "spare.subject": "Spare part",
 
   // Investment
@@ -131,7 +134,12 @@ const en: Dict = {
   "contact.tag": "Get in Touch",
   "contact.title": "Contact",
   "contact.us": "Us",
-  "contact.intro": "Visit our showroom in Muscat or reach our team directly.",
+  "contact.intro": "Visit Adnan Trading Services LLC (ADNEX) in Ghala Industrial Area, Muscat, or message us on WhatsApp.",
+  "contact.hours": "Hours",
+  "contact.hoursValue": "Saturday–Thursday, 08:00–19:00",
+  "contact.openMaps": "Open in Google Maps",
+  "local.forSale": "For sale in Muscat, Oman",
+  "seo.homeDescription": "Buy heavy machinery, JCB spare parts and 4x4 vehicles in Muscat, Oman. ADNEX — Adnan Trading Services LLC, Ghala Industrial Area. WhatsApp +968 9867 5132.",
   "contact.whatsapp": "WhatsApp",
   "contact.phone": "Phone",
   "contact.email": "Email",
@@ -261,19 +269,20 @@ const ar: Dict = {
   "nav.toggleLanguage": "تغيير اللغة",
   "nav.enquireWhatsApp": "استفسر عبر واتساب",
 
-  "hero.tag": "تأسست 2014 — سلطنة عُمان",
-  "hero.subtitle": "معدات ثقيلة • سيارات فاخرة • قطع غيار",
+  "hero.tag": "تأسست 2014 — المنطقة الصناعية بغلا، مسقط",
+  "hero.h1": "معدات ثقيلة وقطع غيار وسيارات دفع رباعي للبيع في مسقط",
+  "hero.subtitle": "معدات ثقيلة • قطع غيار • سيارات دفع رباعي في عُمان",
+  "hero.imageAlt": "معدات ثقيلة وسيارات دفع رباعي لدى أدنكس في المنطقة الصناعية بغلا، مسقط",
   "hero.cta1": "اطلب عرض سعر",
   "hero.cta2": "استعرض المنتجات",
   "hero.scroll": "انتقل إلى قسم من نحن",
-  "hero.imageAlt": "معدات ومركبات أدنكس الفاخرة",
 
   "about.tag": "من نحن",
   "about.title1": "صُنعنا لأصعب",
   "about.titleAccent": "التضاريس",
   "about.title2": "",
   "about.p1":
-    "تقود أدنكس قطاع استيراد المعدات الثقيلة والسيارات الفاخرة في سلطنة عُمان منذ أكثر من عقد. نقوم بتوريد وفحص وتسليم المعدات والمركبات القادرة على العمل في أقسى الظروف التشغيلية في المنطقة.",
+    "تقود أدنكس تجارة المعدات الثقيلة والسيارات في مسقط منذ أكثر من عقد. من ساحتنا في المنطقة الصناعية بغلا نورّد ونفحص ونسلّم المعدات وقطع غيار JCB وسيارات الدفع الرباعي في عُمان.",
   "about.p2":
     "من أساطيل الإنشاءات JCB وCAT إلى مركبات الدفع الرباعي الفاخرة ومعدات الرحلات الاستكشافية، يتم فحص وتوثيق كل وحدة ودعمها بسلسلة لوجستية متكاملة — الاستيراد والتخليص الجمركي والتسليم في الموقع.",
   "about.stat.years": "سنة من الخبرة",
@@ -291,7 +300,7 @@ const ar: Dict = {
   "machinery.title": "قسم",
   "machinery.titleAccent": "المعدات",
   "machinery.intro":
-    "فئات معدات مخصصة لأسواق الخليج من أفضل العلامات العالمية. اختر العلامة التجارية لعرض المخزون المتاح.",
+    "معدات ثقيلة للبيع في مسقط، عُمان. أفضل العلامات العالمية — اختر العلامة لعرض المخزون.",
   "machinery.explore": "استعرض المعدات",
   "machinery.selectBrand": "اختر العلامة ← اعرض المخزون",
   "machinery.cat.backhoe-loader": "حفار لودر",
@@ -314,7 +323,7 @@ const ar: Dict = {
   "spare.title": "قطع غيار",
   "spare.titleAccent": "المعدات",
   "spare.intro":
-    "محركات وأنظمة هيدروليكية وهياكل سفلية وقطع تآكل موردة لأساطيل الإنشاءات في عُمان.",
+    "قطع غيار JCB في عُمان، مع المحركات والأنظمة الهيدروليكية وقطع التآكل لأساطيل الإنشاءات في مسقط.",
   "spare.subject": "قطعة غيار",
 
   "invest.tag": "شراكات التوريد",
@@ -361,7 +370,12 @@ const ar: Dict = {
   "contact.tag": "تواصل معنا",
   "contact.title": "اتصل",
   "contact.us": "بنا",
-  "contact.intro": "زر معرضنا في مسقط أو تواصل مع فريقنا مباشرة.",
+  "contact.intro": "زوروا عدنان للتجارة (أدنكس) في المنطقة الصناعية بغلا، مسقط، أو راسلونا عبر واتساب.",
+  "contact.hours": "ساعات العمل",
+  "contact.hoursValue": "السبت – الخميس، 08:00 – 19:00",
+  "contact.openMaps": "افتح في خرائط جوجل",
+  "local.forSale": "للبيع في مسقط، عُمان",
+  "seo.homeDescription": "اشترِ معدات ثقيلة وقطع غيار JCB وسيارات دفع رباعي في مسقط، عُمان. أدنكس — عدنان لخدمات التجارة، المنطقة الصناعية بغلا.",
   "contact.whatsapp": "واتساب",
   "contact.phone": "الهاتف",
   "contact.email": "البريد الإلكتروني",
@@ -484,21 +498,20 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [lang, setLangState] = useState<Language>(() => {
-    if (typeof window === "undefined") return "en";
-    return (localStorage.getItem("adnex-lang") as Language) || "en";
-  });
-
+  const location = useLocation();
+  const navigate = useNavigate();
+  const lang = languageFromPath(location.pathname);
   const dir: "ltr" | "rtl" = lang === "ar" ? "rtl" : "ltr";
 
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
     document.documentElement.classList.toggle("lang-ar", lang === "ar");
-    localStorage.setItem("adnex-lang", lang);
   }, [lang, dir]);
 
-  const setLang = (l: Language) => setLangState(l);
+  const setLang = (next: Language) => {
+    navigate(localizeHref(location.pathname + location.search + location.hash, next));
+  };
   const t = (key: string, fallback?: string) =>
     translations[lang][key] || translations.en[key] || fallback || key;
 

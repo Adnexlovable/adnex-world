@@ -10,8 +10,7 @@ export const CORPORATE = {
   businessPhone: "+968 7830 8991",
   email: "adnan@adnex.world",
   supportEmail: "contactadnex@gmail.com",
-  mainUrl: "https://adnexsolution.com",
-  onlineUrl: "https://adnexsolution.online",
+  mainUrl: "https://www.adnex.world",
   copyright:
     "© 2026 ADNEX Solution — A Division of Adnan Trading Services L.L.C. (CR: 1634293 | Muscat, Oman). All Rights Reserved.",
 } as const;
@@ -21,11 +20,6 @@ export const ECOSYSTEM = [
     name: "ADNEX Solution",
     description: "Main Hub",
     url: "https://adnexsolution.com",
-  },
-  {
-    name: "ADNEX Solution Online",
-    description: "Digital Services",
-    url: "https://adnexsolution.online",
   },
   {
     name: "ADNEX AI Document Studio",
@@ -41,7 +35,6 @@ export const ECOSYSTEM = [
     name: "ADNEX Grocery POS",
     description: "Retail Technology",
     url: "https://adnex.shop",
-    secondaryUrl: "https://adnexpos.shop",
   },
   {
     name: "ADNEX Connect",
@@ -65,11 +58,7 @@ export const ECOSYSTEM = [
   },
 ] as const;
 
-export const ECOSYSTEM_URLS = ECOSYSTEM.flatMap((division) =>
-  "secondaryUrl" in division
-    ? [division.url, division.secondaryUrl]
-    : [division.url],
-);
+export const ECOSYSTEM_URLS = ECOSYSTEM.map((division) => division.url);
 
 export const ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
@@ -77,7 +66,7 @@ export const ORGANIZATION_SCHEMA = {
   "@id": `${CORPORATE.mainUrl}/#organization`,
   name: CORPORATE.brandName,
   legalName: CORPORATE.legalName,
-  url: CORPORATE.mainUrl,
+  url: "https://www.adnex.world",
   taxID: CORPORATE.taxID,
   identifier: [
     { "@type": "PropertyValue", name: "Commercial Registration", value: CORPORATE.crNumber },

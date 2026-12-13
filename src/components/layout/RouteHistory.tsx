@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation, useNavigate, useNavigationType } from "react-router-dom";
+import { languageFromPath, localizeHref } from "@/lib/site";
 
 type Visit = { key: string; url: string; y: number };
 type HistoryData = { entries: Visit[]; cursor: number };
@@ -122,8 +123,8 @@ export function RouteHistoryProvider({ children }: { children: ReactNode }) {
 
   const back = useCallback((fallback: string) => {
     if (historyRef.current!.cursor > 0) navigate(-1);
-    else navigate(fallback);
-  }, [navigate]);
+    else navigate(localizeHref(fallback, languageFromPath(location.pathname)));
+  }, [navigate, location.pathname]);
 
   return <RouteHistoryContext.Provider value={{ previousUrl, back }}>{children}</RouteHistoryContext.Provider>;
 }

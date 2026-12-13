@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 import { ChevronRight, Loader2 } from "lucide-react";
 import { StoredImage } from "@/components/admin/StoredImage";
 import { sparePartListings, listingPath } from "@/data/showcase";

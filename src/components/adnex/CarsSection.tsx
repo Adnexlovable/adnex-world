@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 import sedans from "@/assets/cars-sedans.jpg";
 import offroad from "@/assets/cars-offroad.jpg";
 import luxury from "@/assets/cars-luxury.jpg";

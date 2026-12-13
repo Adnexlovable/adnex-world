@@ -13,6 +13,15 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Seo } from "@/components/Seo";
 
+const portalSeo = (
+  <Seo
+    title="Investor Sign In | ADNEX"
+    description="Private investor sign-in. This page is not for public search."
+    path="/investor"
+    noindex
+  />
+);
+
 export const LEASE_STATUS: Record<string, { label: string; cls: string }> = {
   submitted: { label: "Submitted", cls: "bg-muted text-foreground" },
   under_review: { label: "Under review", cls: "bg-secondary text-secondary-foreground" },
@@ -48,8 +57,8 @@ export default function InvestorPortal() {
   };
   useEffect(() => { if (user) load(); }, [user]);
 
-  if (loading) return <div className="min-h-screen flex items-center justify-center"><Loader2 className="h-6 w-6 animate-spin" /></div>;
-  if (!user) return <Navigate to="/auth?next=/investor" replace />;
+  if (loading) return <div className="min-h-screen flex items-center justify-center"><h1 className="sr-only">Investor sign in</h1>{portalSeo}<Loader2 className="h-6 w-6 animate-spin" /></div>;
+  if (!user) return <>{portalSeo}<Navigate to="/auth?next=/investor" replace /></>;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,7 +78,7 @@ export default function InvestorPortal() {
 
   return (
     <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-24 min-h-screen">
-      <Seo title="Investor Portal | ADNEX" description="Submit and track machinery and 4x4 lease applications with ADNEX." path="/investor" />
+      {portalSeo}
       <PageNavigation fallbackTo="/#investment" items={[
         { label: "Home", to: "/#home" },
         { label: "Investment", to: "/#investment" },

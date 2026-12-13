@@ -2,6 +2,7 @@ import { PageNavigation } from "@/components/adnex/PageNavigation";
 import { useMemo, useState } from "react";
 import { Calculator, Landmark, LineChart, ShieldCheck, TrendingUp } from "lucide-react";
 import { Seo } from "@/components/Seo";
+import { SITE_URL } from "@/lib/site";
 import { useSeoOverrides } from "@/hooks/useSeoSettings";
 import { Button } from "@/components/ui/button";
 import { PartnershipDialog } from "@/components/adnex/PartnershipDialog";
@@ -103,10 +104,10 @@ const Vision2040 = () => {
       "@context": "https://schema.org",
       "@type": "FinancialProduct",
       name: "ADNEX Vision 2040 Heavy Machinery Leasing Programme",
-      url: "https://adnex.world/invest/vision-2040",
+      url: `${SITE_URL}/invest/vision-2040`,
       description:
-        "Asset-backed Oman Vision 2040 heavy machinery leasing. Investors fund JCB backhoes, telehandlers, excavators and mobile cranes placed on 12, 24 and 36-month leases with Tier-1 Omani contractors.",
-      provider: { "@type": "Organization", name: "ADNEX", url: "https://adnex.world" },
+        "Asset-backed heavy machinery leasing in Muscat, Oman. JCB backhoes, telehandlers, excavators and mobile cranes placed on 12, 24 and 36-month leases with Omani contractors.",
+      provider: { "@type": "Organization", name: "ADNEX", url: SITE_URL },
       feesAndCommissionsSpecification:
         "ADNEX retains an operating share of gross lease revenue covering maintenance, placement and GPS telematics.",
       areaServed: "OM",
@@ -115,12 +116,12 @@ const Vision2040 = () => {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://adnex.world/" },
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
         {
           "@type": "ListItem",
           position: 2,
           name: "Vision 2040 Investment",
-          item: "https://adnex.world/invest/vision-2040",
+          item: `${SITE_URL}/invest/vision-2040`,
         },
       ],
     },
@@ -131,8 +132,8 @@ const Vision2040 = () => {
       <Seo
         ogTitle={seoO.og_title}
         ogDescription={seoO.og_description}
-        title={seoO.title || "Vision 2040 Machinery Investment Oman | ROI Calculator | ADNEX"}
-        description={seoO.description || "Model asset-backed returns on Oman Vision 2040 heavy machinery leasing. Compare 12, 24 and 36-month lease terms, net monthly income, payback and residual value with the ADNEX ROI calculator."}
+        title={seoO.title || "Heavy Machinery Leasing in Muscat, Oman | ADNEX"}
+        description={seoO.description || "Compare heavy machinery lease terms in Muscat, Oman. ADNEX places JCB and other equipment with contractors from Ghala Industrial Area."}
         path="/invest/vision-2040"
         image={seoO.image_url || "/og-investment.jpg"}
         jsonLd={jsonLd}

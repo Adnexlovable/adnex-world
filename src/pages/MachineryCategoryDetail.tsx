@@ -1,5 +1,6 @@
 import { PageNavigation } from "@/components/adnex/PageNavigation";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 import { Header } from "@/components/adnex/Header";
 import { Footer } from "@/components/adnex/Footer";
 import { Seo } from "@/components/Seo";
@@ -9,8 +10,7 @@ import { ResponsiveCover } from "@/components/ResponsiveCover";
 import { MACHINERY_CATEGORIES } from "@/data/machinery";
 import { useLanguage } from "@/contexts/LanguageContext";
 import NotFound from "./NotFound";
-
-const SITE = "https://adnex.world";
+import { forSaleTitle, SITE_URL } from "@/lib/site";
 
 /**
  * Dedicated landing page for a machinery category (Mobile Crane, Piling
@@ -35,18 +35,18 @@ const MachineryCategoryDetail = () => {
   return (
     <div className="min-h-screen text-foreground overflow-x-hidden">
       <Seo
-        title={`${category.name} for Sale & Hire in Oman | ADNEX`.slice(0, 60)}
-        description={`${category.name} supply in Oman by ADNEX — ${category.brands
+        title={forSaleTitle(category.name)}
+        description={`${category.name} for sale in Muscat, Oman. ADNEX supplies ${category.brands
           .map((b) => b.name)
-          .join(", ")} models with specifications, availability and instant WhatsApp enquiry.`}
+          .join(", ")} with specifications and WhatsApp enquiry from Ghala Industrial Area.`}
         path={path}
         jsonLd={[
           {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Machinery", item: `${SITE}/#machinery` },
-              { "@type": "ListItem", position: 2, name: category.name, item: `${SITE}${path}` },
+              { "@type": "ListItem", position: 1, name: "Machinery", item: `${SITE_URL}/#machinery` },
+              { "@type": "ListItem", position: 2, name: category.name, item: `${SITE_URL}${path}` },
             ],
           },
           {
@@ -67,7 +67,7 @@ const MachineryCategoryDetail = () => {
                   "@type": "Offer",
                   availability: "https://schema.org/InStock",
                   priceCurrency: "OMR",
-                  url: `${SITE}/machinery/${category.id}/${m.brandId}`,
+                  url: `${SITE_URL}/machinery/${category.id}/${m.brandId}`,
                 },
               },
             })),
@@ -93,8 +93,9 @@ const MachineryCategoryDetail = () => {
             <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-3">
               {t("machinery.tag")}
             </p>
-            <h1 className="font-display text-2xl sm:text-4xl md:text-6xl uppercase tracking-wider text-gradient-fire break-words">
-              {localName}
+            <h1 className="font-display text-2xl sm:text-4xl md:text-6xl uppercase tracking-wider break-words">
+              <span className="text-gradient-fire">{localName}</span>
+              <span className="mt-2 block text-base font-display tracking-[0.16em] text-foreground sm:text-lg md:text-2xl">{t("local.forSale")}</span>
             </h1>
             <p className="text-muted-foreground mt-3 sm:mt-4 max-w-2xl text-sm sm:text-base line-clamp-3 sm:line-clamp-none">{localDesc}</p>
           </div>

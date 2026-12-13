@@ -2,7 +2,7 @@ import { PageNavigation } from "@/components/adnex/PageNavigation";
 import { useParams, useNavigate } from "react-router-dom";
 import { Download, MessageCircle } from "lucide-react";
 import { getMachine } from "@/data/machines";
-import { downloadSpecPdf } from "@/lib/spec-pdf";
+import { forSaleTitle, SITE_URL } from "@/lib/site";
 import { waLink } from "@/lib/contact";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Header } from "@/components/adnex/Header";
@@ -36,8 +36,8 @@ export const MachineDetail = () => {
   return (
     <div className="min-h-screen text-foreground">
       <Seo
-        title={seoO.title || `${machine.title} | ADNEX Oman`.slice(0, 60)}
-        description={seoO.description || machine.description.slice(0, 155)}
+        title={seoO.title || forSaleTitle(machine.title)}
+        description={seoO.description || `${machine.description} For sale in Muscat, Oman.`.slice(0, 160)}
         ogTitle={seoO.og_title}
         ogDescription={seoO.og_description}
         image={seoO.image_url || undefined}
@@ -49,12 +49,12 @@ export const MachineDetail = () => {
           category: machine.category,
           description: machine.description,
           brand: { "@type": "Brand", name: "ADNEX" },
-          url: `https://adnex.world/machinery/${machine.slug}`,
+          url: `${SITE_URL}/machinery/${machine.slug}`,
           offers: {
             "@type": "Offer",
             availability: "https://schema.org/InStock",
             priceCurrency: "OMR",
-            url: `https://adnex.world/machinery/${machine.slug}`,
+            url: `${SITE_URL}/machinery/${machine.slug}`,
             seller: { "@type": "Organization", name: "ADNEX" },
           },
         }}
@@ -82,9 +82,10 @@ export const MachineDetail = () => {
               <p className="font-display text-xs uppercase tracking-[0.4em] text-primary mb-3">
                 {machine.category}
               </p>
-              <h1 className="font-display text-4xl md:text-5xl uppercase tracking-wider mb-6">
+              <h1 className="font-display text-4xl md:text-5xl uppercase tracking-wider mb-3">
                 {machine.title}
               </h1>
+              <p className="mb-6 text-sm uppercase tracking-[0.18em] text-primary">{t("local.forSale")}</p>
               <p className="text-muted-foreground leading-relaxed mb-8">
                 {machine.longDescription}
               </p>
@@ -104,7 +105,7 @@ export const MachineDetail = () => {
                 <EnquireButton subject={machine.title} className="py-4 text-sm" />
                 <div className="grid sm:grid-cols-2 gap-3">
                   <button
-                    onClick={() => downloadSpecPdf(machine)}
+                    onClick={() => import("@/lib/spec-pdf").then((mod) => mod.downloadSpecPdf(machine))}
                     className="flex items-center justify-center gap-2 border border-primary text-primary py-4 font-display text-sm uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-all"
                   >
                     <Download className="h-4 w-4" /> {t("machine.download")}

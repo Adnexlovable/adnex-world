@@ -1,36 +1,38 @@
+import { lazy, Suspense } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { SpeedInsights } from "@vercel/speed-insights/react";
-import { Analytics } from "@vercel/analytics/react";
 import { LanguageProvider } from "@/contexts/LanguageContext";
-import Index from "./pages/Index.tsx";
-import NotFound from "./pages/NotFound.tsx";
-import MachineryRoute from "./pages/MachineryRoute.tsx";
-import BrandDetail from "./pages/BrandDetail.tsx";
-import MachineryBrandDetail from "./pages/MachineryBrandDetail.tsx";
-import ShowcaseDetail from "./pages/ShowcaseDetail.tsx";
-import Vision2040 from "./pages/Vision2040.tsx";
-import Inventory from "./pages/Inventory.tsx";
 import PageLayout from "./components/layout/PageLayout";
-import Auth from "./pages/Auth.tsx";
-import ResetPassword from "./pages/ResetPassword.tsx";
-import OAuthConsent from "./pages/OAuthConsent.tsx";
-import AdminLayout from "./components/admin/AdminLayout";
-import AdminDashboard from "./pages/admin/AdminDashboard.tsx";
-import AdminProducts from "./pages/admin/AdminProducts.tsx";
-import AdminBrands from "./pages/admin/AdminBrands.tsx";
-import AdminLeads from "./pages/admin/AdminLeads.tsx";
-import AdminPartners from "./pages/admin/AdminPartners.tsx";
-import AdminSeo from "./pages/admin/AdminSeo.tsx";
-import AdminLeases from "./pages/admin/AdminLeases.tsx";
-import InvestorPortal from "./pages/InvestorPortal.tsx";
-
 import { AuthProvider } from "./hooks/useAuth";
+import { ClientAnalytics } from "./components/ClientAnalytics";
+import Index from "./pages/Index.tsx";
+
+const NotFound = lazy(() => import("./pages/NotFound.tsx"));
+const MachineryRoute = lazy(() => import("./pages/MachineryRoute.tsx"));
+const BrandDetail = lazy(() => import("./pages/BrandDetail.tsx"));
+const MachineryBrandDetail = lazy(() => import("./pages/MachineryBrandDetail.tsx"));
+const ShowcaseDetail = lazy(() => import("./pages/ShowcaseDetail.tsx"));
+const Vision2040 = lazy(() => import("./pages/Vision2040.tsx"));
+const Inventory = lazy(() => import("./pages/Inventory.tsx"));
+const Auth = lazy(() => import("./pages/Auth.tsx"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword.tsx"));
+const OAuthConsent = lazy(() => import("./pages/OAuthConsent.tsx"));
+const AdminLayout = lazy(() => import("./components/admin/AdminLayout"));
+const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard.tsx"));
+const AdminProducts = lazy(() => import("./pages/admin/AdminProducts.tsx"));
+const AdminBrands = lazy(() => import("./pages/admin/AdminBrands.tsx"));
+const AdminLeads = lazy(() => import("./pages/admin/AdminLeads.tsx"));
+const AdminPartners = lazy(() => import("./pages/admin/AdminPartners.tsx"));
+const AdminSeo = lazy(() => import("./pages/admin/AdminSeo.tsx"));
+const AdminLeases = lazy(() => import("./pages/admin/AdminLeases.tsx"));
+const InvestorPortal = lazy(() => import("./pages/InvestorPortal.tsx"));
 
 const queryClient = new QueryClient();
+
+const routePath = (prefix: string, path: string) => (path === "/" ? prefix || "/" : `${prefix}${path}`);
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -38,8 +40,8 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter>
-          <AuthProvider>
+        <AuthProvider>
+          <Suspense fallback={<div className="min-h-screen bg-background" />}>
             <Routes>
               <Route path="/auth" element={<Auth />} />
               <Route path="/reset-password" element={<ResetPassword />} />
@@ -49,46 +51,54 @@ const App = () => (
                 <Route path="machinery" element={<AdminProducts kind="machinery" />} />
                 <Route path="cars" element={<AdminProducts kind="car" />} />
                 <Route path="spare-parts" element={<AdminProducts kind="part" />} />
-
                 <Route path="brands" element={<AdminBrands />} />
                 <Route path="leads" element={<AdminLeads />} />
                 <Route path="partners" element={<AdminPartners />} />
                 <Route path="leases" element={<AdminLeases />} />
                 <Route path="seo" element={<AdminSeo />} />
-
-
               </Route>
               <Route
                 path="/*"
                 element={
                   <PageLayout>
                     <Routes>
-                      <Route path="/" element={<Index />} />
-                      <Route path="/invest/vision-2040" element={<Vision2040 />} />
-                      <Route path="/inventory" element={<Inventory />} />
+                      {["", "/ar"].map((prefix) => (
+                        <Route key={prefix || "en"} path={routePath(prefix, "/")} element={<Index />} />
+                      ))}
+                      {["", "/ar"].map((prefix) => (
+                        <Route key={`v-${prefix}`} path={routePath(prefix, "/invest/vision-2040")} element={<Vision2040 />} />
+                      ))}
+                      {["", "/ar"].map((prefix) => (
+                        <Route key={`i-${prefix}`} path={routePath(prefix, "/inventory")} element={<Inventory />} />
+                      ))}
                       <Route path="/investor" element={<InvestorPortal />} />
-                      <Route path="/machinery/:slug" element={<MachineryRoute />} />
-                      <Route
-                        path="/machinery/:category/:brand"
-                        element={<MachineryBrandDetail />}
-                      />
-                      <Route
-                        path="/machinery/:category/:brand/:slug"
-                        element={<ShowcaseDetail />}
-                      />
-                      <Route path="/cars/:brand" element={<BrandDetail />} />
-                      <Route path="/cars/:brand/:slug" element={<ShowcaseDetail />} />
-                      <Route path="/spare-parts/:slug" element={<ShowcaseDetail />} />
+                      {["", "/ar"].map((prefix) => (
+                        <Route key={`m-${prefix}`} path={routePath(prefix, "/machinery/:slug")} element={<MachineryRoute />} />
+                      ))}
+                      {["", "/ar"].map((prefix) => (
+                        <Route key={`mb-${prefix}`} path={routePath(prefix, "/machinery/:category/:brand")} element={<MachineryBrandDetail />} />
+                      ))}
+                      {["", "/ar"].map((prefix) => (
+                        <Route key={`ms-${prefix}`} path={routePath(prefix, "/machinery/:category/:brand/:slug")} element={<ShowcaseDetail />} />
+                      ))}
+                      {["", "/ar"].map((prefix) => (
+                        <Route key={`c-${prefix}`} path={routePath(prefix, "/cars/:brand")} element={<BrandDetail />} />
+                      ))}
+                      {["", "/ar"].map((prefix) => (
+                        <Route key={`cs-${prefix}`} path={routePath(prefix, "/cars/:brand/:slug")} element={<ShowcaseDetail />} />
+                      ))}
+                      {["", "/ar"].map((prefix) => (
+                        <Route key={`p-${prefix}`} path={routePath(prefix, "/spare-parts/:slug")} element={<ShowcaseDetail />} />
+                      ))}
                       <Route path="*" element={<NotFound />} />
                     </Routes>
                   </PageLayout>
                 }
               />
             </Routes>
-          </AuthProvider>
-        </BrowserRouter>
-        <SpeedInsights />
-        <Analytics />
+          </Suspense>
+        </AuthProvider>
+        <ClientAnalytics />
       </TooltipProvider>
     </LanguageProvider>
   </QueryClientProvider>

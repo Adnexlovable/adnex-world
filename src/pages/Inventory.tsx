@@ -1,6 +1,7 @@
 import { PageNavigation } from "@/components/adnex/PageNavigation";
 import { useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 import { Loader2 } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
 import { Footer } from "@/components/adnex/Footer";
@@ -10,6 +11,7 @@ import { fetchPublished, slugifyValue, type CatalogProduct } from "@/lib/catalog
 import { resolveImageUrl } from "@/lib/productImages";
 import { cn } from "@/lib/utils";
 import { useSeoOverrides } from "@/hooks/useSeoSettings";
+import { SITE_URL } from "@/lib/site";
 
 type KindFilter = "all" | "machinery" | "car" | "part";
 
@@ -89,10 +91,10 @@ const Inventory = () => {
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        title={seoO.title || "Inventory | ADNEX — Heavy Machinery, 4x4 & Spare Parts"}
+        title={seoO.title || "Heavy Machinery and 4x4 Inventory in Muscat | ADNEX"}
         description={
           seoO.description ||
-          "Browse ADNEX's live inventory of published heavy machinery, GCC-spec 4x4 vehicles and genuine spare parts, with photos, specifications and direct WhatsApp enquiry."
+          "Live inventory of heavy machinery, 4x4 vehicles and JCB spare parts for sale in Muscat, Oman. Photos, specifications and WhatsApp enquiry from Ghala Industrial Area."
         }
         ogTitle={seoO.og_title}
         ogDescription={seoO.og_description}
@@ -106,7 +108,7 @@ const Inventory = () => {
             "@type": "ListItem",
             position: i + 1,
             name: p.title,
-            url: `https://adnex.world${detailPath(p)}`,
+            url: `${SITE_URL}${detailPath(p)}`,
           })),
         }}
       />
@@ -166,6 +168,9 @@ const Inventory = () => {
                       width={800}
                       height={640}
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      onError={(event) => {
+                        event.currentTarget.style.display = "none";
+                      }}
                     />
                   ) : (
                     <div className="h-full w-full flex items-center justify-center text-muted-foreground text-sm">

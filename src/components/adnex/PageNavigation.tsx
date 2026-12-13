@@ -1,5 +1,5 @@
 import { ArrowLeft, ChevronRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useRouteHistory } from "@/components/layout/RouteHistory";
 

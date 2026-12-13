@@ -2,11 +2,10 @@ import { describe, expect, it } from "vitest";
 import { CORPORATE, ECOSYSTEM_URLS, ORGANIZATION_SCHEMA } from "@/lib/corporate";
 
 describe("corporate organization identity", () => {
-  it("uses the official parent brand, legal entity and registration details", () => {
+  it("uses the legal entity, Muscat address and www origin", () => {
     expect(ORGANIZATION_SCHEMA).toMatchObject({
-      name: "ADNEX Solution",
       legalName: "Adnan Trading Services L.L.C.",
-      url: "https://adnexsolution.com",
+      url: "https://www.adnex.world",
       taxID: "2254719",
     });
     expect(CORPORATE).toMatchObject({
@@ -14,23 +13,22 @@ describe("corporate organization identity", () => {
       mociipLicense: "L3953030",
       importCode: "28151",
       headquarters: "Ghala Industrial Area, Muscat, Sultanate of Oman",
+      mainUrl: "https://www.adnex.world",
     });
   });
 
-  it("includes every official division URL and excludes the forbidden domains", () => {
+  it("drops the deleted division sites", () => {
     expect(ECOSYSTEM_URLS).toEqual([
       "https://adnexsolution.com",
-      "https://adnexsolution.online",
       "https://adnexsolutions.business",
       "https://www.adnex.world",
       "https://adnex.shop",
-      "https://adnexpos.shop",
       "https://adnexconnect.com",
       "https://adnexjewelrysignage.live",
       "https://www.gearheadrc.store",
       "https://fashionmart.world",
     ]);
     expect(ORGANIZATION_SCHEMA.sameAs).toEqual(ECOSYSTEM_URLS);
-    expect(ECOSYSTEM_URLS.join(" ")).not.toMatch(/teespheres\.store|adnexsolutions\.com/);
+    expect(ECOSYSTEM_URLS.join(" ")).not.toMatch(/adnexpos\.shop|adnexsolution\.online|teespheres\.store/);
   });
 });
