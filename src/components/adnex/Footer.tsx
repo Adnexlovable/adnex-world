@@ -3,8 +3,8 @@ import { Instagram, Facebook, Linkedin, Globe, MessageCircle } from "lucide-reac
 import { CONTACT, SOCIALS, waLink } from "@/lib/contact";
 import { CORPORATE } from "@/lib/corporate";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { EcosystemLinks } from "@/components/adnex/EcosystemLinks";
 import { CorporateDialog, type CorporateDialogView } from "@/components/adnex/CorporateDialog";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 
 const iconFor = (id: string) => {
   if (id === "instagram") return Instagram;
@@ -14,7 +14,7 @@ const iconFor = (id: string) => {
 };
 
 export const Footer = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [dialog, setDialog] = useState<CorporateDialogView>(null);
 
   const legalLinks: { view: Exclude<CorporateDialogView, null>; label: string }[] = [
@@ -25,12 +25,14 @@ export const Footer = () => {
   ];
 
   return (
-    <footer className="relative border-t border-border/60 px-4 py-12 sm:px-6">
+    <footer className="surface-dark relative border-t border-white/10 bg-[#0B0E11] px-4 py-12 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
           <div className="text-center lg:text-start">
-            <p className="font-display text-2xl tracking-[0.2em] text-gradient-fire">ADNEX SOLUTION</p>
-            <p className="mt-2 text-xs font-display uppercase tracking-widest text-primary">ADNEX World</p>
+            <p className="font-display text-2xl tracking-[0.18em] text-primary">ADNEX</p>
+            <p className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">
+              {CORPORATE.legalName}
+            </p>
             <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted-foreground lg:mx-0">
               {t("footer.tagline")}
             </p>
@@ -63,13 +65,15 @@ export const Footer = () => {
             </div>
           </div>
 
-          <div>
-            <h2 className="mb-1 font-display text-sm uppercase tracking-[0.18em] text-primary">
-              {t("footer.ecosystem")}
-            </h2>
-            <p className="mb-4 text-xs text-muted-foreground">{t("footer.ecosystemIntro")}</p>
-            <EcosystemLinks />
-          </div>
+          <nav aria-label={lang === "ar" ? "روابط المعدات" : "Machinery links"} className="grid grid-cols-2 gap-3 text-sm">
+            <Link to="/machinery" className="text-muted-foreground hover:text-primary">{t("nav.machinery")}</Link>
+            <Link to="/spare-parts" className="text-muted-foreground hover:text-primary">{t("nav.spareParts")}</Link>
+            <Link to="/cars" className="text-muted-foreground hover:text-primary">{t("nav.cars")}</Link>
+            <Link to="/inventory" className="text-muted-foreground hover:text-primary">{lang === "ar" ? "المخزون" : "Inventory"}</Link>
+            <Link to="/faq" className="text-muted-foreground hover:text-primary">{lang === "ar" ? "الأسئلة الشائعة" : "FAQ"}</Link>
+            <Link to="/invest/vision-2040" className="text-muted-foreground hover:text-primary">Vision 2040</Link>
+            <Link to="/#contact" className="text-muted-foreground hover:text-primary">{t("nav.contact")}</Link>
+          </nav>
         </div>
 
         <nav aria-label={t("footer.legalNavigation")} className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 border-t border-border/60 pt-6">
@@ -86,10 +90,7 @@ export const Footer = () => {
         </nav>
 
         <div className="mx-auto mt-6 max-w-4xl space-y-2 text-center">
-          <p className="text-[11px] leading-relaxed text-muted-foreground" dir="auto">
-            {CORPORATE.legalName} · CR {CORPORATE.crNumber} · TIN {CORPORATE.taxID} · MoCIIP {CORPORATE.mociipLicense} · Import Code {CORPORATE.importCode}
-          </p>
-          <p className="text-[11px] leading-relaxed text-muted-foreground/80">{CORPORATE.headquarters}</p>
+          <p className="text-[11px] leading-relaxed text-muted-foreground">{CORPORATE.headquarters}</p>
           <p className="text-[11px] leading-relaxed text-muted-foreground/80">
             <a className="hover:text-primary" href={`tel:${CONTACT.phone.replace(/\s/g, "")}`} dir="ltr">{CONTACT.phone}</a>
             {" · "}

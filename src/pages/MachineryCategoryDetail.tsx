@@ -10,7 +10,7 @@ import { ResponsiveCover } from "@/components/ResponsiveCover";
 import { MACHINERY_CATEGORIES } from "@/data/machinery";
 import { useLanguage } from "@/contexts/LanguageContext";
 import NotFound from "./NotFound";
-import { forSaleTitle, SITE_URL } from "@/lib/site";
+import { localizedForSaleTitle, SITE_URL } from "@/lib/site";
 
 /**
  * Dedicated landing page for a machinery category (Mobile Crane, Piling
@@ -18,7 +18,7 @@ import { forSaleTitle, SITE_URL } from "@/lib/site";
  * under each brand heading.
  */
 const MachineryCategoryDetail = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const { slug } = useParams<{ slug: string }>();
   const category = MACHINERY_CATEGORIES.find((c) => c.id === slug);
 
@@ -35,10 +35,14 @@ const MachineryCategoryDetail = () => {
   return (
     <div className="min-h-screen text-foreground overflow-x-hidden">
       <Seo
-        title={forSaleTitle(category.name)}
-        description={`${category.name} for sale in Muscat, Oman. ADNEX supplies ${category.brands
-          .map((b) => b.name)
-          .join(", ")} with specifications and WhatsApp enquiry from Ghala Industrial Area.`}
+        title={localizedForSaleTitle(localName, lang)}
+        description={
+          lang === "ar"
+            ? `${localName} للبيع في مسقط، عُمان. تورّد أدنكس ${category.brands.map((b) => b.name).join("، ")} مع المواصفات واستفسار واتساب من المنطقة الصناعية بغلا.`
+            : `${category.name} for sale in Muscat, Oman and the GCC. ADNEX supplies ${category.brands
+                .map((b) => b.name)
+                .join(", ")} with specifications and WhatsApp enquiry from Ghala Industrial Area.`
+        }
         path={path}
         jsonLd={[
           {
@@ -110,8 +114,18 @@ const MachineryCategoryDetail = () => {
             { label: localName },
           ]} />
 
-          <div className="max-w-md mb-14">
+          <div className="max-w-md mb-10">
             <EnquireButton subject={localName} />
+          </div>
+          <div className="mb-14 max-w-3xl">
+            <h2 className="font-display text-2xl md:text-3xl tracking-tight">
+              {lang === "ar" ? `شراء ${localName} في عُمان والخليج` : `Buy ${category.name.toLowerCase()} in Oman and the GCC`}
+            </h2>
+            <p className="mt-3 text-muted-foreground leading-relaxed">
+              {lang === "ar"
+                ? `يمكن معاينة ${localName} في المنطقة الصناعية بغلا، مسقط. تتوفر المواصفات والصور عبر واتساب، مع دعم التوريد داخل عُمان والتصدير إلى دول الخليج.`
+                : `Inspect ${category.name.toLowerCase()} stock in Ghala Industrial Area, Muscat. Specifications and photos are shared on WhatsApp, with supply across Oman and export support to the GCC.`}
+            </p>
           </div>
 
           {category.brands.map((brand) => (

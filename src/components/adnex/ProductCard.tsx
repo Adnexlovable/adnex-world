@@ -33,7 +33,7 @@ export const ProductCard = ({ title, image, description, glass, specs, price }: 
       {description && <p className="text-sm text-muted-foreground mb-4">{description}</p>}
       {price && (
         <p className="text-sm text-muted-foreground mb-4">
-          Price: <span className="text-accent font-display tracking-wider">{price}</span>
+          Price: <span className="price-value text-primary tracking-wider">{price}</span>
         </p>
       )}
       {specs && specs.length > 0 && (
@@ -41,7 +41,7 @@ export const ProductCard = ({ title, image, description, glass, specs, price }: 
           {specs.map((s) => (
             <li key={s.label} className="flex justify-between text-xs">
               <span className="text-muted-foreground uppercase tracking-wider">{s.label}</span>
-              <span className="text-primary font-display tracking-wider">{s.value}</span>
+              <span className="spec-value text-primary tracking-wider">{s.value}</span>
             </li>
           ))}
         </ul>

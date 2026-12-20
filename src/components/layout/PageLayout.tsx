@@ -6,17 +6,13 @@ import { RouteHistoryProvider } from "./RouteHistory";
 interface PageLayoutProps {
   children: ReactNode;
   /**
-   * Optional extra className appended to the root element. The industrial
-   * dark theme is always applied — pages should not need to set their own
-   * background.
+   * Optional extra className appended to the root element.
    */
   className?: string;
 }
 
 /**
- * PageLayout — global wrapper that applies the ADNEX industrial dark theme
- * (seamless deep charcoal base with subtle reddish/amber gradient accents)
- * as a fixed-position layer behind page content.
+ * PageLayout — global wrapper for the ADNEX executive industrial theme.
  */
 export const PageLayout = ({ children, className }: PageLayoutProps) => {
   return (
