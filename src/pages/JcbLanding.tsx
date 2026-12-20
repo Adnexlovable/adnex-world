@@ -5,6 +5,7 @@ import { Header } from "@/components/adnex/Header";
 import { Footer } from "@/components/adnex/Footer";
 import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
 import { EnquireButton } from "@/components/adnex/EnquireButton";
+import { OrderButton } from "@/components/adnex/OrderButton";
 import { Seo } from "@/components/Seo";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { fetchPublished, type CatalogProduct } from "@/lib/catalog";
@@ -283,10 +284,16 @@ const JcbLanding = () => {
                       : "Published ADNEX stock. Confirm hours and price before you visit the yard."}
                 </p>
               </div>
-              <EnquireButton
-                subject={variant === "used" ? "Used JCB enquiry" : "JCB Oman enquiry"}
-                label={lang === "ar" ? "اطلب عرض سعر" : "Request a quote"}
-              />
+              <div className="flex flex-col items-stretch gap-2 sm:items-end">
+                <EnquireButton
+                  subject={variant === "used" ? "Used JCB enquiry" : "JCB Oman enquiry"}
+                  label={lang === "ar" ? "اطلب عرض سعر" : "Request a quote"}
+                />
+                <OrderButton
+                  product={variant === "used" ? "Used JCB" : "JCB Oman"}
+                  category="JCB"
+                />
+              </div>
             </div>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {cards.map((card) => (

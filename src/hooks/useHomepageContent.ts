@@ -11,6 +11,13 @@ export interface HomepageContent {
   about_p1: string | null;
   about_p2: string | null;
   featured_note: string | null;
+  owner_name?: string | null;
+  phone?: string | null;
+  whatsapp?: string | null;
+  contact_email?: string | null;
+  social_links?: string | null;
+  hero_mobile_image?: string | null;
+  hero_desktop_image?: string | null;
 }
 
 const EMPTY: HomepageContent = {

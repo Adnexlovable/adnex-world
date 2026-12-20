@@ -11,6 +11,7 @@ import { useSeoOverrides } from "@/hooks/useSeoSettings";
 import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
 import { Footer } from "@/components/adnex/Footer";
 import { EnquireButton } from "@/components/adnex/EnquireButton";
+import { OrderButton } from "@/components/adnex/OrderButton";
 
 export const MachineDetail = () => {
   const { slug } = useParams();
@@ -103,6 +104,7 @@ export const MachineDetail = () => {
 
               <div className="space-y-3">
                 <EnquireButton subject={machine.title} className="py-4 text-sm" />
+                <OrderButton product={machine.title} category={machine.category} />
                 <div className="grid sm:grid-cols-2 gap-3">
                   <button
                     onClick={() => import("@/lib/spec-pdf").then((mod) => mod.downloadSpecPdf(machine))}

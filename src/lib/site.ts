@@ -46,6 +46,8 @@ export function isPrivatePath(pathname: string): boolean {
     bare.startsWith("/.lovable") ||
     bare === "/admin-preview" ||
     bare.startsWith("/admin-preview/") ||
+    bare === "/account" ||
+    bare.startsWith("/account/") ||
     bare === "/shell.html"
   );
 }

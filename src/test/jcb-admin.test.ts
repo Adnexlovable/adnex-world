@@ -47,6 +47,7 @@ describe("JCB matching and free analytics helpers", () => {
     expect(shouldTrackPath("/auth")).toBe(false);
     expect(shouldTrackPath("/admin-preview")).toBe(false);
     expect(isPrivatePath("/admin-preview")).toBe(true);
+    expect(isPrivatePath("/account")).toBe(true);
   });
 
   it("builds a 7-day visitors series from raw page views", () => {

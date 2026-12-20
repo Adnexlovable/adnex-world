@@ -31,7 +31,7 @@ export default function AdminSecurity() {
     <div className="space-y-6">
       <header>
         <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#D99B38]">Owner</p>
-        <h1 className="mt-2 text-3xl font-semibold">Security</h1>
+          <h1 className="mt-2 text-3xl font-semibold">Security Settings</h1>
       </header>
       <dl className="grid gap-4 rounded-2xl border border-[#C88A2E]/20 bg-[#131820] p-5 sm:grid-cols-2">
         <div>
@@ -40,7 +40,7 @@ export default function AdminSecurity() {
         </div>
         <div>
           <dt className="text-xs uppercase tracking-wider text-[#F4EFE4]/55">Role</dt>
-          <dd className="mt-1">{isSuperAdmin ? "super_admin" : "none"}</dd>
+          <dd className="mt-1">{isSuperAdmin ? "Super admin" : "none"}</dd>
         </div>
         <div>
           <dt className="text-xs uppercase tracking-wider text-[#F4EFE4]/55">Last sign-in</dt>
@@ -63,7 +63,7 @@ export default function AdminSecurity() {
       </dl>
 
       <form onSubmit={updatePassword} className="max-w-md space-y-4 rounded-2xl border border-[#C88A2E]/20 bg-[#131820] p-5">
-        <h2 className="text-lg font-semibold">Update password</h2>
+        <h2 className="text-lg font-semibold">New admin password</h2>
         <div className="space-y-2">
           <Label htmlFor="new-password">New password</Label>
           <Input id="new-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="border-[#C88A2E]/20 bg-[#0B0E11]" />
@@ -72,10 +72,24 @@ export default function AdminSecurity() {
           <Label htmlFor="confirm-password">Confirm password</Label>
           <Input id="confirm-password" type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} className="border-[#C88A2E]/20 bg-[#0B0E11]" />
         </div>
-        <Button type="submit" disabled={busy} className="bg-[#C88A2E] text-[#0B0E11] hover:bg-[#D99B38]">
+        <Button type="submit" disabled={busy} className="bg-[#f99532] text-[#0e0d0c] hover:bg-[#C88A2E]">
           Save password
         </Button>
       </form>
+      <Button
+        variant="outline"
+        className="border-[#f99532]/40 bg-transparent text-[#f4efe6]"
+        onClick={async () => {
+          if (!user?.email) return;
+          const { error } = await supabase.auth.resetPasswordForEmail(user.email, {
+            redirectTo: `${window.location.origin}/reset-password`,
+          });
+          if (error) return toast.error(error.message);
+          toast.success("Password reset link sent");
+        }}
+      >
+        Send password reset link
+      </Button>
     </div>
   );
 }

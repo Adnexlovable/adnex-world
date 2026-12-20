@@ -11,6 +11,7 @@ import { Seo } from "@/components/Seo";
 import { useSeoOverrides } from "@/hooks/useSeoSettings";
 import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
 import { EnquireButton } from "@/components/adnex/EnquireButton";
+import { OrderButton } from "@/components/adnex/OrderButton";
 import { ShowcaseGallery } from "@/components/adnex/ShowcaseGallery";
 import { getShowcaseListing, type ShowcaseListing } from "@/data/showcase";
 import { fetchProductBySlug } from "@/lib/catalog";
@@ -192,6 +193,7 @@ const ShowcaseDetail = () => {
                 label={t("enquire.askPrice")}
                 className="py-4 text-sm"
               />
+              <OrderButton product={listing.title} category={listing.categoryName} />
             </div>
 
             {listing.specs.length > 0 && (

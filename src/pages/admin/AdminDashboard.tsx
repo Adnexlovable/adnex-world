@@ -1,21 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import {
-  Truck,
-  Car,
-  Wrench,
-  Users,
-  Eye,
-  Plus,
-  Image as ImageIcon,
-  Layers,
-  BarChart3,
-} from "lucide-react";
 import { fetchSiteVisits, lastNDays, seriesForDays, topPaths, type SiteVisitRow } from "@/lib/siteVisits";
 import { isMissingRelation } from "@/lib/missingTable";
+import type { CustomerOrder } from "@/lib/customerOrders";
+
+const card = "rounded-2xl border border-[#f99532]/20 bg-[#13161b] p-5";
 
 interface LeadRow {
   id: string;
@@ -24,135 +15,139 @@ interface LeadRow {
   created_at: string;
 }
 
-const card = "rounded-2xl border border-[#C88A2E]/20 bg-[#131820] p-5";
-
 export default function AdminDashboard({ preview = false }: { preview?: boolean }) {
-  const [counts, setCounts] = useState({ machinery: 0, cars: 0, parts: 0, leads: 0, visitors7: 0 });
-  const [topMachine, setTopMachine] = useState("—");
+  const [ordersToday, setOrdersToday] = useState(0);
+  const [inquiries, setInquiries] = useState(0);
+  const [visitors7, setVisitors7] = useState(0);
+  const [customers, setCustomers] = useState(0);
+  const [orders, setOrders] = useState<CustomerOrder[]>([]);
   const [leads, setLeads] = useState<LeadRow[]>([]);
   const [visits, setVisits] = useState<SiteVisitRow[]>([]);
-  const [visitsMissing, setVisitsMissing] = useState(false);
+  const [topMachine, setTopMachine] = useState("—");
   const [activity, setActivity] = useState<{ id: string; summary: string; created_at: string }[]>([]);
-  const [activityMissing, setActivityMissing] = useState(false);
+  const [missing, setMissing] = useState<string | null>(null);
 
   useEffect(() => {
     if (preview) {
-      setCounts({ machinery: 18, cars: 9, parts: 24, leads: 11, visitors7: 146 });
+      setOrdersToday(3);
+      setInquiries(5);
+      setVisitors7(146);
+      setCustomers(12);
       setTopMachine("/used-jcb");
-      setLeads([
-        { id: "1", name: "Sample Buyer", subject: "Used JCB 3CX", created_at: new Date().toISOString() },
-        { id: "2", name: "Ghala Contractor", subject: "Wheel loader", created_at: new Date().toISOString() },
+      setOrders([
+        {
+          id: "o1",
+          order_code: "ADX-7F3A91C",
+          user_id: "u1",
+          product_id: null,
+          product_name: "Used JCB 3CX",
+          category: "Backhoe Loader",
+          quantity: 1,
+          unit_price: null,
+          currency: "OMR",
+          status: "pending",
+          delivery_address: "Ghala, Muscat, Oman",
+          phone_whatsapp: "+96890000000",
+          customer_notes: null,
+          admin_notes: null,
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+        },
       ]);
+      setLeads([{ id: "l1", name: "Sample Buyer", subject: "Used JCB 3CX", created_at: new Date().toISOString() }]);
+      setActivity([{ id: "a1", summary: "Customer placed order ADX-7F3A91C", created_at: new Date().toISOString() }]);
       const days = lastNDays(7);
       setVisits(
         days.flatMap((day, i) =>
-          Array.from({ length: 8 + i * 2 }, (_, n) => ({
+          Array.from({ length: 6 + i }, (_, n) => ({
             id: `${day}-${n}`,
-            path: n % 3 === 0 ? "/used-jcb" : "/machinery",
-            page_title: "Preview",
-            referrer: n % 2 ? "https://www.google.com" : "",
-            device_type: n % 2 ? "mobile" : "desktop",
-            session_id: `sess-${day}-${n % 5}`,
-            visitor_name: n % 4 === 0 ? "Sample Buyer" : null,
+            path: "/used-jcb",
+            page_title: "Used JCB",
+            referrer: "",
+            device_type: "mobile",
+            session_id: `s-${day}-${n % 4}`,
+            visitor_name: null,
             user_id: null,
             created_at: `${day}T10:00:00.000Z`,
           })),
         ),
       );
-      setActivity([{ id: "a1", summary: "Updated homepage hero copy", created_at: new Date().toISOString() }]);
       return;
     }
 
     (async () => {
+      const start = new Date();
+      start.setHours(0, 0, 0, 0);
       const since = new Date();
       since.setUTCDate(since.getUTCDate() - 7);
-      const [m, c, s, l, leadRows, visitRes, activityRes] = await Promise.all([
-        supabase.from("admin_products").select("id", { count: "exact", head: true }).eq("kind", "machinery"),
-        supabase.from("admin_products").select("id", { count: "exact", head: true }).eq("kind", "car"),
-        supabase.from("admin_products").select("id", { count: "exact", head: true }).eq("kind", "part"),
+      const [orderRes, leadCount, leadRows, customerRes, visitRes, activityRes] = await Promise.all([
+        supabase.from("customer_orders").select("*").order("created_at", { ascending: false }).limit(20),
         supabase.from("leads").select("id", { count: "exact", head: true }),
-        supabase.from("leads").select("id, name, subject, created_at").order("created_at", { ascending: false }).limit(6),
+        supabase.from("leads").select("id, name, subject, created_at").order("created_at", { ascending: false }).limit(5),
+        supabase.from("customer_profiles").select("user_id", { count: "exact", head: true }),
         fetchSiteVisits(since.toISOString()),
-        supabase.from("admin_activity").select("id, summary, created_at").order("created_at", { ascending: false }).limit(6),
+        supabase.from("admin_activity").select("id, summary, created_at").order("created_at", { ascending: false }).limit(5),
       ]);
-      const machineViews = topPaths(
-        visitRes.rows.filter((row) => /machinery|jcb|spare-parts/i.test(row.path)),
-        1,
-      );
-      setCounts({
-        machinery: m.count ?? 0,
-        cars: c.count ?? 0,
-        parts: s.count ?? 0,
-        leads: l.count ?? 0,
-        visitors7: new Set(visitRes.rows.map((row) => row.session_id)).size,
-      });
-      setTopMachine(machineViews[0]?.path ?? "—");
+      if (orderRes.error && isMissingRelation(orderRes.error)) setMissing("customer_orders");
+      const orderRows = (orderRes.data ?? []) as CustomerOrder[];
+      setOrders(orderRows);
+      setOrdersToday(orderRows.filter((row) => new Date(row.created_at) >= start).length);
+      setInquiries(leadCount.count ?? 0);
       setLeads((leadRows.data ?? []) as LeadRow[]);
+      if (customerRes.error && isMissingRelation(customerRes.error)) setMissing("customer_profiles");
+      setCustomers(customerRes.count ?? 0);
       setVisits(visitRes.rows);
-      setVisitsMissing(visitRes.missing);
-      if (activityRes.error) setActivityMissing(isMissingRelation(activityRes.error));
+      setVisitors7(new Set(visitRes.rows.map((row) => row.session_id)).size);
+      setTopMachine(topPaths(visitRes.rows.filter((row) => /machinery|jcb/i.test(row.path)), 1)[0]?.path ?? "—");
+      if (activityRes.error && isMissingRelation(activityRes.error)) setMissing("admin_activity");
       else setActivity(activityRes.data ?? []);
     })();
   }, [preview]);
 
-  const chart = useMemo(() => seriesForDays(visits, lastNDays(7)), [visits]);
+  const chart = useMemo(() => {
+    const days = lastNDays(7);
+    const visitSeries = seriesForDays(visits, days);
+    return visitSeries.map((row) => ({
+      ...row,
+      orders: orders.filter((order) => order.created_at.slice(0, 10) === row.day).length,
+    }));
+  }, [visits, orders]);
 
   const kpis = [
-    { label: "Machinery", value: counts.machinery, icon: Truck, to: "/admin/machinery" },
-    { label: "Cars", value: counts.cars, icon: Car, to: "/admin/cars" },
-    { label: "Spare parts", value: counts.parts, icon: Wrench, to: "/admin/spare-parts" },
-    { label: "Active leads", value: counts.leads, icon: Users, to: "/admin/leads" },
-    { label: "7-day visitors", value: counts.visitors7, icon: Eye, to: "/admin/analytics" },
-    { label: "Top viewed machine", value: topMachine, icon: Truck, to: "/admin/analytics" },
+    { label: "TODAY'S ORDERS", value: ordersToday, sub: "Placed today" },
+    { label: "NEW INQUIRIES", value: inquiries, sub: "All inbox leads" },
+    { label: "7-DAY VISITORS", value: visitors7, sub: "Unique sessions" },
+    { label: "LOGGED-IN CUSTOMERS", value: customers, sub: "Saved profiles" },
   ];
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#D99B38]">Owner overview</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight">Super Admin Dashboard</h1>
-          <p className="mt-1 text-sm text-[#F4EFE4]/65">Inventory, leads and first-party visits for ADNEX Muscat.</p>
-        </div>
-      </header>
-
-      {visitsMissing && (
-        <div className="rounded-xl border border-[#C88A2E]/40 bg-[#131820] p-4 text-sm text-[#F4EFE4]/80">
-          Visitor analytics tables are not on this Supabase project yet. Apply{" "}
-          <span className="font-mono text-[#D99B38]">supabase/migrations/20261220120000_site_visits_admin_activity_homepage.sql</span>{" "}
-          after merge. The rest of Super Admin still works.
+      <h1 className="text-3xl font-semibold">Dashboard</h1>
+      {missing && (
+        <div className="rounded-xl border border-[#f99532]/40 bg-[#13161b] p-4 text-sm">
+          Apply the latest Supabase migrations, including `20261220150000_customer_profiles_and_orders.sql`, after merge. Missing: {missing}.
         </div>
       )}
-
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {kpis.map((kpi) => (
-          <Link key={kpi.label} to={preview ? "/admin-preview" : kpi.to} className={card}>
-            <div className="flex items-center justify-between">
-              <p className="text-sm text-[#F4EFE4]/70">{kpi.label}</p>
-              <kpi.icon className="h-4 w-4 text-[#D99B38]" />
-            </div>
-            <p className="mt-3 font-mono text-2xl text-[#F4EFE4]">{kpi.value}</p>
-          </Link>
+          <div key={kpi.label} className={card}>
+            <p className="text-[11px] uppercase tracking-[0.16em] text-[#f99532]">{kpi.label}</p>
+            <p className="mt-3 text-3xl font-semibold">{kpi.value}</p>
+            <p className="mt-1 text-xs text-[#f4efe6]/60">{kpi.sub}</p>
+          </div>
         ))}
       </section>
 
       <section className={card}>
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold">Visitors last 7 days</h2>
-          <Link to={preview ? "/admin-preview" : "/admin/analytics"} className="font-mono text-[10px] uppercase tracking-wider text-[#D99B38]">
-            Open analytics
-          </Link>
-        </div>
-        <div className="h-56">
+        <h2 className="mb-4 text-lg font-semibold">Visitors & Orders — Last 7 Days</h2>
+        <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={chart}>
-              <XAxis dataKey="label" tick={{ fill: "#D99B38", fontSize: 11 }} axisLine={false} tickLine={false} />
+              <XAxis dataKey="label" tick={{ fill: "#f99532", fontSize: 11 }} axisLine={false} tickLine={false} />
               <YAxis hide />
-              <Tooltip
-                contentStyle={{ background: "#0B0E11", border: "1px solid rgba(200,138,46,0.35)", borderRadius: 12 }}
-              />
-              <Area type="monotone" dataKey="views" stroke="#D99B38" fill="#C88A2E55" name="Page views" />
-              <Area type="monotone" dataKey="visitors" stroke="#F4EFE4" fill="#F4EFE422" name="Unique visitors" />
+              <Tooltip contentStyle={{ background: "#0e0d0c", border: "1px solid rgba(249,149,50,0.35)", borderRadius: 12 }} />
+              <Area type="monotone" dataKey="views" stroke="#f99532" fill="#f9953255" name="Visitors / views" />
+              <Area type="monotone" dataKey="orders" stroke="#f4efe6" fill="#f4efe622" name="Orders" />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -160,57 +155,53 @@ export default function AdminDashboard({ preview = false }: { preview?: boolean 
 
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {[
-          { to: "/admin/machinery?new=1", label: "Add Machinery", icon: Plus },
-          { to: "/admin/photos", label: "Upload Photos", icon: ImageIcon },
-          { to: "/admin/homepage", label: "Edit Homepage", icon: Layers },
-          { to: "/admin/analytics", label: "View Analytics", icon: BarChart3 },
+          { to: "/admin/machinery?new=1", label: "ADD PRODUCT" },
+          { to: "/admin/inbox", label: "REPLY TO INQUIRY" },
+          { to: "/admin/orders", label: "VIEW ORDERS" },
+          { to: "/admin/homepage", label: "EDIT HOMEPAGE SECTIONS" },
         ].map((action) => (
-          <Button key={action.label} asChild className="h-12 justify-start bg-[#C88A2E] text-[#0B0E11] hover:bg-[#D99B38]">
-            <Link to={preview ? "/admin-preview" : action.to}>
-              <action.icon className="h-4 w-4" /> {action.label}
-            </Link>
-          </Button>
+          <Link key={action.label} to={preview ? "/admin-preview" : action.to} className="rounded-xl bg-[#f99532] px-4 py-3 text-center text-sm font-semibold text-[#0e0d0c]">
+            {action.label}
+          </Link>
         ))}
       </section>
 
       <div className="grid gap-6 xl:grid-cols-2">
         <section className={card}>
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Recent leads</h2>
-            <Link to={preview ? "/admin-preview" : "/admin/leads"} className="font-mono text-[10px] uppercase tracking-wider text-[#D99B38]">
-              View all
-            </Link>
-          </div>
-          <div className="space-y-3">
-            {leads.length === 0 && <p className="text-sm text-[#F4EFE4]/60">No leads yet.</p>}
-            {leads.map((lead) => (
-              <article key={lead.id} className="rounded-xl border border-[#C88A2E]/15 bg-[#0B0E11] p-4">
-                <p className="font-medium">{lead.name}</p>
-                <p className="text-sm text-[#F4EFE4]/65">{lead.subject || "General enquiry"}</p>
-                <p className="mt-2 font-mono text-[10px] text-[#D99B38]">{new Date(lead.created_at).toLocaleString()}</p>
-              </article>
-            ))}
-          </div>
+          <h2 className="mb-4 text-lg font-semibold">Recent orders</h2>
+          {orders.length === 0 && <p className="text-sm text-[#f4efe6]/60">No orders yet.</p>}
+          {orders.slice(0, 5).map((order) => (
+            <article key={order.id} className="mb-3 rounded-xl border border-[#f99532]/15 p-3">
+              <p className="font-semibold">{order.order_code}</p>
+              <p className="text-sm text-[#f4efe6]/70">{order.product_name} · {order.status}</p>
+            </article>
+          ))}
         </section>
         <section className={card}>
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Recent activity</h2>
-            <Link to={preview ? "/admin-preview" : "/admin/activity"} className="font-mono text-[10px] uppercase tracking-wider text-[#D99B38]">
-              Activity log
-            </Link>
-          </div>
-          {activityMissing && (
-            <p className="text-sm text-[#F4EFE4]/70">Activity log table is not applied yet. Admin edits still save.</p>
-          )}
-          <div className="space-y-3">
-            {!activityMissing && activity.length === 0 && <p className="text-sm text-[#F4EFE4]/60">No recorded admin actions yet.</p>}
-            {activity.map((row) => (
-              <article key={row.id} className="rounded-xl border border-[#C88A2E]/15 px-4 py-3">
-                <p className="text-sm">{row.summary}</p>
-                <p className="mt-1 font-mono text-[10px] text-[#D99B38]">{new Date(row.created_at).toLocaleString()}</p>
-              </article>
-            ))}
-          </div>
+          <h2 className="mb-4 text-lg font-semibold">Recent inquiries</h2>
+          <p className="mb-3 text-xs text-[#f99532]">Top viewed machinery: {topMachine}</p>
+          {leads.map((lead) => (
+            <article key={lead.id} className="mb-3 rounded-xl border border-[#f99532]/15 p-3">
+              <p className="font-semibold">{lead.name}</p>
+              <p className="text-sm text-[#f4efe6]/70">{lead.subject || "General enquiry"}</p>
+            </article>
+          ))}
+        </section>
+      </div>
+
+      <div className="grid gap-6 xl:grid-cols-2">
+        <section className={card}>
+          <h2 className="text-lg font-semibold">Security</h2>
+          <p className="mt-3 text-sm">Owner-only access: Enabled</p>
+          <Link to={preview ? "/admin-preview" : "/admin/security"} className="mt-4 inline-block text-sm text-[#f99532]">
+            Open Security Settings
+          </Link>
+        </section>
+        <section className={card}>
+          <h2 className="mb-3 text-lg font-semibold">Activity</h2>
+          {activity.map((row) => (
+            <p key={row.id} className="mb-2 text-sm text-[#f4efe6]/80">{row.summary}</p>
+          ))}
         </section>
       </div>
     </div>

@@ -72,6 +72,24 @@ export default function AdminHomepage() {
           before homepage edits can be stored.
         </div>
       )}
+      <div className="grid gap-4 rounded-2xl border border-[#f99532]/20 bg-[#13161b] p-5">
+        <h2 className="text-lg font-semibold">Company / Shop Details</h2>
+        {(
+          [
+            ["owner_name", "Owner name"],
+            ["phone", "Phone"],
+            ["whatsapp", "WhatsApp"],
+            ["contact_email", "Contact email"],
+            ["social_links", "Social links"],
+          ] as const
+        ).map(([key, label]) => (
+          <div key={key} className="space-y-2">
+            <Label>{label}</Label>
+            <Input value={(form[key] as string) ?? ""} onChange={(e) => set(key, e.target.value)} className="border-[#f99532]/20 bg-[#0e0d0c]" />
+          </div>
+        ))}
+      </div>
+
       <div className="grid gap-4 rounded-2xl border border-[#C88A2E]/20 bg-[#131820] p-5">
         {(
           [

@@ -14,6 +14,9 @@ export const ADMIN_ACTIVITY_ACTIONS = [
   "photo_upload",
   "photo_delete",
   "password_change",
+  "order_create",
+  "order_status",
+  "customer_update",
 ] as const;
 
 export type AdminActivityAction = (typeof ADMIN_ACTIVITY_ACTIONS)[number];

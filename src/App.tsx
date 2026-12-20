@@ -20,6 +20,7 @@ const Vision2040 = lazy(() => import("./pages/Vision2040.tsx"));
 const Inventory = lazy(() => import("./pages/Inventory.tsx"));
 const MachineryHub = lazy(() => import("./pages/MachineryHub.tsx"));
 const Auth = lazy(() => import("./pages/Auth.tsx"));
+const Account = lazy(() => import("./pages/Account.tsx"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword.tsx"));
 const OAuthConsent = lazy(() => import("./pages/OAuthConsent.tsx"));
 const AdminLayout = lazy(() => import("./components/admin/AdminLayout"));
@@ -35,6 +36,10 @@ const AdminHomepage = lazy(() => import("./pages/admin/AdminHomepage.tsx"));
 const AdminMedia = lazy(() => import("./pages/admin/AdminMedia.tsx"));
 const AdminSecurity = lazy(() => import("./pages/admin/AdminSecurity.tsx"));
 const AdminActivity = lazy(() => import("./pages/admin/AdminActivity.tsx"));
+const AdminOrders = lazy(() => import("./pages/admin/AdminOrders.tsx"));
+const AdminCustomers = lazy(() => import("./pages/admin/AdminCustomers.tsx"));
+const AdminCatalogue = lazy(() => import("./pages/admin/AdminCatalogue.tsx"));
+const AdminInbox = lazy(() => import("./pages/admin/AdminInbox.tsx"));
 const AdminPreview = lazy(() => import("./pages/admin/AdminPreview.tsx"));
 const JcbLanding = lazy(() => import("./pages/JcbLanding.tsx"));
 const InvestorPortal = lazy(() => import("./pages/InvestorPortal.tsx"));
@@ -53,11 +58,16 @@ const App = () => (
           <Suspense fallback={<div className="min-h-screen bg-background" />}>
             <Routes>
               <Route path="/auth" element={<Auth />} />
+              <Route path="/account" element={<Account />} />
               <Route path="/admin-preview" element={<AdminPreview />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
               <Route path="/admin" element={<AdminLayout />}>
                 <Route index element={<AdminDashboard />} />
+                <Route path="orders" element={<AdminOrders />} />
+                <Route path="customers" element={<AdminCustomers />} />
+                <Route path="inbox" element={<AdminInbox />} />
+                <Route path="catalogue" element={<AdminCatalogue />} />
                 <Route path="machinery" element={<AdminProducts kind="machinery" />} />
                 <Route path="cars" element={<AdminProducts kind="car" />} />
                 <Route path="spare-parts" element={<AdminProducts kind="part" />} />

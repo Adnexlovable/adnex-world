@@ -81,12 +81,57 @@ export default function AdminMedia() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#D99B38]">Media library</p>
-        <h1 className="mt-2 text-3xl font-semibold">Photos / Media</h1>
-        <p className="mt-1 text-sm text-[#F4EFE4]/65">Upload and review machinery and site photos stored in Supabase Storage.</p>
+        <h1 className="text-3xl font-semibold">Photos / Media</h1>
+        <p className="mt-1 text-sm text-[#f4efe6]/65">Upload homepage hero images and review catalogue photos. The public hero stays on the original artwork until a replacement is saved.</p>
       </header>
 
-      <div className="rounded-2xl border border-[#C88A2E]/20 bg-[#131820] p-5">
+      <div className="grid gap-4 md:grid-cols-2">
+        {(
+          [
+            { key: "hero_mobile_image" as const, label: "Mobile Home Screen hero" },
+            { key: "hero_desktop_image" as const, label: "Desktop / Laptop Home Screen hero" },
+          ]
+        ).map((slot) => (
+          <div key={slot.key} className="rounded-2xl border border-[#f99532]/25 bg-[#13161b] p-5">
+            <p className="mb-3 font-semibold">{slot.label}</p>
+            <ImageUploader
+              value={[]}
+              onChange={async (paths) => {
+                if (!paths[0]) return;
+                await supabase
+                  .from("homepage_content")
+                  .upsert(
+                    slot.key === "hero_mobile_image"
+                      ? { id: "home", hero_mobile_image: paths[0] }
+                      : { id: "home", hero_desktop_image: paths[0] },
+                    { onConflict: "id" },
+                  );
+                await logAdminActivity({ action: "photo_upload", entity: "homepage_content", summary: `Updated ${slot.label}` });
+                toast.success(`${slot.label} saved`);
+              }}
+              label={`Upload ${slot.label}`}
+            />
+            <Button
+              className="mt-3 bg-[#f99532] text-[#0e0d0c] hover:bg-[#C88A2E]"
+              onClick={async () => {
+                await supabase
+                  .from("homepage_content")
+                  .upsert(
+                    slot.key === "hero_mobile_image"
+                      ? { id: "home", hero_mobile_image: null }
+                      : { id: "home", hero_desktop_image: null },
+                    { onConflict: "id" },
+                  );
+                toast.success("Restored original hero");
+              }}
+            >
+              Use original
+            </Button>
+          </div>
+        ))}
+      </div>
+
+      <div className="rounded-2xl border border-[#f99532]/20 bg-[#13161b] p-5">
         <ImageUploader value={uploads} onChange={onUploaded} label="Upload photos" />
       </div>
 

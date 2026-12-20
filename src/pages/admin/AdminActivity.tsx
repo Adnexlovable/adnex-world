@@ -3,11 +3,18 @@ import { supabase } from "@/integrations/supabase/client";
 import { isMissingRelation } from "@/lib/missingTable";
 import type { AdminActivityRow } from "@/lib/adminActivity";
 
-export default function AdminActivity() {
+export default function AdminActivity({ preview = false }: { preview?: boolean }) {
   const [rows, setRows] = useState<AdminActivityRow[]>([]);
   const [missing, setMissing] = useState(false);
 
   useEffect(() => {
+    if (preview) {
+      setRows([
+        { id: "a1", created_at: new Date().toISOString(), action: "order_create", entity: "customer_orders", entity_id: "ADX-7F3A91C", summary: "Customer placed order ADX-7F3A91C" },
+        { id: "a2", created_at: new Date().toISOString(), action: "customer_update", entity: "customer_profiles", entity_id: "u1", summary: "Customer saved identity and address" },
+      ]);
+      return;
+    }
     supabase
       .from("admin_activity")
       .select("id, created_at, action, entity, entity_id, summary")
@@ -17,7 +24,7 @@ export default function AdminActivity() {
         if (error && isMissingRelation(error)) setMissing(true);
         setRows((data ?? []) as AdminActivityRow[]);
       });
-  }, []);
+  }, [preview]);
 
   return (
     <div className="space-y-6">

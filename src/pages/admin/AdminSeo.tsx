@@ -171,8 +171,24 @@ export default function AdminSeo() {
 
   return (
     <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6 overflow-x-hidden">
+      <div className="rounded-2xl border border-[#f99532]/20 bg-[#13161b] p-5">
+        <h2 className="text-lg font-semibold">How to connect Google Search Console</h2>
+        <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-[#f4efe6]/80">
+          <li>Open Google Search Console and add a URL-prefix property.</li>
+          <li>Enter https://www.adnex.world/ as the property.</li>
+          <li>Choose the HTML tag verification method.</li>
+          <li>Keep the existing site verification file in public/ if Google already issued one.</li>
+          <li>Submit https://www.adnex.world/sitemap.xml after the property is verified.</li>
+        </ol>
+        <div className="mt-4 rounded-xl border border-[#f99532]/20 p-4 text-sm">
+          <p className="font-semibold text-[#f99532]">Your property details</p>
+          <p className="mt-2">Property: https://www.adnex.world/</p>
+          <p>Sitemap: https://www.adnex.world/sitemap.xml</p>
+        </div>
+      </div>
+
       <div>
-        <h1 className="text-2xl font-semibold">Search & Social</h1>
+        <h1 className="text-2xl font-semibold">Search & SEO</h1>
         <p className="text-sm text-muted-foreground">
           Control how each page appears in Google results and when the link is shared.
         </p>

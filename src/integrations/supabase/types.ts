@@ -188,45 +188,171 @@ export type Database = {
         }
         Relationships: []
       }
+      customer_orders: {
+        Row: {
+          admin_notes: string | null
+          category: string | null
+          created_at: string
+          currency: string
+          customer_notes: string | null
+          delivery_address: string
+          id: string
+          order_code: string
+          phone_whatsapp: string
+          product_id: string | null
+          product_name: string
+          quantity: number
+          status: string
+          unit_price: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_notes?: string | null
+          category?: string | null
+          created_at?: string
+          currency?: string
+          customer_notes?: string | null
+          delivery_address: string
+          id?: string
+          order_code?: string
+          phone_whatsapp: string
+          product_id?: string | null
+          product_name: string
+          quantity?: number
+          status?: string
+          unit_price?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_notes?: string | null
+          category?: string | null
+          created_at?: string
+          currency?: string
+          customer_notes?: string | null
+          delivery_address?: string
+          id?: string
+          order_code?: string
+          phone_whatsapp?: string
+          product_id?: string | null
+          product_name?: string
+          quantity?: number
+          status?: string
+          unit_price?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      customer_profiles: {
+        Row: {
+          address_line: string
+          area_city: string
+          company_name: string | null
+          country: string
+          created_at: string
+          email: string
+          full_name: string
+          id_number: string
+          id_type: string
+          last_login_at: string | null
+          phone_whatsapp: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          address_line: string
+          area_city: string
+          company_name?: string | null
+          country?: string
+          created_at?: string
+          email: string
+          full_name: string
+          id_number: string
+          id_type: string
+          last_login_at?: string | null
+          phone_whatsapp: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          address_line?: string
+          area_city?: string
+          company_name?: string | null
+          country?: string
+          created_at?: string
+          email?: string
+          full_name?: string
+          id_number?: string
+          id_type?: string
+          last_login_at?: string | null
+          phone_whatsapp?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       homepage_content: {
         Row: {
           about_p1: string | null
           about_p2: string | null
+          contact_email: string | null
           featured_note: string | null
           hero_cta1: string | null
           hero_cta2: string | null
+          hero_desktop_image: string | null
           hero_h1: string | null
+          hero_mobile_image: string | null
           hero_subtitle: string | null
           hero_tag: string | null
           id: string
           machinery_intro: string | null
+          owner_name: string | null
+          phone: string | null
+          social_links: string | null
           updated_at: string
+          whatsapp: string | null
         }
         Insert: {
           about_p1?: string | null
           about_p2?: string | null
+          contact_email?: string | null
           featured_note?: string | null
           hero_cta1?: string | null
           hero_cta2?: string | null
+          hero_desktop_image?: string | null
           hero_h1?: string | null
+          hero_mobile_image?: string | null
           hero_subtitle?: string | null
           hero_tag?: string | null
           id?: string
           machinery_intro?: string | null
+          owner_name?: string | null
+          phone?: string | null
+          social_links?: string | null
           updated_at?: string
+          whatsapp?: string | null
         }
         Update: {
           about_p1?: string | null
           about_p2?: string | null
+          contact_email?: string | null
           featured_note?: string | null
           hero_cta1?: string | null
           hero_cta2?: string | null
+          hero_desktop_image?: string | null
           hero_h1?: string | null
+          hero_mobile_image?: string | null
           hero_subtitle?: string | null
           hero_tag?: string | null
           id?: string
           machinery_intro?: string | null
+          owner_name?: string | null
+          phone?: string | null
+          social_links?: string | null
           updated_at?: string
+          whatsapp?: string | null
         }
         Relationships: []
       }
