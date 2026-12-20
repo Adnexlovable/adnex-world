@@ -38,6 +38,8 @@ function pageSource(route: string): string | null {
   if (!parts.length) return null;
   if (parts[0] === "inventory") return "src/pages/Inventory.tsx";
   if (parts[0] === "invest") return "src/pages/Vision2040.tsx";
+  if (parts[0] === "machinery" && parts.length === 1) return "src/pages/MachineryHub.tsx";
+  if (parts[0] === "used-jcb" || parts[0] === "jcb-oman") return "src/pages/JcbLanding.tsx";
   if (parts[0] === "machinery" && parts.length === 2) return "src/pages/MachineryRoute.tsx";
   if (parts[0] === "machinery" && parts.length === 3) return "src/pages/MachineryBrandDetail.tsx";
   if (parts[0] === "machinery") return "src/pages/ShowcaseDetail.tsx";

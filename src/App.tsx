@@ -8,6 +8,7 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import PageLayout from "./components/layout/PageLayout";
 import { AuthProvider } from "./hooks/useAuth";
 import { ClientAnalytics } from "./components/ClientAnalytics";
+import { SiteVisitTracker } from "./components/SiteVisitTracker";
 import Index from "./pages/Index.tsx";
 
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
@@ -17,7 +18,9 @@ const MachineryBrandDetail = lazy(() => import("./pages/MachineryBrandDetail.tsx
 const ShowcaseDetail = lazy(() => import("./pages/ShowcaseDetail.tsx"));
 const Vision2040 = lazy(() => import("./pages/Vision2040.tsx"));
 const Inventory = lazy(() => import("./pages/Inventory.tsx"));
+const MachineryHub = lazy(() => import("./pages/MachineryHub.tsx"));
 const Auth = lazy(() => import("./pages/Auth.tsx"));
+const Account = lazy(() => import("./pages/Account.tsx"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword.tsx"));
 const OAuthConsent = lazy(() => import("./pages/OAuthConsent.tsx"));
 const AdminLayout = lazy(() => import("./components/admin/AdminLayout"));
@@ -28,6 +31,17 @@ const AdminLeads = lazy(() => import("./pages/admin/AdminLeads.tsx"));
 const AdminPartners = lazy(() => import("./pages/admin/AdminPartners.tsx"));
 const AdminSeo = lazy(() => import("./pages/admin/AdminSeo.tsx"));
 const AdminLeases = lazy(() => import("./pages/admin/AdminLeases.tsx"));
+const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics.tsx"));
+const AdminHomepage = lazy(() => import("./pages/admin/AdminHomepage.tsx"));
+const AdminMedia = lazy(() => import("./pages/admin/AdminMedia.tsx"));
+const AdminSecurity = lazy(() => import("./pages/admin/AdminSecurity.tsx"));
+const AdminActivity = lazy(() => import("./pages/admin/AdminActivity.tsx"));
+const AdminOrders = lazy(() => import("./pages/admin/AdminOrders.tsx"));
+const AdminCustomers = lazy(() => import("./pages/admin/AdminCustomers.tsx"));
+const AdminCatalogue = lazy(() => import("./pages/admin/AdminCatalogue.tsx"));
+const AdminInbox = lazy(() => import("./pages/admin/AdminInbox.tsx"));
+const AdminPreview = lazy(() => import("./pages/admin/AdminPreview.tsx"));
+const JcbLanding = lazy(() => import("./pages/JcbLanding.tsx"));
 const InvestorPortal = lazy(() => import("./pages/InvestorPortal.tsx"));
 
 const queryClient = new QueryClient();
@@ -44,10 +58,16 @@ const App = () => (
           <Suspense fallback={<div className="min-h-screen bg-background" />}>
             <Routes>
               <Route path="/auth" element={<Auth />} />
+              <Route path="/account" element={<Account />} />
+              <Route path="/admin-preview" element={<AdminPreview />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
               <Route path="/admin" element={<AdminLayout />}>
                 <Route index element={<AdminDashboard />} />
+                <Route path="orders" element={<AdminOrders />} />
+                <Route path="customers" element={<AdminCustomers />} />
+                <Route path="inbox" element={<AdminInbox />} />
+                <Route path="catalogue" element={<AdminCatalogue />} />
                 <Route path="machinery" element={<AdminProducts kind="machinery" />} />
                 <Route path="cars" element={<AdminProducts kind="car" />} />
                 <Route path="spare-parts" element={<AdminProducts kind="part" />} />
@@ -56,6 +76,11 @@ const App = () => (
                 <Route path="partners" element={<AdminPartners />} />
                 <Route path="leases" element={<AdminLeases />} />
                 <Route path="seo" element={<AdminSeo />} />
+                <Route path="analytics" element={<AdminAnalytics />} />
+                <Route path="homepage" element={<AdminHomepage />} />
+                <Route path="photos" element={<AdminMedia />} />
+                <Route path="security" element={<AdminSecurity />} />
+                <Route path="activity" element={<AdminActivity />} />
               </Route>
               <Route
                 path="/*"
@@ -70,6 +95,15 @@ const App = () => (
                       ))}
                       {["", "/ar"].map((prefix) => (
                         <Route key={`i-${prefix}`} path={routePath(prefix, "/inventory")} element={<Inventory />} />
+                      ))}
+                      {["", "/ar"].map((prefix) => (
+                        <Route key={`mh-${prefix}`} path={routePath(prefix, "/machinery")} element={<MachineryHub />} />
+                      ))}
+                      {["", "/ar"].map((prefix) => (
+                        <Route key={`uj-${prefix}`} path={routePath(prefix, "/used-jcb")} element={<JcbLanding />} />
+                      ))}
+                      {["", "/ar"].map((prefix) => (
+                        <Route key={`jo-${prefix}`} path={routePath(prefix, "/jcb-oman")} element={<JcbLanding />} />
                       ))}
                       <Route path="/investor" element={<InvestorPortal />} />
                       {["", "/ar"].map((prefix) => (
@@ -98,6 +132,7 @@ const App = () => (
             </Routes>
           </Suspense>
         </AuthProvider>
+        <SiteVisitTracker />
         <ClientAnalytics />
       </TooltipProvider>
     </LanguageProvider>

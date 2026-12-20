@@ -69,6 +69,9 @@ export function staticEntries(): SitemapEntry[] {
   return [
     { path: "/", changefreq: "weekly", priority: "1.0" },
     { path: "/inventory", changefreq: "weekly", priority: "0.9" },
+    { path: "/machinery", changefreq: "weekly", priority: "0.95" },
+    { path: "/used-jcb", changefreq: "weekly", priority: "0.95" },
+    { path: "/jcb-oman", changefreq: "weekly", priority: "0.93" },
     { path: "/invest/vision-2040", changefreq: "weekly", priority: "0.8" },
     ...categoryIds.map((c) => ({ path: `/machinery/${c}`, changefreq: "weekly" as const, priority: "0.9" })),
     ...machineSlugs.map((s) => ({ path: `/machinery/${s}`, changefreq: "monthly" as const, priority: "0.8" })),

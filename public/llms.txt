@@ -1,0 +1,30 @@
+# ADNEX
+
+> ADNEX is the heavy machinery, construction equipment, spare parts and 4x4 vehicle division of Adnan Trading Services L.L.C. in Muscat, Oman.
+
+ADNEX sells and supplies excavators, wheel loaders, backhoe loaders, bulldozers, mobile cranes, forklifts, dump trucks, telehandlers, piling rigs, JCB and construction spare parts, and 4x4 vehicles. Stock can be inspected in Ghala Industrial Area, Muscat. Supply covers Oman and the GCC.
+
+- Founder & Managing Director: Adnan Thottathil
+- Legal entity: Adnan Trading Services L.L.C.
+- Location: Ghala Industrial Area, Muscat, Sultanate of Oman
+- WhatsApp / phone: +968 9867 5132
+- Hours: Saturday–Thursday, 08:00–19:00
+- Canonical site: https://www.adnex.world
+- Arabic: https://www.adnex.world/ar
+
+## Primary pages
+
+- [Home](https://www.adnex.world/): Heavy machinery, spare parts and 4x4 for sale in Muscat
+- [Machinery catalogue](https://www.adnex.world/machinery): Construction equipment categories
+- [Used JCB](https://www.adnex.world/used-jcb): Used JCB for sale in Oman and Muscat
+- [JCB Oman](https://www.adnex.world/jcb-oman): JCB backhoe loaders, excavators and spare parts in Muscat
+- [Arabic used JCB](https://www.adnex.world/ar/used-jcb)
+- [Arabic JCB Oman](https://www.adnex.world/ar/jcb-oman)
+- [Inventory](https://www.adnex.world/inventory): Published stock
+- [Arabic home](https://www.adnex.world/ar)
+- [Arabic machinery](https://www.adnex.world/ar/machinery)
+
+## Optional
+
+- Full description: https://www.adnex.world/llms-full.txt
+- Sitemap: https://www.adnex.world/sitemap.xml

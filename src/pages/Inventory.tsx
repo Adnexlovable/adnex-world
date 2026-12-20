@@ -6,6 +6,7 @@ import { Loader2 } from "lucide-react";
 import { Header } from "@/components/adnex/Header";
 import { Footer } from "@/components/adnex/Footer";
 import { EnquireButton } from "@/components/adnex/EnquireButton";
+import { OrderButton } from "@/components/adnex/OrderButton";
 import { Seo } from "@/components/Seo";
 import { fetchPublished, slugifyValue, type CatalogProduct } from "@/lib/catalog";
 import { resolveImageUrl } from "@/lib/productImages";
@@ -218,6 +219,7 @@ const Inventory = () => {
                     </ul>
                   )}
                   <EnquireButton subject={p.title} />
+                  <OrderButton product={p.title} category={p.category} />
                 </div>
               </article>
             ))}

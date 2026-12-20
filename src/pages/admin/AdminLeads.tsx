@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Loader2, Mail, Phone, Trash2, RefreshCw } from "lucide-react";
+import { logAdminActivity } from "@/lib/adminActivity";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -38,6 +39,7 @@ export default function AdminLeads() {
   const remove = async (id: string) => {
     if (!confirm("Delete this lead?")) return;
     await supabase.from("leads").delete().eq("id", id);
+    await logAdminActivity({ action: "lead_delete", entity: "leads", entityId: id, summary: "Deleted a lead" });
     setLeads((l) => l.filter((x) => x.id !== id));
   };
 

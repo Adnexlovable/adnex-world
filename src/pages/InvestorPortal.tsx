@@ -1,6 +1,5 @@
 import { PageNavigation } from "@/components/adnex/PageNavigation";
 import { useEffect, useState } from "react";
-import { Navigate } from "react-router-dom";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Loader2, LogOut, FileDown } from "lucide-react";
@@ -45,6 +44,63 @@ type App = {
   amount_omr: number; term_months: number; status: string; admin_note: string | null; created_at: string;
 };
 
+function InvestorAuth() {
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      if (mode === "signup") {
+        const { error } = await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: { emailRedirectTo: `${window.location.origin}/investor` },
+        });
+        if (error) throw error;
+        toast.success("Account created. Check your email if confirmation is required, then sign in.");
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+        if (error) throw error;
+      }
+    } catch (err: any) {
+      toast.error(err.message ?? "Authentication failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-5 py-16">
+      {portalSeo}
+      <h1 className="font-display text-2xl uppercase tracking-wider">Investor Portal</h1>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Sign in or create an investor account. This does not grant Super Admin access.
+      </p>
+      <form onSubmit={submit} className="mt-8 space-y-4 rounded-xl border bg-card p-5">
+        <div className="space-y-1.5">
+          <Label htmlFor="inv-email">Email</Label>
+          <Input id="inv-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="inv-password">Password</Label>
+          <Input id="inv-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
+        </div>
+        <Button type="submit" disabled={busy} className="w-full">
+          {busy && <Loader2 className="h-4 w-4 animate-spin" />}
+          {mode === "signin" ? "Sign in" : "Create investor account"}
+        </Button>
+        <button type="button" className="w-full text-xs text-muted-foreground" onClick={() => setMode(mode === "signin" ? "signup" : "signin")}>
+          {mode === "signin" ? "Need an investor account? Sign up" : "Already registered? Sign in"}
+        </button>
+      </form>
+    </div>
+  );
+}
+
 export default function InvestorPortal() {
   const { user, loading, signOut } = useAuth();
   const [apps, setApps] = useState<App[]>([]);
@@ -58,7 +114,7 @@ export default function InvestorPortal() {
   useEffect(() => { if (user) load(); }, [user]);
 
   if (loading) return <div className="min-h-screen flex items-center justify-center"><h1 className="sr-only">Investor sign in</h1>{portalSeo}<Loader2 className="h-6 w-6 animate-spin" /></div>;
-  if (!user) return <>{portalSeo}<Navigate to="/auth?next=/investor" replace /></>;
+  if (!user) return <InvestorAuth />;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();

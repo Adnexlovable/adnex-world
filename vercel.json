@@ -26,6 +26,14 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
+      "source": "/account",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/admin-preview",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/investor",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
@@ -42,6 +50,8 @@
     { "source": "/admin", "destination": "/shell.html" },
     { "source": "/admin/:path*", "destination": "/shell.html" },
     { "source": "/auth", "destination": "/shell.html" },
+    { "source": "/account", "destination": "/shell.html" },
+    { "source": "/admin-preview", "destination": "/shell.html" },
     { "source": "/investor", "destination": "/shell.html" },
     { "source": "/reset-password", "destination": "/shell.html" },
     { "source": "/.lovable/:path*", "destination": "/shell.html" }

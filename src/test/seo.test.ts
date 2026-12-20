@@ -32,6 +32,10 @@ describe("local business schema and locales", () => {
     const paths = staticEntries().map((entry) => entry.path);
     expect(paths).toContain("/inventory");
     expect(paths).toContain("/invest/vision-2040");
+    expect(paths).toContain("/machinery");
+    expect(paths).toContain("/used-jcb");
+    expect(paths).toContain("/jcb-oman");
+    expect(paths).toContain("/machinery/excavator");
     expect(paths).toContain("/machinery/backhoe-loader/jcb/2018-jcb-3dx-super-backhoe");
     expect(paths).not.toContain("/investor");
   });

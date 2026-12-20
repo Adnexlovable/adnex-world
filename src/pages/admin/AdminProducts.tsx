@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/alert-dialog";
 
 import { KIND_LABEL, type InventoryKind } from "@/lib/specFields";
+import { logAdminActivity } from "@/lib/adminActivity";
 
 interface Props {
   kind: InventoryKind;
@@ -74,6 +75,12 @@ export default function AdminProducts({ kind }: Props) {
     else {
       // Physically remove the files so no outstanding URL can keep serving them.
       await removeStoredImages(row?.images ?? []);
+      await logAdminActivity({
+        action: "product_delete",
+        entity: "admin_products",
+        entityId: delId,
+        summary: `Deleted ${kind} listing ${row?.title ?? delId}`,
+      });
       toast.success("Deleted");
       setRows((r) => r.filter((x) => x.id !== delId));
     }

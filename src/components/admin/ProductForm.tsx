@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { Loader2, Save, X, Plus, Trash2, Send, FileEdit } from "lucide-react";
 import { CATEGORY_OPTIONS, PART_CATEGORY_OPTIONS, slugifyValue, toSpecs, type ProductSpec } from "@/lib/catalog";
 import { SPEC_FIELDS, KIND_LABEL, type InventoryKind } from "@/lib/specFields";
+import { logAdminActivity } from "@/lib/adminActivity";
 
 export type ProductStatus = "draft" | "in_review" | "published";
 
@@ -151,8 +152,14 @@ export function ProductForm({ kind, initial, onClose, onSaved }: Props) {
       const q = initial?.id
         ? supabase.from("admin_products").update(payload).eq("id", initial.id)
         : supabase.from("admin_products").insert(payload);
-      const { error } = await q.select("id").single();
+      const { data: saved, error } = await q.select("id").single();
       if (error) throw error;
+      await logAdminActivity({
+        action: initial?.id ? "product_update" : "product_create",
+        entity: "admin_products",
+        entityId: saved?.id ?? initial?.id,
+        summary: `${initial?.id ? "Updated" : "Created"} ${kind} listing ${form.title}`,
+      });
       update("status", status);
       toast.success(
         status === "published"

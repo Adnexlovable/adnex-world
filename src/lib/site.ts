@@ -44,6 +44,10 @@ export function isPrivatePath(pathname: string): boolean {
     bare === "/investor" ||
     bare.startsWith("/investor/") ||
     bare.startsWith("/.lovable") ||
+    bare === "/admin-preview" ||
+    bare.startsWith("/admin-preview/") ||
+    bare === "/account" ||
+    bare.startsWith("/account/") ||
     bare === "/shell.html"
   );
 }
@@ -130,6 +134,16 @@ export const BUSINESS_JSON_LD = {
       areaServed: [
         { "@type": "City", "name": "Muscat" },
         { "@type": "Country", "name": "Oman" },
+      ],
+      knowsAbout: [
+        "Heavy machinery",
+        "JCB",
+        "Used JCB",
+        "Backhoe loaders",
+        "Excavators",
+        "Wheel loaders",
+        "JCB spare parts",
+        "4x4 vehicles",
       ],
       sameAs: [...SOCIAL_URLS],
       description:

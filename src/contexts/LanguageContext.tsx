@@ -69,6 +69,9 @@ const en: Dict = {
   "machinery.cat.mobile-crane": "Mobile Crane",
   "machinery.cat.piling-machine": "Piling Machine",
   "machinery.cat.telehandler": "Telehandler",
+  "hub.machineryTitle": "Heavy machinery for sale in Oman",
+  "hub.machineryIntro":
+    "Browse excavators, wheel loaders, cranes, dump trucks, telehandlers and used JCB stock. Inspect in Ghala Industrial Area, Muscat, or enquire for GCC delivery.",
 
   // Cars
   "cars.tag": "Premium Imports",
@@ -310,6 +313,9 @@ const ar: Dict = {
   "machinery.cat.mobile-crane": "رافعة متحركة",
   "machinery.cat.piling-machine": "آلة حفر الركائز",
   "machinery.cat.telehandler": "رافعة تلسكوبية",
+  "hub.machineryTitle": "معدات ثقيلة للبيع في عُمان",
+  "hub.machineryIntro":
+    "تصفح الحفارات واللودرات والرافعات والقلابات والرافعات التلسكوبية ومخزون JCB المستعمل. عاين في المنطقة الصناعية بغلا، مسقط، أو استفسر عن التسليم في الخليج.",
 
   "cars.tag": "استيراد فاخر",
   "cars.title": "السيارات حسب",
