@@ -20,7 +20,7 @@ export default function AdminDashboard({ preview = false }: { preview?: boolean 
   const [inquiries, setInquiries] = useState(0);
   const [visitors7, setVisitors7] = useState(0);
   const [customers, setCustomers] = useState(0);
-  const [orders, setOrders] = useState<CustomerOrder[]>([]);
+  const [orders, setOrders] = useState<(CustomerOrder & { customer_name?: string })[]>([]);
   const [leads, setLeads] = useState<LeadRow[]>([]);
   const [visits, setVisits] = useState<SiteVisitRow[]>([]);
   const [topMachine, setTopMachine] = useState("—");
@@ -42,6 +42,7 @@ export default function AdminDashboard({ preview = false }: { preview?: boolean 
           product_id: null,
           product_name: "Used JCB 3CX",
           category: "Backhoe Loader",
+          customer_name: "Sample Buyer",
           quantity: 1,
           unit_price: null,
           currency: "OMR",
@@ -80,16 +81,21 @@ export default function AdminDashboard({ preview = false }: { preview?: boolean 
       start.setHours(0, 0, 0, 0);
       const since = new Date();
       since.setUTCDate(since.getUTCDate() - 7);
-      const [orderRes, leadCount, leadRows, customerRes, visitRes, activityRes] = await Promise.all([
+      const [orderRes, leadCount, leadRows, customerRes, profileRes, visitRes, activityRes] = await Promise.all([
         supabase.from("customer_orders").select("*").order("created_at", { ascending: false }).limit(20),
         supabase.from("leads").select("id", { count: "exact", head: true }),
         supabase.from("leads").select("id, name, subject, created_at").order("created_at", { ascending: false }).limit(5),
         supabase.from("customer_profiles").select("user_id", { count: "exact", head: true }),
+        supabase.from("customer_profiles").select("user_id, full_name"),
         fetchSiteVisits(since.toISOString()),
         supabase.from("admin_activity").select("id, summary, created_at").order("created_at", { ascending: false }).limit(5),
       ]);
       if (orderRes.error && isMissingRelation(orderRes.error)) setMissing("customer_orders");
-      const orderRows = (orderRes.data ?? []) as CustomerOrder[];
+      const names = new Map((profileRes.data ?? []).map((row) => [row.user_id, row.full_name]));
+      const orderRows = ((orderRes.data ?? []) as CustomerOrder[]).map((row) => ({
+        ...row,
+        customer_name: names.get(row.user_id),
+      }));
       setOrders(orderRows);
       setOrdersToday(orderRows.filter((row) => new Date(row.created_at) >= start).length);
       setInquiries(leadCount.count ?? 0);
@@ -143,11 +149,11 @@ export default function AdminDashboard({ preview = false }: { preview?: boolean 
         <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={chart}>
-              <XAxis dataKey="label" tick={{ fill: "#f99532", fontSize: 11 }} axisLine={false} tickLine={false} />
-              <YAxis hide />
+              <XAxis dataKey="label" interval={0} tick={{ fill: "#f99532", fontSize: 11 }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fill: "#f4efe6", fontSize: 11 }} axisLine={false} tickLine={false} width={28} />
               <Tooltip contentStyle={{ background: "#0e0d0c", border: "1px solid rgba(249,149,50,0.35)", borderRadius: 12 }} />
-              <Area type="monotone" dataKey="views" stroke="#f99532" fill="#f9953255" name="Visitors / views" />
-              <Area type="monotone" dataKey="orders" stroke="#f4efe6" fill="#f4efe622" name="Orders" />
+              <Area type="monotone" dataKey="views" stroke="#f99532" fill="#f9953255" name="Visitors / views" isAnimationActive={false} />
+              <Area type="monotone" dataKey="orders" stroke="#f4efe6" fill="#f4efe622" name="Orders" isAnimationActive={false} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -173,7 +179,9 @@ export default function AdminDashboard({ preview = false }: { preview?: boolean 
           {orders.slice(0, 5).map((order) => (
             <article key={order.id} className="mb-3 rounded-xl border border-[#f99532]/15 p-3">
               <p className="font-semibold">{order.order_code}</p>
-              <p className="text-sm text-[#f4efe6]/70">{order.product_name} · {order.status}</p>
+              <p className="text-sm text-[#f4efe6]/70">
+                {order.customer_name || "Customer"} · {order.product_name} · {order.status}
+              </p>
             </article>
           ))}
         </section>
