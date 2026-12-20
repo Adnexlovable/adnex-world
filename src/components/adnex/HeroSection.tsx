@@ -50,7 +50,7 @@ export const HeroSection = () => {
     <section
       id="home"
       ref={sectionRef}
-      className="surface-dark relative flex min-h-[100svh] items-center justify-center overflow-hidden"
+      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden"
     >
       <div
         ref={bgRef}
@@ -88,7 +88,7 @@ export const HeroSection = () => {
 
       <div
         ref={overlayRef}
-        className="absolute inset-0 z-10 bg-[#0B0E11] will-change-[opacity] [transform:translateZ(0)] [backface-visibility:hidden]"
+        className="absolute inset-0 z-10 bg-background will-change-[opacity] [transform:translateZ(0)] [backface-visibility:hidden]"
         style={{ opacity: prefersReducedMotion ? 0.34 : 0.22 }}
       />
 
@@ -100,12 +100,47 @@ export const HeroSection = () => {
         style={{
           opacity: prefersReducedMotion ? 1 : 0.95,
           backgroundImage: [
-            "radial-gradient(ellipse at center, transparent 40%, hsl(210 21% 6% / 0.55) 95%)",
-            "radial-gradient(circle at 80% 90%, hsl(36 63% 48% / 0.18), transparent 46%)",
-            "linear-gradient(180deg, hsl(210 21% 6% / 0.28), hsl(210 21% 6% / 0.72))",
+            "radial-gradient(ellipse at center, transparent 35%, hsl(var(--background)/0.40) 95%)",
+            "radial-gradient(circle at 92% 90%, hsl(16 100% 62% / 0.62), transparent 50%)",
+            "radial-gradient(circle at 8% 95%, hsl(350 90% 55% / 0.58), transparent 50%)",
+            "radial-gradient(circle at 50% 115%, hsl(22 100% 64% / 0.78), transparent 62%)",
+            "radial-gradient(circle at 50% 0%, hsl(18 95% 58% / 0.22), transparent 55%)",
           ].join(", "),
         }}
       />
+
+      {/* Floating sunset sparks */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+        {[
+          { top: "18%", left: "12%", size: 4, delay: 0, color: "hsl(18 100% 64%)" },
+          { top: "62%", left: "8%", size: 5, delay: 1.4, color: "hsl(350 92% 58%)" },
+          { top: "82%", left: "28%", size: 3, delay: 0.7, color: "hsl(24 100% 66%)" },
+          { top: "14%", left: "78%", size: 4, delay: 2.1, color: "hsl(20 100% 65%)" },
+          { top: "70%", left: "84%", size: 5, delay: 0.4, color: "hsl(352 88% 60%)" },
+          { top: "38%", left: "60%", size: 3, delay: 1.8, color: "hsl(30 100% 70%)" },
+          { top: "88%", left: "55%", size: 6, delay: 1.1, color: "hsl(14 100% 56%)" },
+          { top: "8%", left: "48%", size: 3, delay: 2.4, color: "hsl(22 100% 72%)" },
+          { top: "48%", left: "92%", size: 4, delay: 0.9, color: "hsl(16 100% 62%)" },
+          { top: "30%", left: "32%", size: 3, delay: 1.6, color: "hsl(28 100% 66%)" },
+        ].map((s, i) => (
+          <motion.span
+            key={i}
+            initial={prefersReducedMotion ? false : { opacity: 0.2, y: 0 }}
+            animate={prefersReducedMotion ? undefined : { opacity: [0.2, 0.9, 0.2], y: [0, -22, 0] }}
+            transition={prefersReducedMotion ? undefined : { duration: 3.4, repeat: Infinity, delay: s.delay, ease: "easeInOut" }}
+            className="absolute rounded-full"
+            style={{
+              top: s.top,
+              left: s.left,
+              width: s.size,
+              height: s.size,
+              background: s.color,
+              boxShadow: `0 0 ${s.size * 3}px ${s.color}`,
+              filter: "blur(0.4px)",
+            }}
+          />
+        ))}
+      </div>
 
       <div className="relative z-20 mx-auto flex w-full max-w-5xl flex-col items-center px-5 pb-16 pt-28 text-center sm:px-6 sm:pb-20 sm:pt-36">
         <motion.p
@@ -119,7 +154,7 @@ export const HeroSection = () => {
 
         <p
           aria-hidden="true"
-          className="hero-title mt-5 font-display text-[3.25rem] leading-none tracking-[0.18em] text-primary xs:text-6xl sm:mt-6 sm:text-7xl md:text-8xl lg:text-[8.5rem]"
+          className="hero-title mt-5 font-display text-[3.25rem] leading-none tracking-[0.1em] text-gradient-fire xs:text-6xl sm:mt-6 sm:text-7xl md:text-8xl lg:text-[9rem]"
         >
           ADNEX
         </p>
@@ -155,7 +190,7 @@ export const HeroSection = () => {
           </Link>
           <Link
             to="/#machinery"
-            className="border border-white/40 bg-white/5 px-6 py-3.5 text-xs font-display uppercase tracking-[0.2em] text-foreground backdrop-blur-sm transition-all hover:border-primary hover:text-primary sm:px-8 sm:py-4 sm:text-sm sm:tracking-[0.24em] sm:min-w-60"
+            className="border-2 border-foreground/35 bg-background/10 px-6 py-3.5 text-xs font-display uppercase tracking-[0.2em] text-foreground backdrop-blur-sm transition-all hover:border-primary hover:text-primary sm:px-8 sm:py-4 sm:text-sm sm:tracking-[0.24em] sm:min-w-60"
           >
             {t("hero.cta2")}
           </Link>

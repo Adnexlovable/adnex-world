@@ -22,9 +22,6 @@ export const CATEGORY_COVER_BASE: Record<string, string> = {
   "dump-trucks": "machinery-dumptruck",
   "mobile-crane": "machinery-mobile-crane",
   "piling-machine": "machinery-piling",
-  telehandler: "machinery-backhoe",
-  bulldozer: "machinery-excavator",
-  forklift: "machinery-wheel-loader",
 };
 
 const url = (base: string, width: number, ext: string) =>

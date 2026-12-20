@@ -2,90 +2,71 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ADNEX — Executive Industrial Luxury
-   Obsidian / charcoal authority, alabaster reading surfaces,
-   brushed brass accent, disciplined slate neutrals.
-   All theme colors are HSL.
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
 */
 
 @layer base {
   :root {
-    --background: 43 33% 95.5%;
-    --foreground: 210 21% 6%;
+    /* ADNEX — sunset industrial theme: brownish-red charcoal base, ember + gold accents */
+    --background: 12 28% 6%;
+    --foreground: 30 20% 97%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 210 21% 6%;
+    --card: 12 22% 11%;
+    --card-foreground: 30 20% 97%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 210 21% 6%;
+    --popover: 12 26% 8%;
+    --popover-foreground: 30 20% 97%;
 
-    --primary: 36 63% 38%;
-    --primary-foreground: 210 21% 6%;
-    --primary-glow: 37 68% 54%;
+    --primary: 18 95% 58%;
+    --primary-foreground: 14 40% 8%;
+    --primary-glow: 20 100% 62%;
 
-    --secondary: 48 14% 90%;
-    --secondary-foreground: 217 33% 17%;
+    --secondary: 14 22% 13%;
+    --secondary-foreground: 30 20% 97%;
 
-    --muted: 48 16% 91%;
-    --muted-foreground: 215 19% 35%;
+    --muted: 12 16% 16%;
+    --muted-foreground: 24 12% 68%;
 
-    --accent: 36 63% 38%;
-    --accent-foreground: 43 33% 97%;
+    --accent: 12 92% 54%;
+    --accent-foreground: 14 40% 8%;
 
-    --destructive: 0 72% 42%;
+    --destructive: 0 80% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 48 14% 82%;
-    --input: 48 14% 82%;
-    --ring: 36 63% 42%;
+    --border: 16 22% 20%;
+    --input: 16 22% 20%;
+    --ring: 18 95% 58%;
 
     --radius: 0.25rem;
 
-    --obsidian: 210 21% 5.5%;
-    --charcoal: 217 25% 10%;
-    --brass: 36 63% 48%;
-    --brass-bright: 37 68% 54%;
-    --alabaster: 43 33% 95.5%;
-    --stone: 48 14% 87%;
-
-    --gradient-fire: linear-gradient(135deg, hsl(37 68% 54%), hsl(36 63% 42%));
-    --gradient-sunset: linear-gradient(180deg, hsl(36 63% 48% / 0.12), transparent);
-    --gradient-overlay: linear-gradient(180deg, hsl(210 21% 6% / 0.45), hsl(210 21% 5% / 0.88));
-    --shadow-fire: 0 10px 28px -12px hsl(36 63% 28% / 0.45);
-    --shadow-card: 0 12px 32px -18px hsl(210 21% 6% / 0.28);
+    --gradient-fire: linear-gradient(135deg, hsl(24 100% 62%), hsl(16 95% 56%) 45%, hsl(352 72% 45%));
+    --gradient-sunset: linear-gradient(180deg, hsl(22 95% 58% / 0.28), hsl(350 70% 38% / 0.22) 55%, transparent);
+    --gradient-overlay: linear-gradient(180deg, hsl(10 40% 4% / 0.55), hsl(10 40% 3% / 0.88));
+    --shadow-fire: 0 0 34px hsl(18 95% 56% / 0.55);
+    --shadow-card: 0 10px 40px -10px hsl(10 60% 2% / 0.85);
     --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
+
     --sidebar-background: 0 0% 98%;
+
     --sidebar-foreground: 240 5.3% 26.1%;
+
     --sidebar-primary: 240 5.9% 10%;
+
     --sidebar-primary-foreground: 0 0% 98%;
+
     --sidebar-accent: 240 4.8% 95.9%;
+
     --sidebar-accent-foreground: 240 5.9% 10%;
+
     --sidebar-border: 220 13% 91%;
+
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
-  .surface-dark {
-    --background: 210 21% 5.5%;
-    --foreground: 43 33% 96%;
-    --card: 217 25% 10%;
-    --card-foreground: 43 33% 96%;
-    --popover: 217 25% 10%;
-    --popover-foreground: 43 33% 96%;
-    --primary: 37 68% 54%;
-    --primary-foreground: 210 21% 6%;
-    --secondary: 217 24% 14%;
-    --secondary-foreground: 43 33% 96%;
-    --muted: 217 20% 16%;
-    --muted-foreground: 40 12% 74%;
-    --accent: 37 68% 54%;
-    --accent-foreground: 210 21% 6%;
-    --border: 217 18% 22%;
-    --input: 217 18% 22%;
-    --ring: 37 68% 54%;
-    color: hsl(var(--foreground));
-  }
 }
+
 
 @layer base {
   html {
@@ -98,23 +79,13 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: Inter, "Segoe UI", system-ui, sans-serif;
-    font-display: swap;
+    font-family: 'Rajdhani', 'Arial Black', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif;
-    letter-spacing: -0.02em;
-    font-weight: 650;
-  }
-
-  .font-mono,
-  .spec-value,
-  .price-value {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-variant-numeric: tabular-nums;
+    font-family: 'Black Ops One', 'Impact', 'Arial Black', sans-serif;
+    letter-spacing: 0.05em;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -126,20 +97,20 @@
 
 @layer utilities {
   .text-gradient-fire {
-    color: hsl(var(--primary));
-    background: none;
-    -webkit-background-clip: unset;
-    background-clip: unset;
+    background: var(--gradient-fire);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
-  .bg-gradient-fire { background: hsl(var(--brass)); color: hsl(var(--obsidian)); }
+  .bg-gradient-fire { background: var(--gradient-fire); }
   .shadow-fire { box-shadow: var(--shadow-fire); }
   .shadow-card-elevated { box-shadow: var(--shadow-card); }
   .glow-fire {
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 0 28px hsl(20 100% 58% / 0.55), 0 0 70px hsl(16 100% 52% / 0.38);
   }
-  .glow-fire-hover { transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease; }
+  .glow-fire-hover { transition: box-shadow 0.4s ease, transform 0.4s ease; }
   .glow-fire-hover:hover {
-    box-shadow: 0 16px 36px -18px hsl(210 21% 6% / 0.35);
+    box-shadow: 0 0 46px hsl(20 100% 58% / 0.75), 0 0 100px hsl(14 100% 52% / 0.52);
   }
   .parallax-fixed {
     background-attachment: fixed;
@@ -174,33 +145,50 @@
   }
   .parallax-overlay-dark {
     background:
-      linear-gradient(to bottom, hsl(210 21% 6% / 0.88), hsl(210 21% 6% / 0.72)),
-      radial-gradient(ellipse at top, hsl(36 63% 48% / 0.12), transparent 60%);
+      linear-gradient(to bottom, hsl(24 30% 4% / 0.85), hsl(24 30% 4% / 0.55)),
+      radial-gradient(ellipse at top, hsl(28 100% 65% / 0.20), transparent 60%);
   }
+  /* === Unified section background themes === */
+  /* Seamless deep charcoal backdrop with soft reddish/amber gradient glows. */
   .section-theme {
     position: relative;
     background-color: hsl(var(--background));
     background-image:
-      linear-gradient(180deg, hsl(43 33% 96%), hsl(43 28% 94%));
+      radial-gradient(ellipse 60% 45% at 15% 0%, hsl(22 100% 60% / 0.14), transparent 65%),
+      radial-gradient(ellipse 55% 40% at 85% 100%, hsl(352 72% 45% / 0.12), transparent 70%),
+      linear-gradient(180deg, hsl(15 12% 6%), hsl(12 14% 4.5%));
   }
 
   .section-theme > * { position: relative; z-index: 1; }
 
+  /* === Global page theme (used by <PageLayout />) ===
+     Renders as a fixed full-viewport layer behind all routes so every page
+     inherits the seamless charcoal backdrop without per-section opt-in. */
   .page-theme-bg {
     background-color: hsl(var(--background));
     background-image:
-      linear-gradient(180deg, hsl(43 33% 96%), hsl(43 24% 94%) 55%, hsl(43 20% 93%));
+      radial-gradient(ellipse 65% 50% at 15% 0%, hsl(22 100% 60% / 0.16), transparent 65%),
+      radial-gradient(ellipse 55% 45% at 85% 25%, hsl(8 90% 48% / 0.12), transparent 68%),
+      radial-gradient(ellipse 70% 50% at 50% 100%, hsl(352 72% 38% / 0.14), transparent 70%),
+      linear-gradient(180deg, hsl(15 12% 6%), hsl(12 14% 5%) 55%, hsl(10 14% 4%));
   }
 
+  /* Alternate variant — slightly darker, used to alternate rhythm
+     between consecutive plain sections. */
   .section-theme-alt {
     position: relative;
-    background-color: hsl(48 18% 93%);
+    background-color: hsl(10 26% 4%);
     background-image:
-      linear-gradient(180deg, hsl(48 18% 94%), hsl(43 22% 92%));
+      radial-gradient(ellipse 55% 45% at 85% 0%, hsl(20 100% 60% / 0.12), transparent 65%),
+      radial-gradient(ellipse 60% 40% at 10% 100%, hsl(352 72% 45% / 0.10), transparent 70%),
+      linear-gradient(180deg, hsl(13 13% 5.5%), hsl(11 14% 4%));
   }
 
   .section-theme-alt > * { position: relative; z-index: 1; }
 
+
+  /* Smooth fade transitions between sections so the theme reads as one
+     continuous industrial environment instead of hard color stops. */
   .section-fade-top::after,
   .section-fade-bottom::after {
     content: "";
@@ -220,20 +208,20 @@
     background: linear-gradient(to top, hsl(var(--background)), transparent);
   }
   .hero-title {
-    text-shadow: 0 8px 28px hsl(210 21% 4% / 0.55);
+    text-shadow: 0 4px 18px hsl(var(--accent) / 0.45);
   }
   .machinery-thumb {
-    filter: brightness(1.04) contrast(1.06) saturate(1.04);
+    filter: brightness(1.65) contrast(1.15) saturate(1.25);
     transition: filter 0.4s ease-in-out, transform 0.7s ease;
   }
   .group:hover .machinery-thumb {
-    filter: brightness(1.08) contrast(1.08) saturate(1.06);
+    filter: brightness(1.85) contrast(1.2) saturate(1.3);
   }
   .cta-button-glow {
-    box-shadow: none;
+    box-shadow: 0 0 18px hsl(var(--primary) / 0.4);
   }
   .cta-button-glow:hover {
-    box-shadow: 0 8px 20px -12px hsl(36 63% 28% / 0.4);
+    box-shadow: 0 0 28px hsl(var(--primary) / 0.7), 0 0 50px hsl(var(--accent) / 0.45);
   }
   @media (max-width: 768px) {
     .parallax-fixed { background-attachment: scroll; }
@@ -242,6 +230,8 @@
     .parallax-vertical { background-attachment: scroll; background-size: cover; }
     .parallax-perspective { background-attachment: scroll; }
   }
+  /* Tablet range — keep parallax but lighter (no fixed attachment which causes jank
+     on many tablets, especially iPad Safari). Backgrounds stay sharp via cover. */
   @media (min-width: 769px) and (max-width: 1024px) {
     .parallax-fixed { background-attachment: scroll; }
     .parallax-bg { background-attachment: scroll; }
@@ -249,6 +239,7 @@
     .parallax-vertical { background-attachment: scroll; background-size: cover; }
     .parallax-perspective { background-attachment: scroll; }
   }
+  /* Respect users who prefer reduced motion regardless of device. */
   @media (prefers-reduced-motion: reduce) {
     .parallax-fixed,
     .parallax-bg,
@@ -257,25 +248,32 @@
     .parallax-perspective { background-attachment: scroll; }
   }
   [dir="rtl"] body {
-    font-family: "IBM Plex Sans Arabic", Inter, system-ui, sans-serif;
+    font-family: 'Tajawal', 'Rajdhani', system-ui, sans-serif;
   }
   [dir="rtl"] .tracking-\[0\.4em\],
   [dir="rtl"] .tracking-\[0\.5em\],
   [dir="rtl"] .tracking-\[0\.3em\],
   [dir="rtl"] .tracking-\[0\.2em\] {
-    letter-spacing: 0.04em;
+    letter-spacing: 0.1em;
   }
 }
 
 @layer components {
+  /* Seamless charcoal-black band with subtle reddish/amber gradient accents. */
   .section-seamless {
-    background: linear-gradient(180deg, hsl(43 33% 96%), hsl(43 24% 94%));
+    background:
+      radial-gradient(70% 50% at 20% 0%, hsl(18 95% 55% / 0.10), transparent 65%),
+      radial-gradient(60% 50% at 85% 100%, hsl(352 72% 42% / 0.10), transparent 68%),
+      linear-gradient(180deg, hsl(15 12% 6%), hsl(12 14% 4.5%));
   }
 }
 
+/* ---------------------------------------------------------------
+   Arabic / RTL support — premium Cairo typeface + directional fixes
+--------------------------------------------------------------- */
 html.lang-ar body,
 html[dir="rtl"] body {
-  font-family: "IBM Plex Sans Arabic", Inter, system-ui, sans-serif;
+  font-family: 'Cairo', 'Rajdhani', system-ui, sans-serif;
   letter-spacing: 0;
 }
 
@@ -285,12 +283,13 @@ html.lang-ar h3,
 html.lang-ar h4,
 html.lang-ar .font-display,
 html[dir="rtl"] .font-display {
-  font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif;
-  font-weight: 600;
+  font-family: 'Cairo', 'Black Ops One', sans-serif;
+  font-weight: 900;
   letter-spacing: 0;
   text-transform: none;
 }
 
+/* Arabic reads better without the wide industrial tracking */
 html.lang-ar [class*="tracking-"] {
   letter-spacing: 0.02em !important;
 }
@@ -300,6 +299,7 @@ html.lang-ar .uppercase {
 }
 
 @layer utilities {
+  /* Horizontal tab rails scroll without a visible scrollbar. */
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;

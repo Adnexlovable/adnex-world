@@ -25,14 +25,10 @@ export function productPath(product: {
   category: string | null;
   brand: string | null;
 }) {
-  const slug = encodeURIComponent(slugify(product.slug) || product.slug);
+  const slug = encodeURIComponent(product.slug);
   if (product.kind === "car") return `/cars/${slugify(product.brand) || "vehicle"}/${slug}`;
   if (product.kind === "part") return `/spare-parts/${slug}`;
-  const category =
-    slugify(product.category) ||
-    (/forklift/i.test(product.slug) ? "forklift" : "machinery");
-  const brand = slugify(product.brand) || (/forklift/i.test(product.slug) ? "industrial" : "brand");
-  return `/machinery/${category}/${brand}/${slug}`;
+  return `/machinery/${slugify(product.category) || "machinery"}/${slugify(product.brand) || "brand"}/${slug}`;
 }
 
 export function staticEntries(): SitemapEntry[] {
@@ -73,10 +69,6 @@ export function staticEntries(): SitemapEntry[] {
   return [
     { path: "/", changefreq: "weekly", priority: "1.0" },
     { path: "/inventory", changefreq: "weekly", priority: "0.9" },
-    { path: "/machinery", changefreq: "weekly", priority: "0.95" },
-    { path: "/spare-parts", changefreq: "weekly", priority: "0.9" },
-    { path: "/cars", changefreq: "weekly", priority: "0.85" },
-    { path: "/faq", changefreq: "monthly", priority: "0.7" },
     { path: "/invest/vision-2040", changefreq: "weekly", priority: "0.8" },
     ...categoryIds.map((c) => ({ path: `/machinery/${c}`, changefreq: "weekly" as const, priority: "0.9" })),
     ...machineSlugs.map((s) => ({ path: `/machinery/${s}`, changefreq: "monthly" as const, priority: "0.8" })),

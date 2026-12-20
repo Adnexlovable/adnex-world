@@ -1,12 +1,11 @@
 import { COMPANY, CONTACT, SOCIAL_URLS } from "@/lib/contact";
-import { ECOSYSTEM_URLS } from "@/lib/corporate";
 
 /** Canonical origin. Apex adnex.world 308-redirects here. */
 export const SITE_URL = "https://www.adnex.world";
 
 export const HOME_TITLE = "Heavy Machinery, Spare Parts and 4x4 for Sale in Muscat | ADNEX";
 export const HOME_DESCRIPTION =
-  "Buy heavy machinery, construction equipment, JCB spare parts and 4x4 vehicles in Muscat, Oman and the GCC. ADNEX — Adnan Trading Services LLC, Ghala Industrial Area. WhatsApp +968 9867 5132.";
+  "Buy heavy machinery, JCB spare parts and 4x4 vehicles in Muscat, Oman. ADNEX — Adnan Trading Services LLC, Ghala Industrial Area. WhatsApp +968 9867 5132.";
 
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
@@ -18,14 +17,6 @@ export const MAPS_URL =
  * The site does not publish a street number or plot.
  */
 export const GEO = { latitude: 23.57275, longitude: 58.35779 };
-
-export const FOUNDER = {
-  name: "Adnan Thottathil",
-  jobTitle: "Founder & Managing Director",
-} as const;
-
-/** Official ADNEX properties for JSON-LD sameAs only. */
-export const SAME_AS = [...new Set([...SOCIAL_URLS, ...ECOSYSTEM_URLS])];
 
 export type Lang = "en" | "ar";
 
@@ -89,15 +80,6 @@ export function forSaleTitle(name: string): string {
   return shorter.length <= 65 ? shorter : `${name} | ADNEX`.slice(0, 60);
 }
 
-export function forSaleTitleAr(name: string): string {
-  const full = `${name} للبيع في مسقط، عُمان | أدنكس`;
-  return full.length <= 70 ? full : `${name} | أدنكس`;
-}
-
-export function localizedForSaleTitle(name: string, lang: Lang): string {
-  return lang === "ar" ? forSaleTitleAr(name) : forSaleTitle(name);
-}
-
 /** Known investor-pitch strings replaced by the buyer-focused defaults. */
 export function isStaleSeoCopy(value: string | null | undefined): boolean {
   if (!value) return false;
@@ -107,17 +89,6 @@ export function isStaleSeoCopy(value: string | null | undefined): boolean {
     value.includes("US 4x4 Sourcing")
   );
 }
-
-const AREA_SERVED = [
-  { "@type": "City", name: "Muscat" },
-  { "@type": "Country", name: "Oman" },
-  { "@type": "Place", name: "GCC" },
-  { "@type": "Country", name: "United Arab Emirates" },
-  { "@type": "Country", name: "Saudi Arabia" },
-  { "@type": "Country", name: "Qatar" },
-  { "@type": "Country", name: "Kuwait" },
-  { "@type": "Country", name: "Bahrain" },
-];
 
 export const BUSINESS_JSON_LD = {
   "@context": "https://schema.org",
@@ -133,7 +104,6 @@ export const BUSINESS_JSON_LD = {
       telephone: "+96898675132",
       email: CONTACT.email,
       foundingDate: "2014",
-      founder: { "@id": `${SITE_URL}/#founder` },
       priceRange: "$$$",
       currenciesAccepted: "OMR",
       address: {
@@ -157,40 +127,13 @@ export const BUSINESS_JSON_LD = {
           closes: "19:00",
         },
       ],
-      areaServed: AREA_SERVED,
-      knowsAbout: [
-        "Heavy machinery",
-        "Construction equipment",
-        "Excavators",
-        "Wheel loaders",
-        "Bulldozers",
-        "Mobile cranes",
-        "Forklifts",
-        "Dump trucks",
-        "Heavy machinery spare parts",
-        "4x4 vehicles",
+      areaServed: [
+        { "@type": "City", "name": "Muscat" },
+        { "@type": "Country", "name": "Oman" },
       ],
-      sameAs: SAME_AS,
+      sameAs: [...SOCIAL_URLS],
       description:
-        "Heavy machinery, construction equipment, JCB spare parts and 4x4 vehicles for sale in Muscat, Oman and the GCC. Adnan Trading Services LLC (ADNEX), Ghala Industrial Area.",
-    },
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "ADNEX",
-      legalName: COMPANY.legalName,
-      url: SITE_URL,
-      logo: `${SITE_URL}/icon-512.png`,
-      founder: { "@id": `${SITE_URL}/#founder` },
-      sameAs: SAME_AS,
-    },
-    {
-      "@type": "Person",
-      "@id": `${SITE_URL}/#founder`,
-      name: FOUNDER.name,
-      jobTitle: FOUNDER.jobTitle,
-      worksFor: { "@id": `${SITE_URL}/#business` },
-      url: SITE_URL,
+        "Heavy machinery, JCB spare parts and 4x4 vehicles for sale in Muscat, Oman. Adnan Trading Services LLC (ADNEX), Ghala Industrial Area.",
     },
     {
       "@type": "WebSite",
@@ -199,14 +142,6 @@ export const BUSINESS_JSON_LD = {
       url: SITE_URL,
       publisher: { "@id": `${SITE_URL}/#business` },
       inLanguage: ["en", "ar"],
-      potentialAction: {
-        "@type": "SearchAction",
-        target: {
-          "@type": "EntryPoint",
-          urlTemplate: `${SITE_URL}/inventory?q={search_term_string}`,
-        },
-        "query-input": "required name=search_term_string",
-      },
     },
   ],
 } as const;

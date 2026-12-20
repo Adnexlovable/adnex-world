@@ -155,20 +155,14 @@ export async function fetchCarProducts(brandSlug: string): Promise<CatalogProduc
 
 /** Single published product by slug — powers the deep detail pages. */
 export async function fetchProductBySlug(slug: string): Promise<CatalogProduct | null> {
-  const decoded = decodeURIComponent(slug);
   const { data, error } = await supabase
     .from("admin_products")
     .select(SELECT_COLUMNS)
     .eq("published", true)
-    .eq("slug", decoded)
+    .eq("slug", slug)
     .maybeSingle();
-  if (!error && data) return mapRow(data);
-  const rows = await fetchPublished();
-  return (
-    rows.find(
-      (row) => row.slug === decoded || slugifyValue(row.slug) === slugifyValue(decoded),
-    ) ?? null
-  );
+  if (error || !data) return null;
+  return mapRow(data);
 }
 
 /** Pull an HP / hours style headline value out of a product's specs. */
