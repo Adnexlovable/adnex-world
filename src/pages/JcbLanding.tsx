@@ -258,7 +258,7 @@ const JcbLanding = () => {
               </Link>
             ))}
             <Link
-              to="/spare-parts"
+              to="/#spare-parts"
               className="rounded-sm border border-border bg-card px-3 py-2 font-display text-xs uppercase tracking-wider hover:border-primary hover:text-primary"
             >
               {lang === "ar" ? "قطع غيار JCB مسقط" : "JCB spare parts Muscat"}

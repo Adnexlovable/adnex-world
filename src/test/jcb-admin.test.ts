@@ -17,9 +17,11 @@ describe("original public visual design", () => {
     expect(css).toContain("--primary: 18 95% 58%");
   });
 
-  it("places the official navbar logo files in public", () => {
-    expect(readFileSync("src/components/adnex/Header.tsx", "utf8")).toContain("/adnex-logo.webp");
-    expect(readFileSync("public/adnex-logo.jpg").length).toBeGreaterThan(1000);
+  it("keeps the original ADNEX navbar brand text", () => {
+    const header = readFileSync("src/components/adnex/Header.tsx", "utf8");
+    expect(header).toContain('className="font-display text-3xl tracking-[0.3em] text-gradient-fire"');
+    expect(header).toContain("ADNEX");
+    expect(header).not.toContain("adnex-logo");
   });
 });
 

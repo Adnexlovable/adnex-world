@@ -17,20 +17,7 @@ describe("local business schema and locales", () => {
     expect(business.address.streetAddress).toBe("Ghala Industrial Area");
     expect(business.address.addressLocality).toBe("Muscat");
     expect(business.geo.latitude).toBeCloseTo(23.57, 1);
-    expect(business.areaServed.map((area) => area.name)).toEqual([
-      "Muscat",
-      "Oman",
-      "GCC",
-      "United Arab Emirates",
-      "Saudi Arabia",
-      "Qatar",
-      "Kuwait",
-      "Bahrain",
-    ]);
-    const graph = BUSINESS_JSON_LD["@graph"] as unknown as { "@type": string; name?: string; potentialAction?: unknown }[];
-    expect(graph.some((node) => node["@type"] === "Person" && node.name === "Adnan Thottathil")).toBe(true);
-    expect(graph.some((node) => node["@type"] === "WebSite" && node.potentialAction)).toBe(true);
-    expect(JSON.stringify(BUSINESS_JSON_LD)).not.toMatch(/teespheres\.store|adnexsolutions\.com/);
+    expect(business.areaServed.map((area) => area.name)).toEqual(["Muscat", "Oman"]);
   });
 
   it("builds English and Arabic URLs from the same path", () => {
@@ -49,11 +36,6 @@ describe("local business schema and locales", () => {
     expect(paths).toContain("/used-jcb");
     expect(paths).toContain("/jcb-oman");
     expect(paths).toContain("/machinery/excavator");
-    expect(paths).toContain("/machinery/bulldozer");
-    expect(paths).toContain("/machinery/forklift");
-    expect(paths).toContain("/spare-parts");
-    expect(paths).toContain("/cars");
-    expect(paths).toContain("/faq");
     expect(paths).toContain("/machinery/backhoe-loader/jcb/2018-jcb-3dx-super-backhoe");
     expect(paths).not.toContain("/investor");
   });

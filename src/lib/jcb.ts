@@ -51,7 +51,6 @@ export const JCB_FILTERS = [
   { id: "backhoe-loader", href: "/machinery/backhoe-loader", en: "Backhoe Loaders", ar: "حفارات لودر" },
   { id: "excavator", href: "/machinery/excavator", en: "Excavators", ar: "حفارات" },
   { id: "wheel-loader", href: "/machinery/wheel-loader", en: "Wheel Loaders", ar: "لودرات بعجلات" },
-  { id: "bulldozer", href: "/machinery/bulldozer", en: "Bulldozers", ar: "جرافات" },
   { id: "mobile-crane", href: "/machinery/mobile-crane", en: "Cranes", ar: "رافعات" },
-  { id: "forklift", href: "/machinery/forklift", en: "Forklifts", ar: "رافعات شوكية" },
+  { id: "telehandler", href: "/machinery/telehandler", en: "Telehandlers", ar: "رافعات تلسكوبية" },
 ] as const;

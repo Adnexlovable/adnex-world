@@ -1,4 +1,8 @@
-import type { FaqItem } from "@/data/faq";
+interface FaqItem {
+  id: string;
+  question: { en: string; ar: string };
+  answer: { en: string; ar: string };
+}
 
 export const JCB_FAQ: FaqItem[] = [
   {

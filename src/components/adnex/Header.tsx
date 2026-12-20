@@ -69,17 +69,8 @@ export const Header = () => {
         )}
       >
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          <Link to="/" className="flex h-10 shrink-0 items-center lg:h-12" aria-label="ADNEX.WORLD Heavy Equipment and Machinery">
-            <picture>
-              <source srcSet="/adnex-logo.webp" type="image/webp" />
-              <img
-                src="/adnex-logo.jpg"
-                alt="ADNEX.WORLD Heavy Equipment and Machinery"
-                width={72}
-                height={48}
-                className="h-10 w-auto max-h-full object-contain lg:h-12"
-              />
-            </picture>
+          <Link to="/" className="font-display text-3xl tracking-[0.3em] text-gradient-fire">
+            ADNEX
           </Link>
 
           <nav className="hidden lg:flex items-center gap-6">

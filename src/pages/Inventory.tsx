@@ -23,12 +23,11 @@ const FILTERS: { id: KindFilter; label: string }[] = [
 ];
 
 const detailPath = (p: CatalogProduct): string => {
-  const slug = encodeURIComponent(slugifyValue(p.slug) || p.slug);
-  if (p.kind === "car") return `/cars/${slugifyValue(p.brand) || "vehicle"}/${slug}`;
-  if (p.kind === "part") return `/spare-parts/${slug}`;
-  const cat = slugifyValue(p.category) || (/forklift/i.test(p.slug) || /forklift/i.test(p.title) ? "forklift" : "machinery");
-  const brand = slugifyValue(p.brand) || (/forklift/i.test(p.slug) || /forklift/i.test(p.title) ? "industrial" : "brand");
-  return `/machinery/${cat}/${brand}/${slug}`;
+  if (p.kind === "car") return `/cars/${slugifyValue(p.brand) || "vehicle"}/${encodeURIComponent(p.slug)}`;
+  if (p.kind === "part") return `/spare-parts/${encodeURIComponent(p.slug)}`;
+  const cat = slugifyValue(p.category) || "machinery";
+  const brand = slugifyValue(p.brand) || "brand";
+  return `/machinery/${cat}/${brand}/${encodeURIComponent(p.slug)}`;
 };
 
 const formatPrice = (price?: number | null) =>
@@ -43,7 +42,6 @@ const Inventory = () => {
   const [loading, setLoading] = useState(true);
   const [searchParams, setSearchParams] = useSearchParams();
   const kind = searchParams.get("kind");
-  const query = (searchParams.get("q") || "").trim().toLowerCase();
   const filter: KindFilter = kind === "machinery" || kind === "car" || kind === "part" ? kind : "all";
   const setFilter = (next: KindFilter) => {
     const params = new URLSearchParams(searchParams);
@@ -86,18 +84,8 @@ const Inventory = () => {
   }, [items]);
 
   const list = useMemo(
-    () => {
-      const byKind = filter === "all" ? items : items.filter((i) => i.kind === filter);
-      if (!query) return byKind;
-      return byKind.filter((item) =>
-        [item.title, item.brand, item.model, item.category, item.kind]
-          .filter(Boolean)
-          .join(" ")
-          .toLowerCase()
-          .includes(query),
-      );
-    },
-    [items, filter, query],
+    () => (filter === "all" ? items : items.filter((i) => i.kind === filter)),
+    [items, filter],
   );
 
   return (

@@ -18,19 +18,12 @@ Buyers can inspect machinery in Ghala, request specifications and pricing on Wha
 - Excavators: https://www.adnex.world/machinery/excavator
 - Wheel loaders: https://www.adnex.world/machinery/wheel-loader
 - Backhoe loaders: https://www.adnex.world/machinery/backhoe-loader
-- Bulldozers: https://www.adnex.world/machinery/bulldozer
 - Mobile cranes: https://www.adnex.world/machinery/mobile-crane
-- Forklifts: https://www.adnex.world/machinery/forklift
 - Dump trucks: https://www.adnex.world/machinery/dump-trucks
 - Telehandlers: https://www.adnex.world/machinery/telehandler
 - Piling machines: https://www.adnex.world/machinery/piling-machine
-- Spare parts: https://www.adnex.world/spare-parts
-- 4x4 and vehicles: https://www.adnex.world/cars
 - Live inventory: https://www.adnex.world/inventory
-- Buyer FAQ: https://www.adnex.world/faq
 - Arabic machinery: https://www.adnex.world/ar/machinery
-- Arabic spare parts: https://www.adnex.world/ar/spare-parts
-- Arabic FAQ: https://www.adnex.world/ar/faq
 
 ## Inventory categories
 
