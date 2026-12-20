@@ -11,13 +11,13 @@ import { EnquireButton } from "@/components/adnex/EnquireButton";
 import { StoredImage } from "@/components/admin/StoredImage";
 import { getMachineryBrand } from "@/data/machinery";
 import { listingForModel, listingPath } from "@/data/showcase";
-import { fetchBrandProducts, powerOrHours, slugifyValue, type CatalogProduct } from "@/lib/catalog";
+import { fetchBrandProducts, powerOrHours, type CatalogProduct } from "@/lib/catalog";
 import NotFound from "./NotFound";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { localizedForSaleTitle, SITE_URL } from "@/lib/site";
+import { forSaleTitle, SITE_URL } from "@/lib/site";
 
 const MachineryBrandDetail = () => {
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
   const { category: categoryId, brand: brandId } = useParams<{
     category: string;
     brand: string;
@@ -59,7 +59,7 @@ const MachineryBrandDetail = () => {
         spec: powerOrHours(p),
         storagePath: p.cover_image ?? p.images[0] ?? null,
         staticImg: null as string | null,
-        href: `/machinery/${category.id}/${brand.id}/${encodeURIComponent(slugifyValue(p.slug) || p.slug)}` as string | null,
+        href: `/machinery/${category.id}/${brand.id}/${encodeURIComponent(p.slug)}` as string | null,
       }))
     : brand.models.map((m) => {
         const listing = listingForModel("machinery", brand.id, m.name);
@@ -76,12 +76,8 @@ const MachineryBrandDetail = () => {
   return (
     <div className="min-h-screen text-foreground overflow-x-hidden">
       <Seo
-        title={localizedForSaleTitle(`${brand.name} ${t(`machinery.cat.${category.id}`, category.name)}`, lang)}
-        description={
-          lang === "ar"
-            ? `${brand.name} ${t(`machinery.cat.${category.id}`, category.name)} للبيع في مسقط، عُمان. التوفر والمواصفات واستفسار واتساب من المنطقة الصناعية بغلا.`
-            : `${brand.name} ${category.name.toLowerCase()} for sale in Muscat, Oman. Live availability, specifications and WhatsApp enquiry from Ghala Industrial Area.`
-        }
+        title={forSaleTitle(`${brand.name} ${category.name}`)}
+        description={`${brand.name} ${category.name.toLowerCase()} for sale in Muscat, Oman. Live availability, specifications and WhatsApp enquiry from Ghala Industrial Area.`}
         path={`/machinery/${category.id}/${brand.id}`}
         jsonLd={[
           {

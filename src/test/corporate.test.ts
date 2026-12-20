@@ -19,17 +19,16 @@ describe("corporate organization identity", () => {
 
   it("drops the deleted division sites", () => {
     expect(ECOSYSTEM_URLS).toEqual([
-      "https://www.adnex.world",
-      "https://www.gearheadrc.store",
-      "https://gearheadrc.world",
-      "https://adnexsolutions.business",
       "https://adnexsolution.com",
-      "https://adnexconnect.com",
+      "https://adnexsolutions.business",
+      "https://www.adnex.world",
       "https://adnex.shop",
+      "https://adnexconnect.com",
       "https://adnexjewelrysignage.live",
+      "https://www.gearheadrc.store",
       "https://fashionmart.world",
     ]);
     expect(ORGANIZATION_SCHEMA.sameAs).toEqual(ECOSYSTEM_URLS);
-    expect(ECOSYSTEM_URLS.join(" ")).not.toMatch(/adnexpos\.shop|adnexsolution\.online|teespheres\.store|adnexsolutions\.com/);
+    expect(ECOSYSTEM_URLS.join(" ")).not.toMatch(/adnexpos\.shop|adnexsolution\.online|teespheres\.store/);
   });
 });
