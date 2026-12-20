@@ -310,6 +310,61 @@ export const MACHINERY_CATEGORIES: MachineryCategory[] = [
       },
     ],
   },
+  {
+    id: "bulldozer",
+    name: "Bulldozer",
+    description: "Crawler dozers for site clearance, road formation and heavy push work across Oman and the GCC.",
+    image: excavatorImg,
+    brands: [
+      {
+        id: "cat",
+        name: "CAT",
+        models: [
+          { name: "CAT D6", power: "215 HP", highlight: "Op. Wt. 23 t", desc: "Versatile mid-size crawler dozer for civil works.", img: catExcavator },
+          { name: "CAT D8", power: "354 HP", highlight: "Op. Wt. 39 t", desc: "Heavy dozer for quarry and infrastructure push work.", img: catExcavator },
+        ],
+      },
+      {
+        id: "komatsu",
+        name: "Komatsu",
+        models: [
+          { name: "Komatsu D65", power: "217 HP", highlight: "Op. Wt. 22 t", desc: "Reliable production dozer for earthmoving fleets.", img: komatsuExcavator },
+          { name: "Komatsu D85", power: "264 HP", highlight: "Op. Wt. 28 t", desc: "Heavy crawler dozer for bulk cut-and-fill.", img: komatsuExcavator },
+        ],
+      },
+    ],
+  },
+  {
+    id: "forklift",
+    name: "Forklift",
+    description: "Industrial forklifts for warehouses, ports and yard handling in Muscat and the wider GCC.",
+    image: wheelLoaderImg,
+    brands: [
+      {
+        id: "toyota",
+        name: "Toyota",
+        models: [
+          { name: "Toyota 8FD30", power: "Diesel", highlight: "Cap. 3.0 t", desc: "Workhorse diesel forklift for yard and warehouse duty.", img: catWheelLoader },
+          { name: "Toyota 8FD50", power: "Diesel", highlight: "Cap. 5.0 t", desc: "Heavy forklift for steel, timber and container yards.", img: catWheelLoader },
+        ],
+      },
+      {
+        id: "komatsu",
+        name: "Komatsu",
+        models: [
+          { name: "Komatsu FD30", power: "Diesel", highlight: "Cap. 3.0 t", desc: "Compact industrial forklift for daily handling.", img: komatsuWheelLoader },
+          { name: "Komatsu FD50", power: "Diesel", highlight: "Cap. 5.0 t", desc: "High-capacity forklift for industrial sites.", img: komatsuWheelLoader },
+        ],
+      },
+      {
+        id: "industrial",
+        name: "Industrial",
+        models: [
+          { name: "Industrial Forklift", power: "Yard duty", highlight: "Warehouse and port handling", desc: "Published ADNEX forklift stock for inspection in Muscat.", img: wheelLoaderImg },
+        ],
+      },
+    ],
+  },
 ];
 
 

@@ -141,7 +141,7 @@ export const InvestmentSection = () => {
   return (
     <section
       id="investment"
-      className="relative py-24 px-4 sm:px-6 parallax-vertical parallax-perspective overflow-hidden border-y border-primary/30"
+      className="surface-dark relative py-24 px-4 sm:px-6 parallax-vertical parallax-perspective overflow-hidden border-y border-primary/30 text-foreground"
       style={{ backgroundImage: `url(${parallaxBg})` }}
     >
       <div className="absolute inset-0 parallax-overlay-dark" />
@@ -160,8 +160,8 @@ export const InvestmentSection = () => {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-neutral-800 bg-neutral-950/95 shadow-[0_30px_80px_-30px_hsl(10_60%_2%/0.9)] overflow-hidden">
-          <div className="sticky top-20 z-20 bg-neutral-950/95 backdrop-blur-md border-b border-neutral-800 pb-3 pt-2 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar px-2">
+        <div className="rounded-2xl border border-border bg-card shadow-card-elevated overflow-hidden">
+          <div className="sticky top-20 z-20 bg-card/95 backdrop-blur-md border-b border-border pb-3 pt-2 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar px-2">
             {TABS.map((tab) => {
               const isActive = tab.id === activeId;
               return (
@@ -172,7 +172,7 @@ export const InvestmentSection = () => {
                   aria-pressed={isActive}
                   className={`flex-1 whitespace-nowrap px-2 sm:px-3 py-3 font-display text-[10px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.16em] transition-all duration-300 ${
                     isActive
-                      ? "border-b-2 border-orange-500 text-orange-400 shadow-[0_4px_15px_rgba(249,115,22,0.4)]"
+                      ? "border-b-2 border-primary text-primary"
                       : "border-b-2 border-transparent text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -185,7 +185,7 @@ export const InvestmentSection = () => {
 
           <div className="p-6 md:p-10">
             <div key={active.id} className="animate-in fade-in slide-in-from-bottom-2 duration-500">
-              <active.Icon className="h-8 w-8 text-orange-500 mb-5" />
+              <active.Icon className="h-8 w-8 text-primary mb-5" />
               <h3 className="font-display text-2xl md:text-3xl uppercase tracking-wide text-gradient-fire mb-4">
                 {active.title}
               </h3>
@@ -196,7 +196,7 @@ export const InvestmentSection = () => {
               {active.blocks.map((block, bi) => (
                 <div key={bi} className="mt-8">
                   {block.label && (
-                    <p className="font-display text-[11px] uppercase tracking-[0.28em] text-orange-400 mb-4">
+                    <p className="font-display text-[11px] uppercase tracking-[0.28em] text-primary mb-4">
                       {block.label}
                     </p>
                   )}
@@ -204,7 +204,7 @@ export const InvestmentSection = () => {
                     {block.pillars.map((p) => (
                       <div
                         key={p.heading}
-                        className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-5 hover:border-orange-500/50 transition-colors"
+                        className="rounded-xl border border-border bg-secondary/60 p-5 hover:border-primary/50 transition-colors"
                       >
                         <h4 className="font-display text-sm uppercase tracking-wider text-foreground mb-2">
                           {p.heading}
@@ -228,7 +228,7 @@ export const InvestmentSection = () => {
               <a
                 href={DECK_URL}
                 download="ADNEX-Investment-Deck.pdf"
-                className="flex items-center justify-center gap-2 border border-orange-500/50 text-orange-400 py-4 rounded-lg font-display text-xs md:text-sm uppercase tracking-[0.2em] hover:bg-orange-500/10 transition-all"
+                className="flex items-center justify-center gap-2 border border-primary/50 text-primary py-4 rounded-lg font-display text-xs md:text-sm uppercase tracking-[0.2em] hover:bg-primary/10 transition-all"
               >
                 <Download className="h-4 w-4" />
                 Download Investment Deck

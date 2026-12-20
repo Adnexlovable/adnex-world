@@ -17,6 +17,10 @@ const MachineryBrandDetail = lazy(() => import("./pages/MachineryBrandDetail.tsx
 const ShowcaseDetail = lazy(() => import("./pages/ShowcaseDetail.tsx"));
 const Vision2040 = lazy(() => import("./pages/Vision2040.tsx"));
 const Inventory = lazy(() => import("./pages/Inventory.tsx"));
+const MachineryHub = lazy(() => import("./pages/MachineryHub.tsx"));
+const CarsHub = lazy(() => import("./pages/CarsHub.tsx"));
+const SparePartsHub = lazy(() => import("./pages/SparePartsHub.tsx"));
+const Faq = lazy(() => import("./pages/Faq.tsx"));
 const Auth = lazy(() => import("./pages/Auth.tsx"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword.tsx"));
 const OAuthConsent = lazy(() => import("./pages/OAuthConsent.tsx"));
@@ -70,6 +74,18 @@ const App = () => (
                       ))}
                       {["", "/ar"].map((prefix) => (
                         <Route key={`i-${prefix}`} path={routePath(prefix, "/inventory")} element={<Inventory />} />
+                      ))}
+                      {["", "/ar"].map((prefix) => (
+                        <Route key={`mh-${prefix}`} path={routePath(prefix, "/machinery")} element={<MachineryHub />} />
+                      ))}
+                      {["", "/ar"].map((prefix) => (
+                        <Route key={`ch-${prefix}`} path={routePath(prefix, "/cars")} element={<CarsHub />} />
+                      ))}
+                      {["", "/ar"].map((prefix) => (
+                        <Route key={`ph-${prefix}`} path={routePath(prefix, "/spare-parts")} element={<SparePartsHub />} />
+                      ))}
+                      {["", "/ar"].map((prefix) => (
+                        <Route key={`faq-${prefix}`} path={routePath(prefix, "/faq")} element={<Faq />} />
                       ))}
                       <Route path="/investor" element={<InvestorPortal />} />
                       {["", "/ar"].map((prefix) => (

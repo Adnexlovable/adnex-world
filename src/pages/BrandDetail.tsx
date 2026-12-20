@@ -10,14 +10,14 @@ import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
 import { EnquireButton } from "@/components/adnex/EnquireButton";
 import { BRANDS } from "@/data/brands";
 import { StoredImage } from "@/components/admin/StoredImage";
-import { fetchCarProducts, type CatalogProduct } from "@/lib/catalog";
+import { fetchCarProducts, slugifyValue, type CatalogProduct } from "@/lib/catalog";
 import { listingForModel, listingPath } from "@/data/showcase";
 import NotFound from "./NotFound";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { forSaleTitle, SITE_URL } from "@/lib/site";
+import { localizedForSaleTitle, SITE_URL } from "@/lib/site";
 
 const BrandDetail = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const { brand: brandId } = useParams<{ brand: string }>();
   const brand = brandId ? BRANDS[brandId] : undefined;
 
@@ -41,8 +41,12 @@ const BrandDetail = () => {
   return (
     <div className="min-h-screen text-foreground overflow-x-hidden">
       <Seo
-        title={forSaleTitle(brand.name)}
-        description={`Buy ${brand.name} vehicles in Muscat, Oman. ADNEX supplies ${brand.models.length} ${brand.category.toLowerCase()} models with delivery from Ghala Industrial Area.`}
+        title={localizedForSaleTitle(brand.name, lang)}
+        description={
+          lang === "ar"
+            ? `اشترِ سيارات ${brand.name} في مسقط، عُمان. توفر أدنكس ${brand.models.length} طرازات مع التسليم من المنطقة الصناعية بغلا.`
+            : `Buy ${brand.name} vehicles in Muscat, Oman. ADNEX supplies ${brand.models.length} ${brand.category.toLowerCase()} models with delivery from Ghala Industrial Area.`
+        }
         path={`/cars/${brand.id}`}
         jsonLd={[
           {
@@ -125,7 +129,7 @@ const BrandDetail = () => {
                       )}
                       <div className="grid gap-3">
                         <Link
-                          to={`/cars/${brand.id}/${encodeURIComponent(p.slug)}`}
+                          to={`/cars/${brand.id}/${encodeURIComponent(slugifyValue(p.slug) || p.slug)}`}
                           className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-sm bg-gradient-fire text-primary-foreground font-display text-xs uppercase tracking-[0.18em] hover:shadow-fire transition-all"
                         >
                           {t("listing.viewDetails")}

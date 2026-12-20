@@ -5,7 +5,6 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useLocation } from "react-router-dom";
 import { LocaleLink as Link } from "@/components/LocaleLink";
 import { waLink } from "@/lib/contact";
-import { EcosystemLinks } from "@/components/adnex/EcosystemLinks";
 import { CorporateDialog, type CorporateDialogView } from "@/components/adnex/CorporateDialog";
 
 export const Header = () => {
@@ -17,14 +16,11 @@ export const Header = () => {
 
   const links = [
     { href: "/#home", label: t("nav.home") },
-    { href: "/#about", label: t("nav.about") },
-    { href: "/#machinery", label: t("nav.machinery") },
+    { href: "/machinery", label: t("nav.machinery") },
     { href: "/inventory", label: lang === "ar" ? "المخزون" : "Inventory" },
-    { href: "/#cars", label: t("nav.cars") },
-    { href: "/#spare-parts", label: t("nav.spareParts") },
-    { href: "/#investment", label: t("nav.investment") },
-    { href: "/invest/vision-2040", label: "Vision 2040" },
-    { href: "/#testimonials", label: t("nav.testimonials") },
+    { href: "/cars", label: t("nav.cars") },
+    { href: "/spare-parts", label: t("nav.spareParts") },
+    { href: "/faq", label: lang === "ar" ? "الأسئلة" : "FAQ" },
     { href: "/#contact", label: t("nav.contact") },
   ];
 
@@ -62,23 +58,23 @@ export const Header = () => {
     <>
       <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
+          "surface-dark fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
           scrolled
-            ? "bg-background/95 backdrop-blur-lg border-primary/60 py-3"
-            : "bg-transparent border-transparent py-5",
+            ? "bg-[#0B0E11]/95 backdrop-blur-lg border-white/10 py-3"
+            : "bg-[#0B0E11]/80 backdrop-blur-md border-transparent py-5",
         )}
       >
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          <Link to="/" className="font-display text-3xl tracking-[0.3em] text-gradient-fire">
+        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between gap-8">
+          <Link to="/" className="shrink-0 font-display text-2xl tracking-[0.22em] text-primary">
             ADNEX
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-5">
             {links.map((link) => (
               <Link
                 key={link.href}
                 to={link.href}
-                className="font-display text-xs uppercase tracking-wider text-muted-foreground hover:text-primary transition-colors"
+                className="whitespace-nowrap font-display text-xs uppercase tracking-wider text-muted-foreground hover:text-primary transition-colors"
               >
                 {link.label}
               </Link>
@@ -121,7 +117,7 @@ export const Header = () => {
         </div>
 
         {open && (
-          <div className="lg:hidden mt-3 max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-primary/40 bg-background/95 backdrop-blur-lg">
+          <div className="lg:hidden mt-3 max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-white/10 bg-[#0B0E11]/95 backdrop-blur-lg">
             <nav className="flex flex-col gap-4 p-6">
               {links.map((link) => (
                 <Link
@@ -144,23 +140,17 @@ export const Header = () => {
               </a>
 
               <div className="border-t border-border/60 pt-5">
-                <div className="mb-3 flex items-center justify-between gap-3">
-                  <h2 className="font-display text-xs uppercase tracking-widest text-primary">
-                    {t("footer.ecosystem")}
-                  </h2>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setOpen(false);
-                      setCorporateDialog("about");
-                    }}
-                    className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary"
-                  >
-                    <Building2 className="h-3.5 w-3.5" />
-                    {t("footer.aboutLegal")}
-                  </button>
-                </div>
-                <EcosystemLinks className="sm:grid-cols-2" onNavigate={() => setOpen(false)} />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    setCorporateDialog("about");
+                  }}
+                  className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary"
+                >
+                  <Building2 className="h-3.5 w-3.5" />
+                  {t("footer.aboutLegal")}
+                </button>
               </div>
             </nav>
           </div>

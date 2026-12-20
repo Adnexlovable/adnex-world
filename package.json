@@ -12,7 +12,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "predev": "tsx scripts/generate-sitemap.ts",
-    "prebuild": "tsx scripts/generate-sitemap.ts"
+    "prebuild": "tsx scripts/generate-sitemap.ts",
+    "indexnow": "node scripts/ping-indexnow.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

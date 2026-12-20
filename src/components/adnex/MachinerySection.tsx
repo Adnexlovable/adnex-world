@@ -45,7 +45,7 @@ export const MachinerySection = () => {
     <section
       ref={sectionRef}
       id="machinery"
-      className="relative py-24 px-6 parallax-bg section-fade-top section-fade-bottom overflow-hidden"
+      className="surface-dark relative py-24 px-6 parallax-bg section-fade-top section-fade-bottom overflow-hidden text-foreground"
       style={{ backgroundImage: `url(${parallaxBg})` }}
     >
       <div
