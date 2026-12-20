@@ -46,6 +46,8 @@ describe("local business schema and locales", () => {
     expect(paths).toContain("/inventory");
     expect(paths).toContain("/invest/vision-2040");
     expect(paths).toContain("/machinery");
+    expect(paths).toContain("/used-jcb");
+    expect(paths).toContain("/jcb-oman");
     expect(paths).toContain("/machinery/excavator");
     expect(paths).toContain("/machinery/bulldozer");
     expect(paths).toContain("/machinery/forklift");

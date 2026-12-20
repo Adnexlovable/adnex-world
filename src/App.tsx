@@ -8,6 +8,7 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import PageLayout from "./components/layout/PageLayout";
 import { AuthProvider } from "./hooks/useAuth";
 import { ClientAnalytics } from "./components/ClientAnalytics";
+import { SiteVisitTracker } from "./components/SiteVisitTracker";
 import Index from "./pages/Index.tsx";
 
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
@@ -32,6 +33,13 @@ const AdminLeads = lazy(() => import("./pages/admin/AdminLeads.tsx"));
 const AdminPartners = lazy(() => import("./pages/admin/AdminPartners.tsx"));
 const AdminSeo = lazy(() => import("./pages/admin/AdminSeo.tsx"));
 const AdminLeases = lazy(() => import("./pages/admin/AdminLeases.tsx"));
+const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics.tsx"));
+const AdminHomepage = lazy(() => import("./pages/admin/AdminHomepage.tsx"));
+const AdminMedia = lazy(() => import("./pages/admin/AdminMedia.tsx"));
+const AdminSecurity = lazy(() => import("./pages/admin/AdminSecurity.tsx"));
+const AdminActivity = lazy(() => import("./pages/admin/AdminActivity.tsx"));
+const AdminPreview = lazy(() => import("./pages/admin/AdminPreview.tsx"));
+const JcbLanding = lazy(() => import("./pages/JcbLanding.tsx"));
 const InvestorPortal = lazy(() => import("./pages/InvestorPortal.tsx"));
 
 const queryClient = new QueryClient();
@@ -48,6 +56,7 @@ const App = () => (
           <Suspense fallback={<div className="min-h-screen bg-background" />}>
             <Routes>
               <Route path="/auth" element={<Auth />} />
+              <Route path="/admin-preview" element={<AdminPreview />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
               <Route path="/admin" element={<AdminLayout />}>
@@ -60,6 +69,11 @@ const App = () => (
                 <Route path="partners" element={<AdminPartners />} />
                 <Route path="leases" element={<AdminLeases />} />
                 <Route path="seo" element={<AdminSeo />} />
+                <Route path="analytics" element={<AdminAnalytics />} />
+                <Route path="homepage" element={<AdminHomepage />} />
+                <Route path="photos" element={<AdminMedia />} />
+                <Route path="security" element={<AdminSecurity />} />
+                <Route path="activity" element={<AdminActivity />} />
               </Route>
               <Route
                 path="/*"
@@ -77,6 +91,12 @@ const App = () => (
                       ))}
                       {["", "/ar"].map((prefix) => (
                         <Route key={`mh-${prefix}`} path={routePath(prefix, "/machinery")} element={<MachineryHub />} />
+                      ))}
+                      {["", "/ar"].map((prefix) => (
+                        <Route key={`uj-${prefix}`} path={routePath(prefix, "/used-jcb")} element={<JcbLanding />} />
+                      ))}
+                      {["", "/ar"].map((prefix) => (
+                        <Route key={`jo-${prefix}`} path={routePath(prefix, "/jcb-oman")} element={<JcbLanding />} />
                       ))}
                       {["", "/ar"].map((prefix) => (
                         <Route key={`ch-${prefix}`} path={routePath(prefix, "/cars")} element={<CarsHub />} />
@@ -114,6 +134,7 @@ const App = () => (
             </Routes>
           </Suspense>
         </AuthProvider>
+        <SiteVisitTracker />
         <ClientAnalytics />
       </TooltipProvider>
     </LanguageProvider>

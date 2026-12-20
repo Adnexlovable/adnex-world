@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ImageUploader } from "@/components/admin/ImageUploader";
 import { toast } from "sonner";
 import { Plus, Pencil, Trash2, Loader2, X, Save, ImageOff } from "lucide-react";
+import { logAdminActivity } from "@/lib/adminActivity";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -70,6 +71,7 @@ export default function AdminBrands() {
     const { error } = await supabase.from("admin_brands").delete().eq("id", delId);
     if (error) toast.error(error.message);
     else {
+      await logAdminActivity({ action: "brand_delete", entity: "admin_brands", entityId: delId, summary: "Deleted a brand" });
       toast.success("Deleted");
       setRows((r) => r.filter((x) => x.id !== delId));
     }
@@ -95,6 +97,12 @@ export default function AdminBrands() {
       : supabase.from("admin_brands").insert(payload);
     const { error } = await q;
     if (error) return toast.error(error.message);
+    await logAdminActivity({
+      action: editing.id ? "brand_update" : "brand_create",
+      entity: "admin_brands",
+      entityId: editing.id,
+      summary: `${editing.id ? "Updated" : "Created"} brand ${editing.name}`,
+    });
     toast.success("Saved");
     setEditing(null);
     load();

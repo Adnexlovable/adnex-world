@@ -74,6 +74,8 @@ export function staticEntries(): SitemapEntry[] {
     { path: "/", changefreq: "weekly", priority: "1.0" },
     { path: "/inventory", changefreq: "weekly", priority: "0.9" },
     { path: "/machinery", changefreq: "weekly", priority: "0.95" },
+    { path: "/used-jcb", changefreq: "weekly", priority: "0.95" },
+    { path: "/jcb-oman", changefreq: "weekly", priority: "0.93" },
     { path: "/spare-parts", changefreq: "weekly", priority: "0.9" },
     { path: "/cars", changefreq: "weekly", priority: "0.85" },
     { path: "/faq", changefreq: "monthly", priority: "0.7" },

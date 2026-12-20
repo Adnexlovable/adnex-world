@@ -53,6 +53,8 @@ export function isPrivatePath(pathname: string): boolean {
     bare === "/investor" ||
     bare.startsWith("/investor/") ||
     bare.startsWith("/.lovable") ||
+    bare === "/admin-preview" ||
+    bare.startsWith("/admin-preview/") ||
     bare === "/shell.html"
   );
 }
@@ -161,6 +163,9 @@ export const BUSINESS_JSON_LD = {
       knowsAbout: [
         "Heavy machinery",
         "Construction equipment",
+        "JCB",
+        "Used JCB",
+        "Backhoe loaders",
         "Excavators",
         "Wheel loaders",
         "Bulldozers",

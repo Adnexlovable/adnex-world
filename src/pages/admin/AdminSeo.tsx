@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/select";
 import { toast } from "sonner";
 import { Loader2, Save, Sparkles, Check } from "lucide-react";
+import { logAdminActivity } from "@/lib/adminActivity";
 import { SHOWCASE_LISTINGS } from "@/data/showcase";
 
 const SITE_URL = "https://www.adnex.world";
@@ -132,6 +133,7 @@ export default function AdminSeo() {
     const { error } = await supabase.from("seo_settings").upsert({ id: pageId, ...form }, { onConflict: "id" });
     setSaving(false);
     if (error) return toast.error(error.message);
+    await logAdminActivity({ action: "seo_update", entity: "seo_settings", entityId: pageId, summary: `Updated SEO settings for ${pageId}` });
     toast.success("Saved — publish the site to update Google and social previews");
   };
 

@@ -10,8 +10,6 @@ import { InvestmentSection } from "@/components/adnex/InvestmentSection";
 import { SparePartsSection } from "@/components/adnex/SparePartsSection";
 import { TestimonialsSection } from "@/components/adnex/TestimonialsSection";
 import { ContactSection } from "@/components/adnex/ContactSection";
-import { FaqSection } from "@/components/adnex/FaqSection";
-import { faqJsonLd } from "@/data/faq";
 import { WhatsAppButton } from "@/components/adnex/WhatsAppButton";
 import { Footer } from "@/components/adnex/Footer";
 import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/site";
@@ -45,7 +43,6 @@ const Index = () => {
         ogDescription={seo.og_description}
         path="/"
         image={seo.image_url || "/og-image.jpg"}
-        jsonLd={faqJsonLd(lang)}
       />
       <Header />
 
@@ -83,7 +80,7 @@ const Index = () => {
               { value: "20+", label: t("about.stat.suppliers") },
               { value: "100%", label: t("about.stat.inspected") },
             ].map(({ value, label }) => (
-              <div key={label} className="bg-card px-6 py-8 text-center">
+              <div key={label} className="bg-neutral-950/70 px-6 py-8 text-center">
                 <p className="font-display text-3xl md:text-4xl text-gradient-fire">{value}</p>
                 <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
                   {label}
@@ -100,7 +97,7 @@ const Index = () => {
             ].map(({ Icon, title, desc }) => (
               <div
                 key={title}
-                className="relative rounded-xl border border-border bg-card p-8 hover:border-primary/60 transition-colors group overflow-hidden shadow-card-elevated"
+                className="relative rounded-xl border border-white/[0.07] bg-neutral-950/60 p-8 hover:border-primary/60 transition-colors group overflow-hidden"
               >
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-fire opacity-0 group-hover:opacity-100 transition-opacity" />
                 <Icon className="h-9 w-9 text-primary mb-5 group-hover:scale-110 transition-transform" />
@@ -128,8 +125,6 @@ const Index = () => {
       {/* TESTIMONIALS */}
       <TestimonialsSection />
 
-
-      <FaqSection />
 
       {/* CONTACT */}
       <ContactSection />

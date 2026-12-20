@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_activity: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          detail: Json
+          entity: string
+          entity_id: string | null
+          id: string
+          summary: string
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          detail?: Json
+          entity: string
+          entity_id?: string | null
+          id?: string
+          summary: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          detail?: Json
+          entity?: string
+          entity_id?: string | null
+          id?: string
+          summary?: string
+        }
+        Relationships: []
+      }
       admin_brands: {
         Row: {
           created_at: string
@@ -152,6 +185,48 @@ export type Database = {
           created_at?: string
           id?: string
           source_path?: string | null
+        }
+        Relationships: []
+      }
+      homepage_content: {
+        Row: {
+          about_p1: string | null
+          about_p2: string | null
+          featured_note: string | null
+          hero_cta1: string | null
+          hero_cta2: string | null
+          hero_h1: string | null
+          hero_subtitle: string | null
+          hero_tag: string | null
+          id: string
+          machinery_intro: string | null
+          updated_at: string
+        }
+        Insert: {
+          about_p1?: string | null
+          about_p2?: string | null
+          featured_note?: string | null
+          hero_cta1?: string | null
+          hero_cta2?: string | null
+          hero_h1?: string | null
+          hero_subtitle?: string | null
+          hero_tag?: string | null
+          id?: string
+          machinery_intro?: string | null
+          updated_at?: string
+        }
+        Update: {
+          about_p1?: string | null
+          about_p2?: string | null
+          featured_note?: string | null
+          hero_cta1?: string | null
+          hero_cta2?: string | null
+          hero_h1?: string | null
+          hero_subtitle?: string | null
+          hero_tag?: string | null
+          id?: string
+          machinery_intro?: string | null
+          updated_at?: string
         }
         Relationships: []
       }
@@ -379,6 +454,42 @@ export type Database = {
           name?: string
           published?: boolean
           rating?: number
+        }
+        Relationships: []
+      }
+      site_visits: {
+        Row: {
+          created_at: string
+          device_type: string
+          id: string
+          page_title: string | null
+          path: string
+          referrer: string | null
+          session_id: string
+          user_id: string | null
+          visitor_name: string | null
+        }
+        Insert: {
+          created_at?: string
+          device_type?: string
+          id?: string
+          page_title?: string | null
+          path: string
+          referrer?: string | null
+          session_id: string
+          user_id?: string | null
+          visitor_name?: string | null
+        }
+        Update: {
+          created_at?: string
+          device_type?: string
+          id?: string
+          page_title?: string | null
+          path?: string
+          referrer?: string | null
+          session_id?: string
+          user_id?: string | null
+          visitor_name?: string | null
         }
         Relationships: []
       }

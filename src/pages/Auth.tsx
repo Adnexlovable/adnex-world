@@ -20,7 +20,7 @@ export default function Auth() {
   const rawNext = params.get("next") ?? "";
   const nextPath = /^\/(?!\/)/.test(rawNext) ? rawNext : "/admin";
   const { user, loading } = useAuth();
-  const [mode, setMode] = useState<"signin" | "signup" | "forgot">("signin");
+  const [mode, setMode] = useState<"signin" | "forgot">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -62,22 +62,12 @@ export default function Auth() {
     }
     setBusy(true);
     try {
-      if (mode === "signup") {
-        const { error } = await supabase.auth.signUp({
-          email: parsed.data.email,
-          password: parsed.data.password,
-          options: { emailRedirectTo: `${window.location.origin}${nextPath}` },
-        });
-        if (error) throw error;
-        toast.success("Account created. Check your email to confirm, then sign in.");
-      } else {
-        const { error } = await supabase.auth.signInWithPassword({
-          email: parsed.data.email,
-          password: parsed.data.password,
-        });
-        if (error) throw error;
-        toast.success("Welcome back");
-      }
+      const { error } = await supabase.auth.signInWithPassword({
+        email: parsed.data.email,
+        password: parsed.data.password,
+      });
+      if (error) throw error;
+      toast.success("Welcome back");
     } catch (err: any) {
       toast.error(err.message ?? "Authentication failed");
     } finally {
@@ -85,8 +75,7 @@ export default function Auth() {
     }
   };
 
-  const heading =
-    mode === "signin" ? "Admin Sign In" : mode === "signup" ? "Create Account" : "Reset Password";
+  const heading = mode === "signin" ? "Admin Sign In" : "Reset Password";
 
   return (
     <div className="relative min-h-screen flex items-center justify-center px-5 py-16 bg-neutral-950">
@@ -143,7 +132,7 @@ export default function Auth() {
                 <Input
                   id="password"
                   type="password"
-                  autoComplete={mode === "signup" ? "new-password" : "current-password"}
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
@@ -158,12 +147,12 @@ export default function Auth() {
               className="w-full flex items-center justify-center gap-2 rounded-lg bg-gradient-fire py-3.5 font-display text-xs uppercase tracking-[0.25em] text-primary-foreground hover:shadow-fire transition-all disabled:opacity-60"
             >
               {busy && <Loader2 className="h-4 w-4 animate-spin" />}
-              {mode === "signin" ? "Sign In" : mode === "signup" ? "Create Account" : "Send Reset Link"}
+              {mode === "signin" ? "Sign In" : "Send Reset Link"}
             </button>
           </form>
 
           <div className="mt-6 space-y-2 text-center">
-            {mode === "signin" && (
+            {mode === "signin" ? (
               <button
                 type="button"
                 onClick={() => setMode("forgot")}
@@ -171,14 +160,16 @@ export default function Auth() {
               >
                 Forgot your password?
               </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setMode("signin")}
+                className="block w-full text-xs text-muted-foreground hover:text-primary transition"
+              >
+                Back to sign in
+              </button>
             )}
-            <button
-              type="button"
-              onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-              className="block w-full text-xs text-muted-foreground hover:text-primary transition"
-            >
-              {mode === "signin" ? "Need an account? Sign up" : "Already have an account? Sign in"}
-            </button>
+            <p className="text-[11px] text-muted-foreground">Public sign-up is closed. Investor accounts use the investor portal.</p>
           </div>
         </div>
 

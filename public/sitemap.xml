@@ -55,6 +55,42 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adnex.world/machinery" />
   </url>
   <url>
+    <loc>https://www.adnex.world/used-jcb</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adnex.world/used-jcb" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.adnex.world/ar/used-jcb" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adnex.world/used-jcb" />
+  </url>
+  <url>
+    <loc>https://www.adnex.world/ar/used-jcb</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adnex.world/used-jcb" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.adnex.world/ar/used-jcb" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adnex.world/used-jcb" />
+  </url>
+  <url>
+    <loc>https://www.adnex.world/jcb-oman</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.93</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adnex.world/jcb-oman" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.adnex.world/ar/jcb-oman" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adnex.world/jcb-oman" />
+  </url>
+  <url>
+    <loc>https://www.adnex.world/ar/jcb-oman</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.93</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adnex.world/jcb-oman" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.adnex.world/ar/jcb-oman" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adnex.world/jcb-oman" />
+  </url>
+  <url>
     <loc>https://www.adnex.world/spare-parts</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>

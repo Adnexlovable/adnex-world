@@ -33,12 +33,10 @@ export function LatestProducts() {
     return () => { active = false; window.clearInterval(timer); window.removeEventListener("focus", refresh); };
   }, []);
   const path = (p: CatalogProduct) => {
-    const slug = encodeURIComponent(slugifyValue(p.slug) || p.slug);
+    const slug = encodeURIComponent(p.slug);
     if (p.kind === "car") return `/cars/${slugifyValue(p.brand) || "vehicle"}/${slug}`;
     if (p.kind === "part") return `/spare-parts/${slug}`;
-    const category = slugifyValue(p.category) || (/forklift/i.test(p.slug) || /forklift/i.test(p.title) ? "forklift" : "equipment");
-    const brand = slugifyValue(p.brand) || (/forklift/i.test(p.slug) || /forklift/i.test(p.title) ? "industrial" : "brand");
-    return `/machinery/${category}/${brand}/${slug}`;
+    return `/machinery/${slugifyValue(p.category) || "equipment"}/${slugifyValue(p.brand) || "brand"}/${slug}`;
   };
   return <section id="inventory" className="scroll-mt-24 border-b border-border px-5 py-16 sm:px-6">
     <div className="mx-auto max-w-7xl">

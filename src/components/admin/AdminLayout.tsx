@@ -16,62 +16,109 @@ import {
   Briefcase,
   ShieldAlert,
   Search,
-
   Loader2,
+  BarChart3,
+  Image as ImageIcon,
+  Layers,
+  ShieldCheck,
+  ScrollText,
+  Crown,
 } from "lucide-react";
 
-const nav = [
-  { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
+const manageNav = [
+  { to: "/admin", label: "Overview", icon: LayoutDashboard, end: true },
+  { to: "/admin/analytics", label: "Analytics", icon: BarChart3 },
   { to: "/admin/machinery", label: "Machinery", icon: Truck },
   { to: "/admin/cars", label: "Cars", icon: Car },
   { to: "/admin/spare-parts", label: "Spare Parts", icon: Wrench },
   { to: "/admin/brands", label: "Brands", icon: Tag },
+  { to: "/admin/photos", label: "Photos / Media", icon: ImageIcon },
+  { to: "/admin/homepage", label: "Homepage", icon: Layers },
   { to: "/admin/leads", label: "Leads", icon: Users },
   { to: "/admin/partners", label: "Institutional Leads", icon: Briefcase },
   { to: "/admin/leases", label: "Lease Applications", icon: Briefcase },
   { to: "/admin/seo", label: "Search & Social", icon: Search },
 ];
 
+const ownerNav = [
+  { to: "/admin/security", label: "Security", icon: ShieldCheck },
+  { to: "/admin/activity", label: "Activity Log", icon: ScrollText },
+];
 
-export default function AdminLayout() {
-  const { user, loading, isAdmin, isSuperAdmin, signOut } = useAuth();
+function NavItems({
+  items,
+  onClick,
+}: {
+  items: { to: string; label: string; icon: typeof LayoutDashboard; end?: boolean }[];
+  onClick: () => void;
+}) {
+  return (
+    <>
+      {items.map((item) => (
+        <NavLink
+          key={item.to}
+          to={item.to}
+          end={item.end}
+          onClick={onClick}
+          className={({ isActive }) =>
+            `flex items-center gap-3 rounded-md px-3 py-2.5 text-sm transition ${
+              isActive
+                ? "bg-[#C88A2E] text-[#0B0E11]"
+                : "text-[#F4EFE4]/70 hover:bg-white/5 hover:text-[#F4EFE4]"
+            }`
+          }
+        >
+          <item.icon className="h-4 w-4" />
+          {item.label}
+        </NavLink>
+      ))}
+    </>
+  );
+}
+
+export default function AdminLayout({ preview = false }: { preview?: boolean }) {
+  const { user, loading, isSuperAdmin, signOut } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 
   const robots = (
     <Helmet>
-      <title>Admin | ADNEX</title>
+      <title>Super Admin | ADNEX</title>
       <meta name="robots" content="noindex, nofollow" />
     </Helmet>
   );
 
-  if (loading) {
+  if (!preview && loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center bg-[#0B0E11]">
         {robots}
-        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+        <Loader2 className="h-6 w-6 animate-spin text-[#D99B38]" />
       </div>
     );
   }
 
-  if (!user) {
+  if (!preview && !user) {
     navigate("/auth", { replace: true });
     return null;
   }
 
-  if (!isAdmin && !isSuperAdmin) {
+  if (!preview && !isSuperAdmin) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6">
+      <div className="flex min-h-screen items-center justify-center bg-[#0B0E11] p-6 text-[#F4EFE4]">
         {robots}
-        <div className="max-w-md text-center space-y-4">
-          <ShieldAlert className="h-12 w-12 mx-auto text-destructive" />
-          <h1 className="text-2xl font-semibold">Not Authorized</h1>
-          <p className="text-muted-foreground text-sm">
-            Your account does not have admin access. Please contact the site owner
-            if you believe this is a mistake.
+        <div className="max-w-md space-y-4 text-center">
+          <ShieldAlert className="mx-auto h-12 w-12 text-[#D99B38]" />
+          <h1 className="text-2xl font-semibold">Owner access only</h1>
+          <p className="text-sm text-[#F4EFE4]/70">
+            The ADNEX Super Admin is restricted to the site owner. This account cannot open /admin.
           </p>
-
-          <Button onClick={async () => { await signOut(); navigate("/auth"); }}>
+          <Button
+            className="bg-[#C88A2E] text-[#0B0E11] hover:bg-[#D99B38]"
+            onClick={async () => {
+              await signOut();
+              navigate("/auth");
+            }}
+          >
             Sign Out
           </Button>
         </div>
@@ -79,65 +126,66 @@ export default function AdminLayout() {
     );
   }
 
-  return (
-    <div className="min-h-screen flex bg-background">
+  const email = preview ? "preview@adnex.world" : user?.email;
+
+  const chrome = (children: ReactNode) => (
+    <div className="flex min-h-screen bg-[#0B0E11] text-[#F4EFE4]">
       {robots}
-      {/* Mobile top bar */}
-      <header className="md:hidden fixed top-0 inset-x-0 z-40 h-14 flex items-center justify-between px-4 border-b bg-background/95 backdrop-blur">
+      <header className="fixed inset-x-0 top-0 z-40 flex h-14 items-center justify-between border-b border-[#C88A2E]/20 bg-[#0B0E11]/95 px-4 backdrop-blur md:hidden">
         <button onClick={() => setOpen(!open)} aria-label="Toggle menu" className="p-2">
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
-        <span className="font-semibold">ADNEX Admin</span>
+        <span className="font-semibold tracking-wide">ADNEX Super Admin</span>
         <span className="w-9" />
       </header>
 
-      {/* Sidebar */}
       <aside
         className={`${
           open ? "translate-x-0" : "-translate-x-full"
-        } md:translate-x-0 fixed md:static inset-y-0 left-0 z-30 w-64 bg-card border-r flex flex-col transition-transform`}
+        } fixed inset-y-0 left-0 z-30 flex w-64 flex-col border-r border-[#C88A2E]/20 bg-[#131820] transition-transform md:static md:translate-x-0`}
       >
-        <div className="h-16 px-6 flex items-center border-b">
-          <span className="text-lg font-semibold tracking-tight">ADNEX Admin</span>
-        </div>
-        <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-          {nav.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              onClick={() => setOpen(false)}
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-md text-sm transition ${
-                  isActive
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:bg-accent hover:text-foreground"
-                }`
-              }
-            >
-              <item.icon className="h-4 w-4" />
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="border-t p-4 space-y-2 text-xs">
-          <div className="truncate">
-            <div className="font-medium text-foreground">{user.email}</div>
-            <div className="text-muted-foreground">
-              {isSuperAdmin ? "Super Admin" : "Admin"}
-            </div>
+        <div className="flex h-16 items-center gap-3 border-b border-[#C88A2E]/20 px-5">
+          <div className="grid h-9 w-9 place-items-center rounded-full border border-[#C88A2E]/50">
+            <Crown className="h-4 w-4 text-[#D99B38]" />
           </div>
-          <Button variant="outline" size="sm" className="w-full" onClick={async () => { await signOut(); navigate("/auth"); }}>
-            <LogOut className="h-4 w-4" /> Sign Out
-          </Button>
+          <div className="leading-tight">
+            <div className="text-sm font-semibold tracking-wide">ADNEX</div>
+            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#D99B38]">Owner admin</div>
+          </div>
+        </div>
+        <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
+          <p className="px-3 pb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#D99B38]/80">Manage</p>
+          <NavItems items={manageNav} onClick={() => setOpen(false)} />
+          <p className="mt-6 px-3 pb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#D99B38]/80">Owner</p>
+          <NavItems items={ownerNav} onClick={() => setOpen(false)} />
+        </nav>
+        <div className="space-y-2 border-t border-[#C88A2E]/20 p-4 text-xs">
+          <div className="truncate">
+            <div className="font-medium text-[#F4EFE4]">{email}</div>
+            <div className="text-[#F4EFE4]/60">Super Admin</div>
+          </div>
+          {!preview && (
+            <Button
+              variant="outline"
+              size="sm"
+              className="w-full border-[#C88A2E]/40 bg-transparent text-[#F4EFE4] hover:bg-white/5"
+              onClick={async () => {
+                await signOut();
+                navigate("/auth");
+              }}
+            >
+              <LogOut className="h-4 w-4" /> Sign Out
+            </Button>
+          )}
         </div>
       </aside>
 
-      <main className="flex-1 md:pl-0 pt-14 md:pt-0 min-w-0">
-        <div className="p-4 md:p-8 max-w-6xl mx-auto">
-          <Outlet />
-        </div>
+      <main className="min-w-0 flex-1 pt-14 md:pt-0">
+        <div className="mx-auto max-w-6xl p-4 md:p-8">{children}</div>
       </main>
     </div>
   );
+
+  if (preview) return chrome(<Outlet />);
+  return chrome(<Outlet />);
 }

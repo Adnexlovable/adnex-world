@@ -6,6 +6,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { EcosystemLinks } from "@/components/adnex/EcosystemLinks";
 import { CORPORATE } from "@/lib/corporate";
 import { waLink } from "@/lib/contact";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -57,11 +58,18 @@ export const CorporateDialog = ({ view, onClose }: CorporateDialogProps) => {
 
         <p className="border-y border-border/60 py-3 text-xs leading-relaxed text-muted-foreground" dir="auto">
           {t("legal.operatingEntity")}: <span className="text-foreground">{CORPORATE.legalName}</span>
+          {" · "}CR {CORPORATE.crNumber}
         </p>
 
         {activeView === "about" && (
           <div className="space-y-6">
             <LegalFields />
+            <div>
+              <h3 className="mb-3 font-display text-sm uppercase tracking-widest text-primary">
+                {t("footer.ecosystem")}
+              </h3>
+              <EcosystemLinks />
+            </div>
           </div>
         )}
 
